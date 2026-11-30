@@ -27,7 +27,9 @@ function r = invertCurve(x, y, y0, options)
 %
 %   Limitations
 %     - A fold or dip narrower than the spacing of x cannot be seen.
-%     - The interval covers error in the curve only, not error in y0.
+%     - With SE the standard error of the curve, the interval covers error in
+%       the curve only. For one new observation y0 with SD sigma, pass
+%       SE=hypot(se, sigma).
 %     - Z is applied point by point; the interval is not a simultaneous band.
 %     - Points with NaN in y or SE are dropped and the gap is bridged by a line.
 %     - Two solutions either side of a smooth peak can share one interval; then

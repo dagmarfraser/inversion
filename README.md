@@ -19,7 +19,8 @@ r = invertCurve(x, y, 0.2, SE=se, MaxWidth=0.06)
 ## Limitations
 
 - A fold narrower than the spacing of x cannot be seen.
-- The interval covers error in the curve only, not error in the observed value.
+- With `SE` the standard error of the curve, the interval covers error in the curve only. For one new
+  observation with SD `sigma`, pass `SE=hypot(se, sigma)`: the classical inverse-estimation interval.
 - `Z` is applied point by point, not as a simultaneous band.
 - `curveFromReplicates` uses the large-sample, normal-draws standard error of a median.
 - `MaxWidth` defaults to no limit. What counts as precise enough is yours to decide, before looking at results.
@@ -30,6 +31,9 @@ r = invertCurve(x, y, 0.2, SE=se, MaxWidth=0.06)
 
 - Closed forms, invariances, bad input, and an independent dense-grid reference (`tests/`).
 - Coverage on one simulated straight line; 43 deliberate code changes (`validation/mutationCheck_v001.m`).
-- Not tested: correlated errors between points, few draws, comparison with another package.
+- Intervals against R (`tests/testAgainstR.m`): 14 inverse-estimation cases (line, quadratic, Michaelis-Menten,
+  fold), for the mean response and for one new observation. Reference values are stored, so no R is needed; a live
+  run checks them when Rscript is present. A comparison with the R package `investr` runs if it is installed.
+- Not tested: correlated errors between points, few draws.
 
 Base MATLAB only. Minimum release R2021a (not run on releases other than R2026a). MIT licence.
