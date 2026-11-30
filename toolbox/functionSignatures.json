@@ -9,7 +9,8 @@
             {"name":"y0", "kind":"required", "type":["numeric"]},
             {"name":"SE", "kind":"namevalue", "type":["numeric", "row"]},
             {"name":"Z", "kind":"namevalue", "type":["numeric", "scalar"]},
-            {"name":"MaxWidth", "kind":"namevalue", "type":["numeric", "scalar"]}
+            {"name":"MaxWidth", "kind":"namevalue", "type":["numeric", "scalar"]},
+            {"name":"CompareR", "kind":"namevalue", "type":["logical", "scalar"]}
         ],
         "outputs": [ {"name":"r", "type":["struct", "scalar"]} ]
     },

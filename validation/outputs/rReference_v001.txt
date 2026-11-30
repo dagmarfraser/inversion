@@ -29,4 +29,13 @@
 13           NA
 14 18.536310516
 R version 4.6.0 (2026-04-24) 
-investr not installed
+investr 1.4.2 
+           name indiv  y0          est           lo           hi
+1   cars_linear FALSE  30 12.099224116 10.588757481 13.297642255
+2   cars_linear FALSE  50 17.185165386 16.064173887 18.474922712
+3 puromycin_nls FALSE 100  0.056903612  0.046337055  0.069328278
+4 puromycin_nls FALSE 150  0.153439770  0.126670367  0.185043562
+5   cars_linear  TRUE  30 12.099224116  3.782746988 20.103652748
+6   cars_linear  TRUE  50 17.185165386  9.132509249 25.406587350
+7 puromycin_nls  TRUE 100  0.056903612  0.033885365  0.093633495
+8 puromycin_nls  TRUE 150  0.153439770  0.089154784  0.304979482

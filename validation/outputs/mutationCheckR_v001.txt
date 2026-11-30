@@ -1,0 +1,11 @@
+estimate first crossing        failed=2
+zero runs ignored              failed=3
+SE unscaled                    failed=5
+NaN y kept                     failed=1
+width check off                failed=2
+multiple off                   failed=2
+edge flag off                  failed=1
+crossing points not members    failed=1
+gap test strict                failed=1
+loose root                     failed=1
+0 of 10 R-side mutants survive
