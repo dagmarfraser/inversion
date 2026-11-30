@@ -2,7 +2,7 @@
 
 Given a curve known with error, and an observed value, which x could have produced it?
 
-**Status:** v0.1.0 (2026-11-30), first public version. The interface may change before 1.0.
+**Status:** v0.1.1 (2026-11-30). The interface may change before 1.0.
 
 `invertCurve` finds every x whose curve value is within `Z` standard errors of the observed value. It
 answers only if the curve meets the value, the set is one interval, and the interval is no wider than
