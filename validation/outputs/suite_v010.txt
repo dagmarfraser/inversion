@@ -1,10 +1,5 @@
 Running testAgainstR
-.......... .....
-================================================================================
-testAgainstR/testAgainstInvestrIfInstalled was filtered.
-    Test Diagnostic: investr not installed; skipped.
-================================================================================
-.
+.......... ......
 Done testAgainstR
 __________
 
@@ -18,9 +13,4 @@ Running testToolboxSelfContained
 Done testToolboxSelfContained
 __________
 
-Failure Summary:
-
-     Name                                        Failed  Incomplete  Reason(s)
-    =========================================================================================
-     testAgainstR/testAgainstInvestrIfInstalled              X       Filtered by assumption.
-53 passed, 0 failed, 1 incomplete of 54
+54 passed, 0 failed, 0 incomplete of 54

@@ -33,7 +33,8 @@ r = invertCurve(x, y, 0.2, SE=se, MaxWidth=0.06)
 - Coverage on one simulated straight line; 43 deliberate code changes (`validation/mutationCheck_v001.m`).
 - Intervals against R (`tests/testAgainstR.m`): 14 inverse-estimation cases (line, quadratic, Michaelis-Menten,
   fold), for the mean response and for one new observation. Reference values are stored, so no R is needed; a live
-  run checks them when Rscript is present. A comparison with the R package `investr` runs if it is installed.
+  run checks them when Rscript is present. Where the R package `investr` is installed (1.4.2 here) its 8 intervals are
+  compared with the reference too.
 - Not tested: correlated errors between points, few draws.
 
 Base MATLAB only. Minimum release R2021a (not run on releases other than R2026a). MIT licence.
