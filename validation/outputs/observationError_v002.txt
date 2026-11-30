@@ -1,0 +1,12 @@
+SD of one draw: median 0.0020 (5-95% 0.0002 to 0.0295); registered criterion 0.0108
+map error only        z 1.96: single interval 0.986, multiple 0.006, outside 0.009 | contains truth 0.160 | width median 0.0009, 95% 0.0124 | width<=0.06: 0.999 of single
+map error only        z 2.77: single interval 0.986, multiple 0.006, outside 0.009 | contains truth 0.221 | width median 0.0013, 95% 0.0176 | width<=0.06: 0.998 of single
+map + one-draw error  z 1.96: single interval 0.979, multiple 0.013, outside 0.009 | contains truth 0.948 | width median 0.0100, 95% 0.1508 | width<=0.06: 0.796 of single
+map + one-draw error  z 2.77: single interval 0.973, multiple 0.018, outside 0.009 | contains truth 0.987 | width median 0.0140, 95% 0.2225 | width<=0.06: 0.772 of single
+by tempo (block C), map + one-draw error, z 1.96: share answered with width<=0.06
+  f0 0.25: 0.019 (median width 0.108)
+  f0 0.50: 0.654 (median width 0.038)
+  f0 1.00: 1.000 (median width 0.011)
+  f0 1.50: 0.976 (median width 0.007)
+  f0 2.50: 1.000 (median width 0.004)
+  f0 4.00: 1.000 (median width 0.006)
