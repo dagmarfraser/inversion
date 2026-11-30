@@ -1,0 +1,11 @@
+Running testInvertCurve
+.......... .......... .......... .......
+Done testInvertCurve
+__________
+
+Running testToolboxSelfContained
+.
+Done testToolboxSelfContained
+__________
+
+38 passed, 0 failed, 0 incomplete of 38

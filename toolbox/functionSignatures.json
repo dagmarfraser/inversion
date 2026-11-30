@@ -1,0 +1,21 @@
+{
+    "_schemaVersion": "1.0.0",
+    "invertCurve":
+    {
+        "inputs":
+        [
+            {"name":"x", "kind":"required", "type":["numeric", "row"]},
+            {"name":"y", "kind":"required", "type":["numeric", "row"]},
+            {"name":"y0", "kind":"required", "type":["numeric"]},
+            {"name":"SE", "kind":"namevalue", "type":["numeric", "row"]},
+            {"name":"Z", "kind":"namevalue", "type":["numeric", "scalar"]},
+            {"name":"MaxWidth", "kind":"namevalue", "type":["numeric", "scalar"]}
+        ],
+        "outputs": [ {"name":"r", "type":["struct", "scalar"]} ]
+    },
+    "curveFromReplicates":
+    {
+        "inputs": [ {"name":"reps", "kind":"required", "type":["numeric", "2d"]} ],
+        "outputs": [ {"name":"y", "type":["numeric", "row"]}, {"name":"se", "type":["numeric", "row"]} ]
+    }
+}

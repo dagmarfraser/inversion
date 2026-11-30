@@ -1,0 +1,10 @@
+23 nodes as written toolbox   contain 0.9661 (C 0.9704 D 0.9532) err>.03 0.00011 n=18914
+23 nodes as written prototype contain 0.9269 (C 0.9204 D 0.9463) err>.03 0.00011 n=18917
+23 nodes corrected  toolbox   contain 0.9953 (C 0.9963 D 0.9924) err>.03 0.00000 n=18672
+23 nodes corrected  prototype contain 0.9751 (C 0.9740 D 0.9782) err>.03 0.00000 n=18675
+46 nodes as written toolbox   contain 0.9675 (C 0.9689 D 0.9633) err>.03 0.00005 n=18872
+46 nodes as written prototype contain 0.9250 (C 0.9180 D 0.9459) err>.03 0.00005 n=18872
+46 nodes corrected  toolbox   contain 0.9975 (C 0.9973 D 0.9981) err>.03 0.00000 n=18659
+46 nodes corrected  prototype contain 0.9775 (C 0.9763 D 0.9810) err>.03 0.00000 n=18666
+interval width (as written, 23 nodes): 5% 0.0003 median 0.0018; prototype grid step 0.0005
+lowest condition-pipeline containment, corrected, 23 nodes, toolbox: 0.925

@@ -1,0 +1,2 @@
+all values (unique and ambiguous): answered 0.940, contain 0.9953, err>0.03 0.00000 (n=19872)
+toolbox vs prototype: status differs 3 of 19872; largest difference in x among both ok 5.5e-05 (n=18672)

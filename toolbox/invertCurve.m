@@ -1,0 +1,118 @@
+function r = invertCurve(x, y, y0, options)
+%INVERTCURVE Which x give the value y0, on a curve known with error?
+%   r = invertCurve(x, y, y0, SE=se) takes a curve y at points x, the standard
+%   error of y at each point, and one or more values y0. For each y0 it finds
+%   the set of x whose curve value is within Z standard errors of y0,
+%       { x : |y(x) - y0| <= Z*SE(x) },
+%   with y and SE linear between points (solved exactly, not on a grid). It
+%   answers only if the curve meets y0, the set is a single interval, and that
+%   interval is no wider than MaxWidth. Otherwise it returns NaN and says why.
+%
+%   Name-value arguments
+%     SE        standard error of y, one per point (required). See
+%               curveFromReplicates.
+%     Z         multiplier, default 2.77 (1.96*sqrt(2), rounded).
+%     MaxWidth  largest total interval width, in units of x. Default Inf: no
+%               limit. Choose it for your problem; it decides what "precise
+%               enough" means.
+%
+%   Output: struct r, fields the size of y0
+%     x            estimate (mean of the crossings inside the interval), or NaN
+%     lo, hi       ends of the interval (also given when "imprecise")
+%     status       "ok", "outside" (the curve never meets y0), "multiple" (more
+%                  than one interval), "imprecise" (wider than MaxWidth), or
+%                  "missing" (y0 is NaN)
+%     nCrossings   times the curve meets y0
+%     touchesEdge  the interval reaches an end of x and may be cut short there
+%
+%   Limitations
+%     - A fold or dip narrower than the spacing of x cannot be seen.
+%     - The interval covers error in the curve only, not error in y0.
+%     - Z is applied point by point; the interval is not a simultaneous band.
+%     - Points with NaN in y or SE are dropped and the gap is bridged by a line.
+%     - Two solutions either side of a smooth peak can share one interval; then
+%       x is their mean and nCrossings is 2.
+%
+%   Example
+%     x = linspace(0, 1, 21);
+%     [y, se] = curveFromReplicates(0.5*x + 0.02*randn(200, 21));
+%     r = invertCurve(x, y, 0.2, SE=se, MaxWidth=0.06)
+%
+%   See also curveFromReplicates.
+%   Dagmar Scott Fraser, University of Birmingham (2026)
+arguments
+    x (1,:) double
+    y (1,:) double
+    y0 double
+    options.SE (1,:) double = []
+    options.Z (1,1) double = 2.77
+    options.MaxWidth (1,1) double = Inf
+end
+se = options.SE; Z = options.Z; W = options.MaxWidth;
+if isempty(se), error("invertCurve:NoSE", "SE is required: the standard error of y at each x."); end
+if numel(y) ~= numel(x) || numel(se) ~= numel(x)
+    error("invertCurve:SizeMismatch", "x, y and SE must have the same number of elements.");
+end
+if ~isreal(x) || ~all(isfinite(x)), error("invertCurve:NonFiniteX", "x must be real and finite."); end
+if any(diff(x) <= 0), error("invertCurve:XNotStrictlyIncreasing", "x must be strictly increasing."); end
+if ~isreal(y) || any(isinf(y)), error("invertCurve:InvalidY", "y must be real; NaN marks a missing value."); end
+if ~isreal(se) || any(isinf(se) | se < 0), error("invertCurve:InvalidSE", "SE must be real, finite and non-negative."); end
+if ~isreal(y0) || any(isinf(y0(:))), error("invertCurve:InvalidY0", "y0 must be real and not Inf."); end
+if ~isreal(Z) || ~isfinite(Z) || Z < 0, error("invertCurve:InvalidZ", "Z must be finite and non-negative."); end
+if ~isreal(W) || isnan(W) || W < 0, error("invertCurve:InvalidMaxWidth", "MaxWidth must be non-negative."); end
+ok = ~isnan(y) & ~isnan(se); x = x(ok); y = y(ok); s = Z*se(ok);
+if numel(x) < 2, error("invertCurve:TooFewPoints", "Fewer than two usable points."); end
+
+sz = size(y0); nanv = nan(sz);
+r = struct("x", nanv, "lo", nanv, "hi", nanv, "status", repmat("missing", sz), ...
+    "nCrossings", zeros(sz), "touchesEdge", false(sz));
+for k = 1:numel(y0)
+    if isnan(y0(k)), continue, end
+    d = y - y0(k);
+    xc = crossings_local(x, d);
+    r.nCrossings(k) = numel(xc);
+    if isempty(xc), r.status(k) = "outside"; continue, end
+    [lo, hi] = within_local(x, d, s);
+    if numel(lo) > 1, r.status(k) = "multiple"; continue, end
+    r.lo(k) = lo; r.hi(k) = hi;
+    r.touchesEdge(k) = lo <= x(1) || hi >= x(end);
+    if hi - lo > W*(1 + 1e-9), r.status(k) = "imprecise"; continue, end
+    r.status(k) = "ok"; r.x(k) = mean(xc);
+end
+end
+
+function xc = crossings_local(x, d)
+% Places where the line through the points meets zero: between points, and at
+% points that are exactly zero (a run of zero points counts once, at its middle).
+i = find(d(1:end-1).*d(2:end) < 0);
+xc = x(i) + (x(i+1) - x(i)).*d(i)./(d(i) - d(i+1));
+e = diff([false, d == 0, false]); a = find(e == 1); b = find(e == -1) - 1;
+xc = sort([xc, (x(a) + x(b))/2]);
+end
+
+function [lo, hi] = within_local(x, d, s)
+% Maximal intervals on which |d| <= s, both piecewise linear.
+lo = []; hi = [];
+for i = 1:numel(x)-1
+    [t1, t2] = below_local(d(i) - s(i), d(i+1) - s(i+1));
+    [u1, u2] = below_local(-d(i) - s(i), -d(i+1) - s(i+1));
+    a = max(t1, u1); b = min(t2, u2);
+    if ~(a <= b), continue, end
+    p = x(i) + a*(x(i+1) - x(i)); q = x(i) + b*(x(i+1) - x(i));
+    if b == 1, q = x(i+1); end   % exact, so that neighbouring pieces join
+    if a == 0 && ~isempty(hi) && hi(end) == x(i)
+        hi(end) = q;
+    else
+        lo(end+1) = p; hi(end+1) = q; %#ok<AGROW>
+    end
+end
+end
+
+function [t1, t2] = below_local(v0, v1)
+% Part of 0 <= t <= 1 where the line from v0 to v1 is <= 0 (empty: t1 > t2).
+if v0 <= 0 && v1 <= 0, t1 = 0; t2 = 1;
+elseif v0 <= 0,        t1 = 0; t2 = v0/(v0 - v1);
+elseif v1 <= 0,        t1 = v0/(v0 - v1); t2 = 1;
+else,                  t1 = 1; t2 = 0;
+end
+end

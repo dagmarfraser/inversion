@@ -1,0 +1,920 @@
+Running testInvertCurve
+
+================================================================================
+Verification failed in testInvertCurve/testBadInput(bad=unsortedX).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function threw the wrong exception.
+        
+        Actual Exception:
+            'MATLAB:UndefinedFunction'
+        Expected Exception:
+            'invertCurve:XNotStrictlyIncreasing'
+    --> Actual Error Report:
+            Undefined function 'invertCurve' for input arguments of type
+            'string'.
+            
+            Error in
+            testInvertCurve>@()invertCurve(bad{1},bad{2},bad{3},bad{4}{:}) (line
+            32)
+                        testCase.verifyError(@() invertCurve(bad{1}, bad{2},
+                        bad{3}, bad{4}{:}), "invertCurve:" + bad{5});
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()invertCurve(bad{1},bad{2},bad{3},bad{4}{:})
+    ------------------
+    Stack Information:
+    ------------------
+    In inversion/tests/testInvertCurve.m (testInvertCurve.testBadInput) at 32
+================================================================================
+.
+================================================================================
+Verification failed in testInvertCurve/testBadInput(bad=repeatedX).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function threw the wrong exception.
+        
+        Actual Exception:
+            'MATLAB:UndefinedFunction'
+        Expected Exception:
+            'invertCurve:XNotStrictlyIncreasing'
+    --> Actual Error Report:
+            Undefined function 'invertCurve' for input arguments of type
+            'string'.
+            
+            Error in
+            testInvertCurve>@()invertCurve(bad{1},bad{2},bad{3},bad{4}{:}) (line
+            32)
+                        testCase.verifyError(@() invertCurve(bad{1}, bad{2},
+                        bad{3}, bad{4}{:}), "invertCurve:" + bad{5});
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()invertCurve(bad{1},bad{2},bad{3},bad{4}{:})
+    ------------------
+    Stack Information:
+    ------------------
+    In inversion/tests/testInvertCurve.m (testInvertCurve.testBadInput) at 32
+================================================================================
+.
+================================================================================
+Verification failed in testInvertCurve/testBadInput(bad=nanX).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function threw the wrong exception.
+        
+        Actual Exception:
+            'MATLAB:UndefinedFunction'
+        Expected Exception:
+            'invertCurve:NonFiniteX'
+    --> Actual Error Report:
+            Undefined function 'invertCurve' for input arguments of type
+            'string'.
+            
+            Error in
+            testInvertCurve>@()invertCurve(bad{1},bad{2},bad{3},bad{4}{:}) (line
+            32)
+                        testCase.verifyError(@() invertCurve(bad{1}, bad{2},
+                        bad{3}, bad{4}{:}), "invertCurve:" + bad{5});
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()invertCurve(bad{1},bad{2},bad{3},bad{4}{:})
+    ------------------
+    Stack Information:
+    ------------------
+    In inversion/tests/testInvertCurve.m (testInvertCurve.testBadInput) at 32
+================================================================================
+.
+================================================================================
+Verification failed in testInvertCurve/testBadInput(bad=infY).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function threw the wrong exception.
+        
+        Actual Exception:
+            'MATLAB:UndefinedFunction'
+        Expected Exception:
+            'invertCurve:InvalidY'
+    --> Actual Error Report:
+            Undefined function 'invertCurve' for input arguments of type
+            'string'.
+            
+            Error in
+            testInvertCurve>@()invertCurve(bad{1},bad{2},bad{3},bad{4}{:}) (line
+            32)
+                        testCase.verifyError(@() invertCurve(bad{1}, bad{2},
+                        bad{3}, bad{4}{:}), "invertCurve:" + bad{5});
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()invertCurve(bad{1},bad{2},bad{3},bad{4}{:})
+    ------------------
+    Stack Information:
+    ------------------
+    In inversion/tests/testInvertCurve.m (testInvertCurve.testBadInput) at 32
+================================================================================
+.
+================================================================================
+Verification failed in testInvertCurve/testBadInput(bad=complexY).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function threw the wrong exception.
+        
+        Actual Exception:
+            'MATLAB:UndefinedFunction'
+        Expected Exception:
+            'invertCurve:InvalidY'
+    --> Actual Error Report:
+            Undefined function 'invertCurve' for input arguments of type
+            'string'.
+            
+            Error in
+            testInvertCurve>@()invertCurve(bad{1},bad{2},bad{3},bad{4}{:}) (line
+            32)
+                        testCase.verifyError(@() invertCurve(bad{1}, bad{2},
+                        bad{3}, bad{4}{:}), "invertCurve:" + bad{5});
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()invertCurve(bad{1},bad{2},bad{3},bad{4}{:})
+    ------------------
+    Stack Information:
+    ------------------
+    In inversion/tests/testInvertCurve.m (testInvertCurve.testBadInput) at 32
+================================================================================
+.
+================================================================================
+Verification failed in testInvertCurve/testBadInput(bad=sizeY).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function threw the wrong exception.
+        
+        Actual Exception:
+            'MATLAB:UndefinedFunction'
+        Expected Exception:
+            'invertCurve:SizeMismatch'
+    --> Actual Error Report:
+            Undefined function 'invertCurve' for input arguments of type
+            'string'.
+            
+            Error in
+            testInvertCurve>@()invertCurve(bad{1},bad{2},bad{3},bad{4}{:}) (line
+            32)
+                        testCase.verifyError(@() invertCurve(bad{1}, bad{2},
+                        bad{3}, bad{4}{:}), "invertCurve:" + bad{5});
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()invertCurve(bad{1},bad{2},bad{3},bad{4}{:})
+    ------------------
+    Stack Information:
+    ------------------
+    In inversion/tests/testInvertCurve.m (testInvertCurve.testBadInput) at 32
+================================================================================
+.
+================================================================================
+Verification failed in testInvertCurve/testBadInput(bad=sizeSE).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function threw the wrong exception.
+        
+        Actual Exception:
+            'MATLAB:UndefinedFunction'
+        Expected Exception:
+            'invertCurve:SizeMismatch'
+    --> Actual Error Report:
+            Undefined function 'invertCurve' for input arguments of type
+            'string'.
+            
+            Error in
+            testInvertCurve>@()invertCurve(bad{1},bad{2},bad{3},bad{4}{:}) (line
+            32)
+                        testCase.verifyError(@() invertCurve(bad{1}, bad{2},
+                        bad{3}, bad{4}{:}), "invertCurve:" + bad{5});
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()invertCurve(bad{1},bad{2},bad{3},bad{4}{:})
+    ------------------
+    Stack Information:
+    ------------------
+    In inversion/tests/testInvertCurve.m (testInvertCurve.testBadInput) at 32
+================================================================================
+.
+================================================================================
+Verification failed in testInvertCurve/testBadInput(bad=negSE).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function threw the wrong exception.
+        
+        Actual Exception:
+            'MATLAB:UndefinedFunction'
+        Expected Exception:
+            'invertCurve:InvalidSE'
+    --> Actual Error Report:
+            Undefined function 'invertCurve' for input arguments of type
+            'string'.
+            
+            Error in
+            testInvertCurve>@()invertCurve(bad{1},bad{2},bad{3},bad{4}{:}) (line
+            32)
+                        testCase.verifyError(@() invertCurve(bad{1}, bad{2},
+                        bad{3}, bad{4}{:}), "invertCurve:" + bad{5});
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()invertCurve(bad{1},bad{2},bad{3},bad{4}{:})
+    ------------------
+    Stack Information:
+    ------------------
+    In inversion/tests/testInvertCurve.m (testInvertCurve.testBadInput) at 32
+================================================================================
+.
+================================================================================
+Verification failed in testInvertCurve/testBadInput(bad=infSE).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function threw the wrong exception.
+        
+        Actual Exception:
+            'MATLAB:UndefinedFunction'
+        Expected Exception:
+            'invertCurve:InvalidSE'
+    --> Actual Error Report:
+            Undefined function 'invertCurve' for input arguments of type
+            'string'.
+            
+            Error in
+            testInvertCurve>@()invertCurve(bad{1},bad{2},bad{3},bad{4}{:}) (line
+            32)
+                        testCase.verifyError(@() invertCurve(bad{1}, bad{2},
+                        bad{3}, bad{4}{:}), "invertCurve:" + bad{5});
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()invertCurve(bad{1},bad{2},bad{3},bad{4}{:})
+    ------------------
+    Stack Information:
+    ------------------
+    In inversion/tests/testInvertCurve.m (testInvertCurve.testBadInput) at 32
+================================================================================
+.
+================================================================================
+Verification failed in testInvertCurve/testBadInput(bad=infY0).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function threw the wrong exception.
+        
+        Actual Exception:
+            'MATLAB:UndefinedFunction'
+        Expected Exception:
+            'invertCurve:InvalidY0'
+    --> Actual Error Report:
+            Undefined function 'invertCurve' for input arguments of type
+            'string'.
+            
+            Error in
+            testInvertCurve>@()invertCurve(bad{1},bad{2},bad{3},bad{4}{:}) (line
+            32)
+                        testCase.verifyError(@() invertCurve(bad{1}, bad{2},
+                        bad{3}, bad{4}{:}), "invertCurve:" + bad{5});
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()invertCurve(bad{1},bad{2},bad{3},bad{4}{:})
+    ------------------
+    Stack Information:
+    ------------------
+    In inversion/tests/testInvertCurve.m (testInvertCurve.testBadInput) at 32
+================================================================================
+. 
+================================================================================
+Verification failed in testInvertCurve/testBadInput(bad=complexY0).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function threw the wrong exception.
+        
+        Actual Exception:
+            'MATLAB:UndefinedFunction'
+        Expected Exception:
+            'invertCurve:InvalidY0'
+    --> Actual Error Report:
+            Undefined function 'invertCurve' for input arguments of type
+            'string'.
+            
+            Error in
+            testInvertCurve>@()invertCurve(bad{1},bad{2},bad{3},bad{4}{:}) (line
+            32)
+                        testCase.verifyError(@() invertCurve(bad{1}, bad{2},
+                        bad{3}, bad{4}{:}), "invertCurve:" + bad{5});
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()invertCurve(bad{1},bad{2},bad{3},bad{4}{:})
+    ------------------
+    Stack Information:
+    ------------------
+    In inversion/tests/testInvertCurve.m (testInvertCurve.testBadInput) at 32
+================================================================================
+.
+================================================================================
+Verification failed in testInvertCurve/testBadInput(bad=fewPoints).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function threw the wrong exception.
+        
+        Actual Exception:
+            'MATLAB:UndefinedFunction'
+        Expected Exception:
+            'invertCurve:TooFewPoints'
+    --> Actual Error Report:
+            Undefined function 'invertCurve' for input arguments of type
+            'string'.
+            
+            Error in
+            testInvertCurve>@()invertCurve(bad{1},bad{2},bad{3},bad{4}{:}) (line
+            32)
+                        testCase.verifyError(@() invertCurve(bad{1}, bad{2},
+                        bad{3}, bad{4}{:}), "invertCurve:" + bad{5});
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()invertCurve(bad{1},bad{2},bad{3},bad{4}{:})
+    ------------------
+    Stack Information:
+    ------------------
+    In inversion/tests/testInvertCurve.m (testInvertCurve.testBadInput) at 32
+================================================================================
+.
+================================================================================
+Verification failed in testInvertCurve/testBadInput(bad=noSE).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function threw the wrong exception.
+        
+        Actual Exception:
+            'MATLAB:UndefinedFunction'
+        Expected Exception:
+            'invertCurve:NoSE'
+    --> Actual Error Report:
+            Undefined function 'invertCurve' for input arguments of type
+            'double'.
+            
+            Error in
+            testInvertCurve>@()invertCurve(bad{1},bad{2},bad{3},bad{4}{:}) (line
+            32)
+                        testCase.verifyError(@() invertCurve(bad{1}, bad{2},
+                        bad{3}, bad{4}{:}), "invertCurve:" + bad{5});
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()invertCurve(bad{1},bad{2},bad{3},bad{4}{:})
+    ------------------
+    Stack Information:
+    ------------------
+    In inversion/tests/testInvertCurve.m (testInvertCurve.testBadInput) at 32
+================================================================================
+.
+================================================================================
+Verification failed in testInvertCurve/testBadInput(bad=negZ).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function threw the wrong exception.
+        
+        Actual Exception:
+            'MATLAB:UndefinedFunction'
+        Expected Exception:
+            'invertCurve:InvalidZ'
+    --> Actual Error Report:
+            Undefined function 'invertCurve' for input arguments of type
+            'string'.
+            
+            Error in
+            testInvertCurve>@()invertCurve(bad{1},bad{2},bad{3},bad{4}{:}) (line
+            32)
+                        testCase.verifyError(@() invertCurve(bad{1}, bad{2},
+                        bad{3}, bad{4}{:}), "invertCurve:" + bad{5});
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()invertCurve(bad{1},bad{2},bad{3},bad{4}{:})
+    ------------------
+    Stack Information:
+    ------------------
+    In inversion/tests/testInvertCurve.m (testInvertCurve.testBadInput) at 32
+================================================================================
+.
+================================================================================
+Verification failed in testInvertCurve/testBadInput(bad=nanZ).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function threw the wrong exception.
+        
+        Actual Exception:
+            'MATLAB:UndefinedFunction'
+        Expected Exception:
+            'invertCurve:InvalidZ'
+    --> Actual Error Report:
+            Undefined function 'invertCurve' for input arguments of type
+            'string'.
+            
+            Error in
+            testInvertCurve>@()invertCurve(bad{1},bad{2},bad{3},bad{4}{:}) (line
+            32)
+                        testCase.verifyError(@() invertCurve(bad{1}, bad{2},
+                        bad{3}, bad{4}{:}), "invertCurve:" + bad{5});
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()invertCurve(bad{1},bad{2},bad{3},bad{4}{:})
+    ------------------
+    Stack Information:
+    ------------------
+    In inversion/tests/testInvertCurve.m (testInvertCurve.testBadInput) at 32
+================================================================================
+.
+================================================================================
+Verification failed in testInvertCurve/testBadInput(bad=infZ).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function threw the wrong exception.
+        
+        Actual Exception:
+            'MATLAB:UndefinedFunction'
+        Expected Exception:
+            'invertCurve:InvalidZ'
+    --> Actual Error Report:
+            Undefined function 'invertCurve' for input arguments of type
+            'string'.
+            
+            Error in
+            testInvertCurve>@()invertCurve(bad{1},bad{2},bad{3},bad{4}{:}) (line
+            32)
+                        testCase.verifyError(@() invertCurve(bad{1}, bad{2},
+                        bad{3}, bad{4}{:}), "invertCurve:" + bad{5});
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()invertCurve(bad{1},bad{2},bad{3},bad{4}{:})
+    ------------------
+    Stack Information:
+    ------------------
+    In inversion/tests/testInvertCurve.m (testInvertCurve.testBadInput) at 32
+================================================================================
+.
+================================================================================
+Verification failed in testInvertCurve/testBadInput(bad=negWidth).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function threw the wrong exception.
+        
+        Actual Exception:
+            'MATLAB:UndefinedFunction'
+        Expected Exception:
+            'invertCurve:InvalidMaxWidth'
+    --> Actual Error Report:
+            Undefined function 'invertCurve' for input arguments of type
+            'string'.
+            
+            Error in
+            testInvertCurve>@()invertCurve(bad{1},bad{2},bad{3},bad{4}{:}) (line
+            32)
+                        testCase.verifyError(@() invertCurve(bad{1}, bad{2},
+                        bad{3}, bad{4}{:}), "invertCurve:" + bad{5});
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()invertCurve(bad{1},bad{2},bad{3},bad{4}{:})
+    ------------------
+    Stack Information:
+    ------------------
+    In inversion/tests/testInvertCurve.m (testInvertCurve.testBadInput) at 32
+================================================================================
+.
+================================================================================
+Verification failed in testInvertCurve/testBadInput(bad=nanWidth).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function threw the wrong exception.
+        
+        Actual Exception:
+            'MATLAB:UndefinedFunction'
+        Expected Exception:
+            'invertCurve:InvalidMaxWidth'
+    --> Actual Error Report:
+            Undefined function 'invertCurve' for input arguments of type
+            'string'.
+            
+            Error in
+            testInvertCurve>@()invertCurve(bad{1},bad{2},bad{3},bad{4}{:}) (line
+            32)
+                        testCase.verifyError(@() invertCurve(bad{1}, bad{2},
+                        bad{3}, bad{4}{:}), "invertCurve:" + bad{5});
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()invertCurve(bad{1},bad{2},bad{3},bad{4}{:})
+    ------------------
+    Stack Information:
+    ------------------
+    In inversion/tests/testInvertCurve.m (testInvertCurve.testBadInput) at 32
+================================================================================
+.
+================================================================================
+Error occurred in testInvertCurve/testClosedFormLine and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:UndefinedFunction'
+    --------------
+    Error Details:
+    --------------
+    Undefined function 'invertCurve' for input arguments of type 'string'.
+    
+    Error in testInvertCurve/testClosedFormLine (line 36)
+                r = invertCurve(0:10, 2*(0:10), 7, "SE", 0.1*ones(1,11), "Z",
+                2);
+================================================================================
+.
+================================================================================
+Error occurred in testInvertCurve/testClosedFormVaryingSE and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:UndefinedFunction'
+    --------------
+    Error Details:
+    --------------
+    Undefined function 'invertCurve' for input arguments of type 'string'.
+    
+    Error in testInvertCurve/testClosedFormVaryingSE (line 42)
+                r = invertCurve([0 10], [0 10], 5, "SE", [0 1], "Z", 1);
+================================================================================
+. 
+================================================================================
+Error occurred in testInvertCurve/testDescending and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:UndefinedFunction'
+    --------------
+    Error Details:
+    --------------
+    Undefined function 'invertCurve' for input arguments of type 'string'.
+    
+    Error in testInvertCurve/testDescending (line 46)
+                r = invertCurve(0:10, -2*(0:10), -7, "SE", 0.1*ones(1,11), "Z",
+                2);
+================================================================================
+.
+================================================================================
+Error occurred in testInvertCurve/testFoldIsMultiple and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:UndefinedFunction'
+    --------------
+    Error Details:
+    --------------
+    Undefined function 'invertCurve' for input arguments of type 'string'.
+    
+    Error in testInvertCurve/testFoldIsMultiple (line 50)
+                r = invertCurve(0:10, 5 - abs((0:10) - 5), 2, "SE",
+                0.01*ones(1,11));
+================================================================================
+.
+================================================================================
+Error occurred in testInvertCurve/testNearPeakTwinsShareOneInterval and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:UndefinedFunction'
+    --------------
+    Error Details:
+    --------------
+    Undefined function 'invertCurve' for input arguments of type 'string'.
+    
+    Error in testInvertCurve/testNearPeakTwinsShareOneInterval (line 54)
+                r = invertCurve(0:10, 5 - abs((0:10) - 5), 4.9, "SE",
+                0.1*ones(1,11), "Z", 2);
+================================================================================
+.
+================================================================================
+Error occurred in testInvertCurve/testOutsideAndNearMiss and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:UndefinedFunction'
+    --------------
+    Error Details:
+    --------------
+    Undefined function 'invertCurve' for input arguments of type 'string'.
+    
+    Error in testInvertCurve/testOutsideAndNearMiss (line 59)
+                r = invertCurve(0:10, 0:10, [11 10.05 -1], "SE", 0.1*ones(1,11),
+                "Z", 2);
+================================================================================
+.
+================================================================================
+Error occurred in testInvertCurve/testNearMissElsewhereMakesMultiple and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:UndefinedFunction'
+    --------------
+    Error Details:
+    --------------
+    Undefined function 'invertCurve' for input arguments of type 'string'.
+    
+    Error in testInvertCurve/testNearMissElsewhereMakesMultiple (line 65)
+                r = invertCurve(0:6, y, 3, "SE", 0.1*ones(1,7), "Z", 2);
+================================================================================
+.
+================================================================================
+Error occurred in testInvertCurve/testWidthLimitIsInclusiveAndUsesTotalWidth and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:UndefinedFunction'
+    --------------
+    Error Details:
+    --------------
+    Undefined function 'invertCurve' for input arguments of type 'string'.
+    
+    Error in testInvertCurve/testWidthLimitIsInclusiveAndUsesTotalWidth (line
+    70)
+                testCase.verifyEqual(invertCurve(a{:}, "MaxWidth", 0.25).status,
+                "ok");
+================================================================================
+.
+================================================================================
+Error occurred in testInvertCurve/testFlatCurveIsNotPrecise and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:UndefinedFunction'
+    --------------
+    Error Details:
+    --------------
+    Undefined function 'invertCurve' for input arguments of type 'string'.
+    
+    Error in testInvertCurve/testFlatCurveIsNotPrecise (line 76)
+                r = invertCurve(0:10, 1 + 1e-3*(0:10), 1.005, "SE",
+                0.1*ones(1,11), "MaxWidth", 1);
+================================================================================
+.
+================================================================================
+Error occurred in testInvertCurve/testEdgeFlag and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:UndefinedFunction'
+    --------------
+    Error Details:
+    --------------
+    Undefined function 'invertCurve' for input arguments of type 'string'.
+    
+    Error in testInvertCurve/testEdgeFlag (line 80)
+                r = invertCurve(0:10, 0:10, [0.05 5], "SE", 0.1*ones(1,11), "Z",
+                2);
+================================================================================
+.
+================================================================================
+Error occurred in testInvertCurve/testDefaultsAreStated and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:UndefinedFunction'
+    --------------
+    Error Details:
+    --------------
+    Undefined function 'invertCurve' for input arguments of type 'string'.
+    
+    Error in testInvertCurve/testDefaultsAreStated (line 86)
+                r = invertCurve(a{:}); q = invertCurve(a{:}, "Z", 2.77,
+                "MaxWidth", Inf);
+================================================================================
+.
+================================================================================
+Error occurred in testInvertCurve/testZeroSEGivesExactCrossing and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:UndefinedFunction'
+    --------------
+    Error Details:
+    --------------
+    Undefined function 'invertCurve' for input arguments of type 'string'.
+    
+    Error in testInvertCurve/testZeroSEGivesExactCrossing (line 90)
+                r = invertCurve(0:10, 2*(0:10), [7 4], "SE", zeros(1,11));
+================================================================================
+. 
+================================================================================
+Error occurred in testInvertCurve/testNaNHandling and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:UndefinedFunction'
+    --------------
+    Error Details:
+    --------------
+    Undefined function 'invertCurve' for input arguments of type 'string'.
+    
+    Error in testInvertCurve/testNaNHandling (line 95)
+                r = invertCurve(0:10, y, [7 NaN], "SE", 0.1*ones(1,11), "Z", 2);
+================================================================================
+.
+================================================================================
+Error occurred in testInvertCurve/testShapeAndColumnInput and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:UndefinedFunction'
+    --------------
+    Error Details:
+    --------------
+    Undefined function 'invertCurve' for input arguments of type 'string'.
+    
+    Error in testInvertCurve/testShapeAndColumnInput (line 100)
+                r = invertCurve((0:10)', (0:10)', [3; 4], "SE", 0.1*ones(11,1));
+================================================================================
+.
+================================================================================
+Error occurred in testInvertCurve/testInvariances and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:UndefinedFunction'
+    --------------
+    Error Details:
+    --------------
+    Undefined function 'invertCurve' for input arguments of type 'string'.
+    
+    Error in testInvertCurve/testInvariances (line 105)
+                r = invertCurve(x, y, y0, "SE", se, "MaxWidth", 0.3);
+================================================================================
+.
+================================================================================
+Error occurred in testInvertCurve/testMatchesDenseGridReference and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:UndefinedFunction'
+    --------------
+    Error Details:
+    --------------
+    Undefined function 'invertCurve' for input arguments of type 'string'.
+    
+    Error in testInvertCurve/testMatchesDenseGridReference (line 117)
+                    r = invertCurve(x, y, y0, "SE", se, "Z", z, "MaxWidth", w);
+================================================================================
+.
+================================================================================
+Error occurred in testInvertCurve/testCoverage and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:UndefinedFunction'
+    --------------
+    Error Details:
+    --------------
+    Undefined function 'invertCurve' for input arguments of type 'string'.
+    
+    Error in testInvertCurve/testCoverage (line 143)
+                    r = invertCurve(x, y, 0.4*b, "SE", se, "Z", 1.96);
+================================================================================
+..
+Done testInvertCurve
+__________
+
+Failure Summary:
+
+     Name                                                        Failed  Incomplete  Reason(s)
+    =========================================================================================================
+     testInvertCurve/testBadInput(bad=unsortedX)                   X                 Failed by verification.
+    ---------------------------------------------------------------------------------------------------------
+     testInvertCurve/testBadInput(bad=repeatedX)                   X                 Failed by verification.
+    ---------------------------------------------------------------------------------------------------------
+     testInvertCurve/testBadInput(bad=nanX)                        X                 Failed by verification.
+    ---------------------------------------------------------------------------------------------------------
+     testInvertCurve/testBadInput(bad=infY)                        X                 Failed by verification.
+    ---------------------------------------------------------------------------------------------------------
+     testInvertCurve/testBadInput(bad=complexY)                    X                 Failed by verification.
+    ---------------------------------------------------------------------------------------------------------
+     testInvertCurve/testBadInput(bad=sizeY)                       X                 Failed by verification.
+    ---------------------------------------------------------------------------------------------------------
+     testInvertCurve/testBadInput(bad=sizeSE)                      X                 Failed by verification.
+    ---------------------------------------------------------------------------------------------------------
+     testInvertCurve/testBadInput(bad=negSE)                       X                 Failed by verification.
+    ---------------------------------------------------------------------------------------------------------
+     testInvertCurve/testBadInput(bad=infSE)                       X                 Failed by verification.
+    ---------------------------------------------------------------------------------------------------------
+     testInvertCurve/testBadInput(bad=infY0)                       X                 Failed by verification.
+    ---------------------------------------------------------------------------------------------------------
+     testInvertCurve/testBadInput(bad=complexY0)                   X                 Failed by verification.
+    ---------------------------------------------------------------------------------------------------------
+     testInvertCurve/testBadInput(bad=fewPoints)                   X                 Failed by verification.
+    ---------------------------------------------------------------------------------------------------------
+     testInvertCurve/testBadInput(bad=noSE)                        X                 Failed by verification.
+    ---------------------------------------------------------------------------------------------------------
+     testInvertCurve/testBadInput(bad=negZ)                        X                 Failed by verification.
+    ---------------------------------------------------------------------------------------------------------
+     testInvertCurve/testBadInput(bad=nanZ)                        X                 Failed by verification.
+    ---------------------------------------------------------------------------------------------------------
+     testInvertCurve/testBadInput(bad=infZ)                        X                 Failed by verification.
+    ---------------------------------------------------------------------------------------------------------
+     testInvertCurve/testBadInput(bad=negWidth)                    X                 Failed by verification.
+    ---------------------------------------------------------------------------------------------------------
+     testInvertCurve/testBadInput(bad=nanWidth)                    X                 Failed by verification.
+    ---------------------------------------------------------------------------------------------------------
+     testInvertCurve/testClosedFormLine                            X         X       Errored.
+    ---------------------------------------------------------------------------------------------------------
+     testInvertCurve/testClosedFormVaryingSE                       X         X       Errored.
+    ---------------------------------------------------------------------------------------------------------
+     testInvertCurve/testDescending                                X         X       Errored.
+    ---------------------------------------------------------------------------------------------------------
+     testInvertCurve/testFoldIsMultiple                            X         X       Errored.
+    ---------------------------------------------------------------------------------------------------------
+     testInvertCurve/testNearPeakTwinsShareOneInterval             X         X       Errored.
+    ---------------------------------------------------------------------------------------------------------
+     testInvertCurve/testOutsideAndNearMiss                        X         X       Errored.
+    ---------------------------------------------------------------------------------------------------------
+     testInvertCurve/testNearMissElsewhereMakesMultiple            X         X       Errored.
+    ---------------------------------------------------------------------------------------------------------
+     testInvertCurve/testWidthLimitIsInclusiveAndUsesTotalWidth    X         X       Errored.
+    ---------------------------------------------------------------------------------------------------------
+     testInvertCurve/testFlatCurveIsNotPrecise                     X         X       Errored.
+    ---------------------------------------------------------------------------------------------------------
+     testInvertCurve/testEdgeFlag                                  X         X       Errored.
+    ---------------------------------------------------------------------------------------------------------
+     testInvertCurve/testDefaultsAreStated                         X         X       Errored.
+    ---------------------------------------------------------------------------------------------------------
+     testInvertCurve/testZeroSEGivesExactCrossing                  X         X       Errored.
+    ---------------------------------------------------------------------------------------------------------
+     testInvertCurve/testNaNHandling                               X         X       Errored.
+    ---------------------------------------------------------------------------------------------------------
+     testInvertCurve/testShapeAndColumnInput                       X         X       Errored.
+    ---------------------------------------------------------------------------------------------------------
+     testInvertCurve/testInvariances                               X         X       Errored.
+    ---------------------------------------------------------------------------------------------------------
+     testInvertCurve/testMatchesDenseGridReference                 X         X       Errored.
+    ---------------------------------------------------------------------------------------------------------
+     testInvertCurve/testCoverage                                  X         X       Errored.
+35 failed of 36 (no invertCurve yet)
