@@ -16,6 +16,9 @@ x = linspace(0, 1, 21);
 r = invertCurve(x, y, 0.2, SE=se, MaxWidth=0.06)
 ```
 
+`toolbox/examples/WorkedExample.m` runs on one simulated map. The full set of simulated maps behind the validation is
+in `validation/data`; it can be reused but not regenerated, because the simulator is not included.
+
 ## Limitations
 
 - A fold narrower than the spacing of x cannot be seen.
