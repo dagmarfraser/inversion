@@ -2,8 +2,9 @@
 
 **You have a curve. You have a result. Which input could have produced it?**
 
-Suppose you tested a medicine at many doses and drew the curve of dose against response. Now someone shows you a
-response. What dose were they on? Reading the curve backwards sounds easy, until the curve is noisy, or bends, or the
+Suppose you tested a medicine at many doses, measured its effect at each, and drew the curve. The **dose** is what you
+set. The **response** is what you measured: a drop in blood pressure, say. Now someone shows you a response. What dose
+were they on? Reading the curve backwards sounds easy, until the curve is noisy, or bends, or the
 response falls where the curve never goes.
 
 `inversion` reads the curve backwards for you in MATLAB. It gives the answer with an interval, and when the data
@@ -61,6 +62,9 @@ bars in the picture are those doses.
 
 Other words you will meet:
 
+- **Response (`y0`):** the value you measured and want to trace back. In the example it is the effect of a medicine; in your
+  work it might be a voltage, a score or a brightness. Called `y` along the curve.
+- **Dose (`x`):** the thing you set or want to find. In your work it might be a temperature, a concentration or a setting.
 - **Standard error (SE):** how uncertain the curve is at each dose. The shaded band is the curve plus or minus `Z` of them.
 - **`Z`:** how wide the band is. The default is 2.77; 1.96 is the usual 95% choice for one point.
 - **Interval (`lo` to `hi`):** the stretch of doses that fit. It is not a guarantee: see Limitations.
