@@ -11,7 +11,8 @@ cannot give one answer, it says so instead of guessing.
 
 ![Four panels of the same rising and falling curve. Response 2 gives one dose (ok). Response 3 fits two separate stretches of dose (multiple). Response 4.4 fits one wide stretch around the peak (imprecise). Response 6 is never reached (outside).](images/readmeStatuses.png)
 
-*The same made-up curve, four different responses. The black bar marks every dose that fits.*
+*The same made-up curve, four different responses. The black bar marks every dose that fits. For the third panel, answers wider than 1 were refused
+(`MaxWidth=1`).*
 
 It is not only for medicines. The same question turns up whenever you calibrate an instrument, read a temperature from
 a sensor, or ask which setting of a simulation matches what you measured.
