@@ -15,6 +15,8 @@ function r = invertCurve(x, y, y0, options)
 %     MaxWidth  largest total interval width, in units of x. Default Inf: no
 %               limit. Choose it for your problem; it decides what "precise
 %               enough" means.
+%     CompareR  also run the same inversion in R and report it in r.rInfo.
+%               Default false; true needs R (base R only, no packages).
 %
 %   Output: struct r, fields the size of y0
 %     x            estimate (mean of the crossings inside the interval), or NaN
@@ -24,6 +26,14 @@ function r = invertCurve(x, y, y0, options)
 %                  "missing" (y0 is NaN)
 %     nCrossings   times the curve meets y0
 %     touchesEdge  the interval reaches an end of x and may be cut short there
+%     rInfo        scalar struct: R's answer when CompareR is true. Fields
+%                  available, x, lo, hi, status, nCrossings, touchesEdge,
+%                  agree (R and MATLAB match: same statuses, x, lo and hi
+%                  within 1e-9 of the range of x), maxGap and message.
+%                  If R is missing or fails, invertCurve warns
+%                  (invertCurve:NoR, invertCurve:RFailed) and returns
+%                  available=false; if R disagrees it warns
+%                  invertCurve:RDisagrees. The MATLAB result is unaffected.
 %
 %   Limitations
 %     - A fold or dip narrower than the spacing of x cannot be seen.
@@ -40,6 +50,26 @@ function r = invertCurve(x, y, y0, options)
 %     [y, se] = curveFromReplicates(0.5*x + 0.02*randn(200, 21));
 %     r = invertCurve(x, y, 0.2, SE=se, MaxWidth=0.06)
 %
+%   Background
+%     This is inverse estimation (calibration): reading x off a curve for an
+%     observed y, with the interval formed by inverting a test (Eisenhart,
+%     1939; Brown, 1993; Osborne, 1991). invertCurve works on any curve given
+%     point by point with its SE, rather than on a fitted model. For fitted
+%     models, its intervals match R (lm, nls, predict) and the investr package
+%     (Greenwell & Schubert Kabban, 2014); see tests/testAgainstR.m and
+%     doc/WhyValidatedAgainstR.m.
+%
+%   References
+%     Brown PJ (1993). Measurement, Regression, and Calibration. Oxford:
+%       Clarendon Press.
+%     Eisenhart C (1939). The interpretation of certain regression methods
+%       and their use in biological and industrial research. Ann Math Stat
+%       10(2):162-186. doi:10.1214/aoms/1177732214
+%     Greenwell BM, Schubert Kabban CM (2014). investr: An R package for
+%       inverse estimation. R Journal 6(1):90-100. doi:10.32614/RJ-2014-009
+%     Osborne C (1991). Statistical calibration: a review. Int Stat Rev
+%       59(3):309-336. doi:10.2307/1403690
+%
 %   See also curveFromReplicates.
 %   Dagmar Scott Fraser, University of Birmingham (2026)
 arguments
@@ -49,6 +79,7 @@ arguments
     options.SE (1,:) double = []
     options.Z (1,1) double = 2.77
     options.MaxWidth (1,1) double = Inf
+    options.CompareR (1,1) logical = false
 end
 se = options.SE; Z = options.Z; W = options.MaxWidth;
 if isempty(se), error("invertCurve:NoSE", "SE is required: the standard error of y at each x."); end
@@ -62,6 +93,7 @@ if ~isreal(se) || any(isinf(se) | se < 0), error("invertCurve:InvalidSE", "SE mu
 if ~isreal(y0) || any(isinf(y0(:))), error("invertCurve:InvalidY0", "y0 must be real and not Inf."); end
 if ~isreal(Z) || ~isfinite(Z) || Z < 0, error("invertCurve:InvalidZ", "Z must be finite and non-negative."); end
 if ~isreal(W) || isnan(W) || W < 0, error("invertCurve:InvalidMaxWidth", "MaxWidth must be non-negative."); end
+raw = {x, y, se};   % for CompareR: R applies the rules to the raw input itself
 ok = ~isnan(y) & ~isnan(se); x = x(ok); y = y(ok); s = Z*se(ok);
 if numel(x) < 2, error("invertCurve:TooFewPoints", "Fewer than two usable points."); end
 
@@ -80,6 +112,11 @@ for k = 1:numel(y0)
     r.touchesEdge(k) = lo <= x(1) || hi >= x(end);
     if hi - lo > W*(1 + 1e-9), r.status(k) = "imprecise"; continue, end
     r.status(k) = "ok"; r.x(k) = mean(xc);
+end
+if options.CompareR
+    r.rInfo = inversion.internal.compareR(raw{:}, y0, Z, W, r);
+else
+    r.rInfo = inversion.internal.emptyRInfo(sz, "CompareR not requested");
 end
 end
 

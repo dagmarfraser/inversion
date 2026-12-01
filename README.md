@@ -1,26 +1,132 @@
 # inversion
 
-Given a curve known with error, and an observed value, which x could have produced it?
+**You have a curve. You have a result. Which input could have produced it?**
 
-**Status:** v0.1.1 (2026-11-30). The interface may change before 1.0.
+Suppose you tested a medicine at many doses, measured its effect at each, and drew the curve. The **dose** is what you
+set. The **response** is what you measured: a drop in blood pressure, say. Now someone shows you a response. What dose
+were they on? Reading the curve backwards sounds easy, until the curve is noisy, or bends, or the
+response falls where the curve never goes.
+
+`inversion` reads the curve backwards for you in MATLAB. It gives the answer with an interval, and when the data
+cannot give one answer, it says so instead of guessing.
+
+![Four panels of the same curve, which rises, falls and then levels off. Response 2 gives one dose (ok). Response 3.5 fits two separate stretches of dose (multiple). Response 4.5 fits one wide stretch around the peak (imprecise). Response 6 is never reached (outside).](images/readmeStatuses.png)
+
+*Read each panel as a path: start at the response on the left, go across to the curve, then down to the doses that fit
+(orange). The curve is made up. In the third panel, answers wider than 0.5 were refused (`MaxWidth=0.5`).*
+
+It is not only for medicines. The same question turns up whenever you calibrate an instrument, read a temperature from
+a sensor, or ask which setting of a simulation matches what you measured.
+
+## Install
+
+Download `Inversion Toolbox.mltbx` from the [Releases page](https://github.com/dagmarfraser/inversion/releases) and
+double-click it. Or clone this repository and run `addpath('toolbox')`. You need no other toolboxes. The package asks
+for MATLAB R2025a or later, and has been run on R2026a only.
+
+## Try it
+
+Copy, paste, run:
+
+```matlab
+rng(1)
+dose  = linspace(0, 10, 41);
+draws = 2.6*(1-exp(-dose)) + 2*exp(-(dose-4).^2/3) + 0.3*randn(50, 41);  % 50 noisy copies: up, down, then level
+[y, se] = curveFromReplicates(draws);        % the curve and its standard error
+r = invertCurve(dose, y, [2 3.5 6], SE=se);  % which dose gave a response of 2, 3.5 or 6?
+table([2; 3.5; 6], r.x(:), r.lo(:), r.hi(:), r.status(:), VariableNames=["response" "dose" "lo" "hi" "status"])
+```
+
+| response | dose | lo | hi | status |
+|---|---|---|---|---|
+| 2 | 1.21 | 1.07 | 1.32 | ok |
+| 3.5 | NaN | NaN | NaN | multiple |
+| 6 | NaN | NaN | NaN | outside |
+
+A response of 2 has one answer, so you get a dose and an interval. A response of 3.5 happens on the way up and again on
+the way down, so you get `multiple`, not a guess. The curve never reaches 6, so you get `outside`. Set `MaxWidth` and
+an answer that is too vague is reported as `imprecise`, as at 4.5 in the picture.
+
+### What the words mean
+
+The toolbox always answers one question: **which doses fit this response, given how uncertain the curve is?** The
+orange in the picture is those doses.
+
+| Status | In plain words | What you can do |
+|---|---|---|
+| `ok` | Among the doses you tested, those that fit form one stretch, and it is narrow enough. You get an answer and its interval. | Use it, if you know the curve does not come back to this response beyond the doses you tested. |
+| `multiple` | Two or more separate stretches fit. Often the curve rises and then falls, so the same response happens twice. It can also happen without a second crossing, when another part of the curve comes close enough to the response to be confused with it. | Bring in other information, such as which side of the peak you are on. |
+| `imprecise` | One stretch fits, but it is wider than `MaxWidth`, the limit you chose. Typical near a peak or on a flat part, where many doses give almost the same response. The interval is still reported. | Measure the curve better, or choose a wider limit before you look. |
+| `outside` | The curve never reaches that response. | Check the units and the range of doses you tested. |
+| `missing` | You asked about a missing value (`NaN`). | |
+
+Other words you will meet:
+
+- **Response (`y0`):** the value you measured and want to trace back. In the example it is the effect of a medicine; in your
+  work it might be a voltage, a score or a brightness. Called `y` along the curve.
+- **Dose (`x`):** the thing you set or want to find. In your work it might be a temperature, a concentration or a setting.
+- **Standard error (SE):** how uncertain the curve is at each dose. The shaded band is the curve plus or minus `Z` of them.
+- **`Z`:** how wide the band is. The default is 2.77; 1.96 is the usual 95% choice for one point.
+- **Interval (`lo` to `hi`):** the stretch of doses that fit. It is not a guarantee: see Limitations.
+- **`MaxWidth`:** the widest interval you are willing to call an answer. The default is no limit, so `imprecise` appears only
+  once you set it.
+- **`nCrossings`:** how many times the curve itself meets the response.
+- **`touchesEdge`:** the interval reaches the first or last dose you tested, so it may be cut short there.
+
+Is your response a single new measurement? Then add its own spread, with `SE=hypot(se, sigma)`, or the interval will
+be too narrow.
+
+## Pairs well with monotonicity
+
+[`monotonicity`](https://github.com/dagmarfraser/monotonicity) looks at the curve's shape: where does it rise, and where
+does it fall? `inversion` then reads it backwards. Use the first to see why an answer might be `multiple`, and the
+second to get the answer. On the example above, with both toolboxes installed:
+
+```matlab
+s = findMonotonicSegments(dose, y, YReplicates=draws);
+fprintf('rises from dose %.2f to %.2f\n', s.rise.x(1), s.rise.x(end));
+fprintf('falls from dose %.2f to %.2f\n', s.desc.x(end), s.desc.x(1));
+```
+
+```
+rises from dose 0.00 to 4.00
+falls from dose 4.00 to 7.25
+```
+
+That is why a response of 3.5 has two answers. `monotonicity` describes the curve; it does not protect you from an answer that
+is too vague, or from a second region that comes close. `inversion` checks for those itself. Neither toolbox needs the other. A segment is a trend and can contain small
+reversals, so use `invertCurve`, not the segments, to read a value backwards.
+
+## Help and contributing
+
+Questions, bugs and ideas are welcome. Please [open an issue](https://github.com/dagmarfraser/inversion/issues), with
+a short example if you can. Pull requests are welcome too; please add a test. To go further, see
+`toolbox/doc/GettingStarted.m` and `toolbox/examples/WorkedExample.m`.
+
+## How it works
+
+**Status:** v0.2.0 (2026-12-01). The interface may change before 1.0.
 
 `invertCurve` finds every x whose curve value is within `Z` standard errors of the observed value. It
 answers only if the curve meets the value, the set is one interval, and the interval is no wider than
 `MaxWidth`. Otherwise it returns NaN and says why: `outside`, `multiple` or `imprecise`.
 `curveFromReplicates` turns repeated draws into a median curve and its standard error.
 
-```matlab
-addpath('toolbox')
-x = linspace(0, 1, 21);
-[y, se] = curveFromReplicates(0.5*x + 0.02*randn(200, 21));
-r = invertCurve(x, y, 0.2, SE=se, MaxWidth=0.06)
-```
+This is inverse estimation, or calibration (Eisenhart, 1939; Osborne, 1991; Brown, 1993), for a curve given point by
+point with its standard error rather than as a fitted model.
+
+`CompareR=true` also runs the same inversion in R (base R only) and puts R's answer in `r.rInfo`. If R is missing or
+fails, `invertCurve` warns and sets `r.rInfo.available` to false; if R disagrees, it warns `invertCurve:RDisagrees`.
+Rscript is looked for on the PATH and in the standard install folders; set `INVERSION_RSCRIPT` to choose one.
+`toolbox/doc/WhyValidatedAgainstR.m` shows both comparisons with R.
 
 `toolbox/examples/WorkedExample.m` runs on one simulated map. The full set of simulated maps behind the validation is
 in `validation/data`; it can be reused but not regenerated, because the simulator is not included.
 
 ## Limitations
 
+- **Only the x you tested.** `ok` means one answer within your range. If the curve could come back to the same value beyond
+  it, the answer might not be unique, and the toolbox cannot know.
 - A fold narrower than the spacing of x cannot be seen.
 - With `SE` the standard error of the curve, the interval covers error in the curve only. For one new
   observation with SD `sigma`, pass `SE=hypot(se, sigma)`: the classical inverse-estimation interval.
@@ -36,8 +142,70 @@ in `validation/data`; it can be reused but not regenerated, because the simulato
 - Coverage on one simulated straight line; 43 deliberate code changes (`validation/mutationCheck_v001.m`).
 - Intervals against R (`tests/testAgainstR.m`): 14 inverse-estimation cases (line, quadratic, Michaelis-Menten,
   fold), for the mean response and for one new observation. Reference values are stored, so no R is needed; a live
-  run checks them when Rscript is present. Where the R package `investr` is installed (1.4.2 here) its 8 intervals are
-  compared with the reference too.
+  run checks them when Rscript is present. Where the R package `investr` (Greenwell & Schubert Kabban, 2014) is
+  installed (1.4.2 here) its 8 intervals are compared with the reference too.
+- `CompareR` (`tests/testCompareR.m`): live agreement with R on every status, missing points, zero SE, exact zeros
+  and column input, and each way R can be missing, fail or disagree. On 150 random curves and 12,750 values of y0 R
+  and MATLAB gave the same status every time, with x and the interval ends equal to within 1e-15 of the range of x
+  (`validation/compareRStress_v001.m`). 10 deliberate changes to the R side are all caught
+  (`validation/mutationCheckR_v001.m`).
 - Not tested: correlated errors between points, few draws.
 
-Base MATLAB only. Minimum release R2021a (not run on releases other than R2026a). MIT licence.
+Base MATLAB only; `CompareR` also needs R. The functions should run from R2022a (`writelines`, for `CompareR`; the rest
+from R2021a) and the doc page needs R2025a, the packaged minimum. Only R2026a has been run. `CompareR`
+has not been run on Windows. MIT licence.
+
+## Related work
+
+The idea is not new. Reading a value backwards through a curve is calibration, or inverse estimation, and statisticians have
+studied it since at least Eisenhart (1939; reviewed by Osborne, 1991). In R, `investr` does it for fitted models (Greenwell &
+Schubert Kabban, 2014).
+
+The closest published relative we know of is Witt and Malamud (2013, section 9). They correct a measured quantity by
+simulating it across known true values and inverting that relation, with an interval. They take the mean to grow steadily
+with the true value, and note a case where it does not. Indirect inference (Gourieroux et al., 1993) also matches a simulated
+statistic to an observed one, and needs the relation to be one to one, which a curve that folds breaks. Wieland et al. (2021)
+give the vocabulary: whether an answer is unique in principle (structural), or precise enough once the data's own uncertainty
+is counted (practical).
+
+What this toolbox adds is small: a MATLAB function for a curve given point by point, which tells you when the answer is not
+unique, too vague or out of reach, instead of returning a number anyway.
+
+## How to cite
+
+Fraser DS (2026). inversion: a MATLAB toolbox for inverse estimation on a curve known with error (v0.2.0).
+https://github.com/dagmarfraser/inversion (see `CITATION.cff`).
+
+## References
+
+- Brent RP (1973). Algorithms for Minimization without Derivatives. Englewood Cliffs, NJ: Prentice-Hall. (`uniroot`,
+  used by the R comparison.)
+- Brown PJ (1993). Measurement, Regression, and Calibration. Oxford: Clarendon Press.
+- Eisenhart C (1939). The interpretation of certain regression methods and their use in biological and industrial
+  research. Annals of Mathematical Statistics 10(2):162-186. doi:10.1214/aoms/1177732214
+- Gourieroux C, Monfort A, Renault E (1993). Indirect inference. Journal of Applied Econometrics 8(S1):S85-S118.
+  doi:10.1002/jae.3950080507
+- Greenwell BM, Schubert Kabban CM (2014). investr: An R package for inverse estimation. The R Journal 6(1):90-100.
+  doi:10.32614/RJ-2014-009
+- Osborne C (1991). Statistical calibration: a review. International Statistical Review 59(3):309-336.
+  doi:10.2307/1403690
+- R Core Team (2026). R: A Language and Environment for Statistical Computing. Vienna, Austria: R Foundation for
+  Statistical Computing. doi:10.32614/R.manuals
+- Wieland FG, Hauber AL, Rosenblatt M, Tönsing C, Timmer J (2021). On structural and practical identifiability. Current Opinion
+  in Systems Biology 25:60-69. doi:10.1016/j.coisb.2021.03.005
+- Witt A, Malamud BD (2013). Quantification of long-range persistence in geophysical time series: conventional and
+  benchmark-based improvement techniques. Surveys in Geophysics 34(5):541-651. doi:10.1007/s10712-012-9217-8
+
+Data used in the tests and examples:
+
+- Ezekiel M (1930). Methods of Correlation Analysis. New York: Wiley. (R's `cars` data.)
+- Treloar MA (1974). Effects of Puromycin on Galactosyltransferase in Golgi Membranes. MSc thesis, University of
+  Toronto; via Bates DM, Watts DG (1988). Nonlinear Regression Analysis and Its Applications, Appendix A1.3. New
+  York: Wiley. (R's `Puromycin` data.)
+- Cook JL, Fraser DS, Hickman LJ, Brewer R, Huh D (2026). The relationship between speed and curvature differs in
+  autistic and non-autistic tracing movements. Scientific Reports 16:9175. doi:10.1038/s41598-026-37067-z
+- Hickman LJ, Sowden-Carvalho SL, Fraser DS, Schuster BA, Rybicki AJ, Galea JM, Cook JL (2024). Dopaminergic
+  manipulations affect the modulation and meta-modulation of movement speed: Evidence from two pharmacological
+  interventions. Behavioural Brain Research 474:115213. doi:10.1016/j.bbr.2024.115213
+
+The last two are sources of dataset-level summaries used to set the simulated conditions (`validation/data/README.md`).
