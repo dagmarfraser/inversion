@@ -24,7 +24,7 @@ for k = 1:4
     end
     plot(ax, 0, v, 'o', 'MarkerSize', 9, 'MarkerFaceColor', ink, 'MarkerEdgeColor', 'w', 'Clipping','off')
     lx = [6.2 .2 .2 .2]; if head(k) == "ok", plot(ax, [last 8.6], [v v], ':', 'Color', mute, 'LineWidth', 1.2); end
-    text(ax, lx(k), v+.08, sprintf('response %g', v), 'Color', ink, 'FontSize', 13, 'VerticalAlignment','bottom')
+    va = ["bottom" "top" "bottom" "bottom"]; dy = [.08 -.08 .08 .08]; text(ax, lx(k), v+dy(k), sprintf('response %g', v), 'Color', ink, 'FontSize', 13, 'VerticalAlignment', va(k))
     switch head(k)
         case "ok",        text(ax, b+.25, .75, sprintf('dose %.2f\n(%.2f to %.2f)', r.x(k), r.lo(k), r.hi(k)), 'Color', ink, 'FontSize', 13)
         case "multiple",  text(ax, b(1)+.25, .55, sprintf('%.1f to %.1f', a(1), b(1)), 'Color', ink, 'FontSize', 13); text(ax, b(2)+.25, .55, sprintf('or %.1f to %.1f', a(2), b(2)), 'Color', ink, 'FontSize', 13)
