@@ -105,7 +105,7 @@ a short example if you can. Pull requests are welcome too; please add a test. To
 
 ## How it works
 
-**Status:** v0.2.0 (2026-12-01). The interface may change before 1.0.
+**Status:** v0.2.1 (2026-12-01). The interface may change before 1.0.
 
 `invertCurve` finds every x whose curve value is within `Z` standard errors of the observed value. It
 answers only if the curve meets the value, the set is one interval, and the interval is no wider than
@@ -143,7 +143,7 @@ in `validation/data`; it can be reused but not regenerated, because the simulato
 - Intervals against R (`tests/testAgainstR.m`): 14 inverse-estimation cases (line, quadratic, Michaelis-Menten,
   fold), for the mean response and for one new observation. Reference values are stored, so no R is needed; a live
   run checks them when Rscript is present. Where the R package `investr` (Greenwell & Schubert Kabban, 2014) is
-  installed (1.4.2 here) its 8 intervals are compared with the reference too.
+  installed (1.4.2 here) its 8 intervals, for the line and the Michaelis-Menten fit only, are compared with the reference too.
 - `CompareR` (`tests/testCompareR.m`): live agreement with R on every status, missing points, zero SE, exact zeros
   and column input, and each way R can be missing, fail or disagree. On 150 random curves and 12,750 values of y0 R
   and MATLAB gave the same status every time, with x and the interval ends equal to within 1e-15 of the range of x
@@ -173,7 +173,7 @@ unique, too vague or out of reach, instead of returning a number anyway.
 
 ## How to cite
 
-Fraser DS (2026). inversion: a MATLAB toolbox for inverse estimation on a curve known with error (v0.2.0).
+Fraser DS (2026). inversion: a MATLAB toolbox for inverse estimation on a curve known with error (v0.2.1).
 https://github.com/dagmarfraser/inversion (see `CITATION.cff`).
 
 ## References

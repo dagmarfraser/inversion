@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.2.1 -- 2026-12-01
+
+Documentation only. The doc page `WhyValidatedAgainstR.m` said all four fitted models were compared with investr; only the
+straight line and the Michaelis-Menten fit are. The quadratic and the fold are checked against base R. The code that runs is
+unchanged.
+
 ## v0.2.0 -- 2026-12-01
 
 - `invertCurve(..., CompareR=true)` runs the same inversion in R (base R: `approxfun` and `uniroot`) and returns R's
