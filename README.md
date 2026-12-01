@@ -46,6 +46,26 @@ an answer that is too vague is reported as `imprecise`.
 Is your response a single new measurement? Then add its own spread, with `SE=hypot(se, sigma)`, or the interval will
 be too narrow.
 
+## Pairs well with monotonicity
+
+[`monotonicity`](https://github.com/dagmarfraser/monotonicity) looks at the curve's shape: where does it rise, and where
+does it fall? `inversion` then reads it backwards. Use the first to see why an answer might be `multiple`, and the
+second to get the answer. On the example above, with both toolboxes installed:
+
+```matlab
+s = findMonotonicSegments(dose, y, YReplicates=draws);
+fprintf('rises from dose %.2f to %.2f\n', s.rise.x(1), s.rise.x(end));
+fprintf('falls from dose %.2f to %.2f\n', s.desc.x(end), s.desc.x(1));
+```
+
+```
+rises from dose 0.00 to 3.75
+falls from dose 5.00 to 10.00
+```
+
+That is why a response of 3 has two answers. Neither toolbox needs the other. A segment is a trend and can contain small
+reversals, so use `invertCurve`, not the segments, to read a value backwards.
+
 ## Help and contributing
 
 Questions, bugs and ideas are welcome. Please [open an issue](https://github.com/dagmarfraser/inversion/issues), with
