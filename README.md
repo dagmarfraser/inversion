@@ -93,7 +93,8 @@ rises from dose 0.00 to 3.75
 falls from dose 5.00 to 10.00
 ```
 
-That is why a response of 3 has two answers. Neither toolbox needs the other. A segment is a trend and can contain small
+That is why a response of 3 has two answers. `monotonicity` describes the curve; it does not protect you from an answer that
+is too vague, or from a second region that comes close. `inversion` checks for those itself. Neither toolbox needs the other. A segment is a trend and can contain small
 reversals, so use `invertCurve`, not the segments, to read a value backwards.
 
 ## Help and contributing
