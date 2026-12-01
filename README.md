@@ -10,10 +10,10 @@ response falls where the curve never goes.
 `inversion` reads the curve backwards for you in MATLAB. It gives the answer with an interval, and when the data
 cannot give one answer, it says so instead of guessing.
 
-![Four panels of the same rising and falling curve. Response 2 gives one dose (ok). Response 3 fits two separate stretches of dose (multiple). Response 4.4 fits one wide stretch around the peak (imprecise). Response 6 is never reached (outside).](images/readmeStatuses.png)
+![Four panels of the same curve, which rises, falls and then levels off. Response 2 gives one dose (ok). Response 3.5 fits two separate stretches of dose (multiple). Response 4.5 fits one wide stretch around the peak (imprecise). Response 6 is never reached (outside).](images/readmeStatuses.png)
 
 *Read each panel as a path: start at the response on the left, go across to the curve, then down to the doses that fit
-(orange). The curve is made up. In the third panel, answers wider than 1 were refused (`MaxWidth=1`).*
+(orange). The curve is made up. In the third panel, answers wider than 0.5 were refused (`MaxWidth=0.5`).*
 
 It is not only for medicines. The same question turns up whenever you calibrate an instrument, read a temperature from
 a sensor, or ask which setting of a simulation matches what you measured.
@@ -31,21 +31,21 @@ Copy, paste, run:
 ```matlab
 rng(1)
 dose  = linspace(0, 10, 41);
-draws = 3*dose.*exp(-dose/4) + 0.3*randn(50, 41);  % 50 noisy copies of a curve that rises, then falls
-[y, se] = curveFromReplicates(draws);              % the curve and its standard error
-r = invertCurve(dose, y, [2 3 6], SE=se);          % which dose gave a response of 2, 3 or 6?
-table([2; 3; 6], r.x(:), r.lo(:), r.hi(:), r.status(:), VariableNames=["response" "dose" "lo" "hi" "status"])
+draws = 2.6*(1-exp(-dose)) + 2*exp(-(dose-4).^2/3) + 0.3*randn(50, 41);  % 50 noisy copies: up, down, then level
+[y, se] = curveFromReplicates(draws);        % the curve and its standard error
+r = invertCurve(dose, y, [2 3.5 6], SE=se);  % which dose gave a response of 2, 3.5 or 6?
+table([2; 3.5; 6], r.x(:), r.lo(:), r.hi(:), r.status(:), VariableNames=["response" "dose" "lo" "hi" "status"])
 ```
 
 | response | dose | lo | hi | status |
 |---|---|---|---|---|
-| 2 | 0.80 | 0.73 | 0.88 | ok |
-| 3 | NaN | NaN | NaN | multiple |
+| 2 | 1.21 | 1.07 | 1.32 | ok |
+| 3.5 | NaN | NaN | NaN | multiple |
 | 6 | NaN | NaN | NaN | outside |
 
-A response of 2 has one answer, so you get a dose and an interval. A response of 3 happens on the way up and again on
+A response of 2 has one answer, so you get a dose and an interval. A response of 3.5 happens on the way up and again on
 the way down, so you get `multiple`, not a guess. The curve never reaches 6, so you get `outside`. Set `MaxWidth` and
-an answer that is too vague is reported as `imprecise`, as at 4.4 in the picture.
+an answer that is too vague is reported as `imprecise`, as at 4.5 in the picture.
 
 ### What the words mean
 
@@ -54,7 +54,7 @@ orange in the picture is those doses.
 
 | Status | In plain words | What you can do |
 |---|---|---|
-| `ok` | The doses that fit form one stretch, and it is narrow enough. You get an answer and its interval. | Use it. |
+| `ok` | Among the doses you tested, those that fit form one stretch, and it is narrow enough. You get an answer and its interval. | Use it, if you know the curve does not come back to this response beyond the doses you tested. |
 | `multiple` | Two or more separate stretches fit. Often the curve rises and then falls, so the same response happens twice. It can also happen without a second crossing, when another part of the curve comes close enough to the response to be confused with it. | Bring in other information, such as which side of the peak you are on. |
 | `imprecise` | One stretch fits, but it is wider than `MaxWidth`, the limit you chose. Typical near a peak or on a flat part, where many doses give almost the same response. The interval is still reported. | Measure the curve better, or choose a wider limit before you look. |
 | `outside` | The curve never reaches that response. | Check the units and the range of doses you tested. |
@@ -89,11 +89,11 @@ fprintf('falls from dose %.2f to %.2f\n', s.desc.x(end), s.desc.x(1));
 ```
 
 ```
-rises from dose 0.00 to 3.75
-falls from dose 5.00 to 10.00
+rises from dose 0.00 to 4.00
+falls from dose 4.00 to 7.25
 ```
 
-That is why a response of 3 has two answers. `monotonicity` describes the curve; it does not protect you from an answer that
+That is why a response of 3.5 has two answers. `monotonicity` describes the curve; it does not protect you from an answer that
 is too vague, or from a second region that comes close. `inversion` checks for those itself. Neither toolbox needs the other. A segment is a trend and can contain small
 reversals, so use `invertCurve`, not the segments, to read a value backwards.
 
@@ -125,6 +125,8 @@ in `validation/data`; it can be reused but not regenerated, because the simulato
 
 ## Limitations
 
+- **Only the x you tested.** `ok` means one answer within your range. If the curve could come back to the same value beyond
+  it, the answer might not be unique, and the toolbox cannot know.
 - A fold narrower than the spacing of x cannot be seen.
 - With `SE` the standard error of the curve, the interval covers error in the curve only. For one new
   observation with SD `sigma`, pass `SE=hypot(se, sigma)`: the classical inverse-estimation interval.

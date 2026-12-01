@@ -1,8 +1,8 @@
-% The README picture: one panel per status, read as a path. Across from the response to the curve, then down to the
+% The README picture (v004: a curve that settles above 2, so that 'ok' stays unique if the dose range is extended): one panel per status, read as a path. Across from the response to the curve, then down to the
 % doses that fit. Run from images/. Doses that fit = every dose whose curve value is within Z SE of the response.
-addpath('../toolbox'); rng(1); W = 1;
-dose = linspace(0, 10, 41); draws = 3*dose.*exp(-dose/4) + 0.3*randn(50, 41); [y, se] = curveFromReplicates(draws);
-y0 = [2 3 4.4 6]; r = invertCurve(dose, y, y0, SE=se, MaxWidth=W);
+addpath('../toolbox'); rng(1); W = 0.5;
+dose = linspace(0, 10, 41); draws = 2.6*(1-exp(-dose)) + 2*exp(-(dose-4).^2/3) + 0.3*randn(50, 41); [y, se] = curveFromReplicates(draws);
+y0 = [2 3.5 4.5 6]; r = invertCurve(dose, y, y0, SE=se, MaxWidth=W);
 assert(isequal(r.status, ["ok" "multiple" "imprecise" "outside"]), strjoin(r.status));
 xf = linspace(0, 10, 10001); yf = interp1(dose, y, xf); bf = 2.77*interp1(dose, se, xf);
 head = ["ok" "multiple" "imprecise" "outside"];
@@ -23,11 +23,11 @@ for k = 1:4
         plot(ax, [a(j) b(j)], [0 0], '-', 'Color', org, 'LineWidth', 6)
     end
     plot(ax, 0, v, 'o', 'MarkerSize', 9, 'MarkerFaceColor', ink, 'MarkerEdgeColor', 'w', 'Clipping','off')
-    lx = [3.6 3.4 .2 .2]; if head(k) == "ok", plot(ax, [last 5.9], [v v], ':', 'Color', mute, 'LineWidth', 1.2); end
+    lx = [6.2 .2 .2 .2]; if head(k) == "ok", plot(ax, [last 8.6], [v v], ':', 'Color', mute, 'LineWidth', 1.2); end
     text(ax, lx(k), v+.08, sprintf('response %g', v), 'Color', ink, 'FontSize', 13, 'VerticalAlignment','bottom')
     switch head(k)
         case "ok",        text(ax, b+.25, .75, sprintf('dose %.2f\n(%.2f to %.2f)', r.x(k), r.lo(k), r.hi(k)), 'Color', ink, 'FontSize', 13)
-        case "multiple",  text(ax, b(1)+.25, .75, sprintf('%.1f to %.1f', a(1), b(1)), 'Color', ink, 'FontSize', 13); text(ax, a(2)-.2, .75, sprintf('or %.1f to %.1f', a(2), b(2)), 'Color', ink, 'FontSize', 13, 'HorizontalAlignment','right')
+        case "multiple",  text(ax, b(1)+.25, .55, sprintf('%.1f to %.1f', a(1), b(1)), 'Color', ink, 'FontSize', 13); text(ax, b(2)+.25, .55, sprintf('or %.1f to %.1f', a(2), b(2)), 'Color', ink, 'FontSize', 13)
         case "imprecise", text(ax, b+.25, .75, sprintf('anywhere from\n%.1f to %.1f', a, b), 'Color', ink, 'FontSize', 13)
         otherwise,        text(ax, 5, 5.2, 'the line never meets the curve', 'Color', ink, 'FontSize', 13, 'HorizontalAlignment','center')
     end
