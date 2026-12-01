@@ -155,6 +155,20 @@ Base MATLAB only; `CompareR` also needs R. The functions should run from R2022a 
 from R2021a) and the doc page needs R2025a, the packaged minimum. Only R2026a has been run. `CompareR`
 has not been run on Windows. MIT licence.
 
+## Related work
+
+Reading a simulated or measured relation backwards has been done before, and this toolbox does not claim the idea. Witt and
+Malamud (2013, section 9) correct a measured quantity by simulating it across known true values and inverting that relation;
+they work with a smooth mean that grows with the true value, and note a case where it does not. Indirect inference
+(Gourieroux et al., 1993) fits a model by matching a simulated statistic, and needs the relation to be one to one, which a curve that
+folds breaks. Wieland et al. (2021) give the vocabulary: whether an answer is unique in principle (structural) or only once the
+data's own uncertainty is counted (practical). `multiple` and `imprecise` are our words for similar distinctions.
+
+## How to cite
+
+Fraser DS (2026). inversion: a MATLAB toolbox for inverse estimation on a curve known with error (v0.2.0).
+https://github.com/dagmarfraser/inversion (see `CITATION.cff`).
+
 ## References
 
 - Brent RP (1973). Algorithms for Minimization without Derivatives. Englewood Cliffs, NJ: Prentice-Hall. (`uniroot`,
@@ -166,8 +180,14 @@ has not been run on Windows. MIT licence.
   doi:10.32614/RJ-2014-009
 - Osborne C (1991). Statistical calibration: a review. International Statistical Review 59(3):309-336.
   doi:10.2307/1403690
+- Gourieroux C, Monfort A, Renault E (1993). Indirect inference. Journal of Applied Econometrics 8(S1):S85-S118.
+  doi:10.1002/jae.3950080507
 - R Core Team (2026). R: A Language and Environment for Statistical Computing. Vienna, Austria: R Foundation for
   Statistical Computing. doi:10.32614/R.manuals
+- Wieland FG, Hauber AL, Rosenblatt M, Tönsing C, Timmer J (2021). On structural and practical identifiability. Current Opinion
+  in Systems Biology 25:60-69. doi:10.1016/j.coisb.2021.03.005
+- Witt A, Malamud BD (2013). Quantification of long-range persistence in geophysical time series: conventional and
+  benchmark-based improvement techniques. Surveys in Geophysics 34(5):541-651. doi:10.1007/s10712-012-9217-8
 
 Data used in the tests and examples:
 

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "inversion: a MATLAB toolbox for inverse estimation on a curve known with error"
+type: software
+authors:
+  - family-names: Fraser
+    given-names: Dagmar Scott
+    affiliation: University of Birmingham
+    email: d.s.fraser@bham.ac.uk
+    orcid: "https://orcid.org/0000-0002-9241-7772"
+repository-code: "https://github.com/dagmarfraser/inversion"
+license: MIT
+version: 0.2.0
+date-released: 2026-12-01
+keywords:
+  - inverse estimation
+  - calibration
+  - confidence interval
+  - identifiability
+  - MATLAB
