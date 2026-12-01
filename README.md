@@ -9,7 +9,9 @@ response falls where the curve never goes.
 `inversion` reads the curve backwards for you in MATLAB. It gives the answer with an interval, and when the data
 cannot give one answer, it says so instead of guessing.
 
-![A noisy dose and response curve. Response 2 has one dose, response 3 has two, and response 6 is never reached.](images/readmeExample.png)
+![Four panels of the same rising and falling curve. Response 2 gives one dose (ok). Response 3 fits two separate stretches of dose (multiple). Response 4.4 fits one wide stretch around the peak (imprecise). Response 6 is never reached (outside).](images/readmeStatuses.png)
+
+*The same made-up curve, four different responses. The black bar marks every dose that fits.*
 
 It is not only for medicines. The same question turns up whenever you calibrate an instrument, read a temperature from
 a sensor, or ask which setting of a simulation matches what you measured.
@@ -41,7 +43,30 @@ table([2; 3; 6], r.x(:), r.lo(:), r.hi(:), r.status(:), VariableNames=["response
 
 A response of 2 has one answer, so you get a dose and an interval. A response of 3 happens on the way up and again on
 the way down, so you get `multiple`, not a guess. The curve never reaches 6, so you get `outside`. Set `MaxWidth` and
-an answer that is too vague is reported as `imprecise`.
+an answer that is too vague is reported as `imprecise`, as at 4.4 in the picture.
+
+### What the words mean
+
+The toolbox always answers one question: **which doses fit this response, given how uncertain the curve is?** The black
+bars in the picture are those doses.
+
+| Status | In plain words | What you can do |
+|---|---|---|
+| `ok` | The doses that fit form one stretch, and it is narrow enough. You get an answer and its interval. | Use it. |
+| `multiple` | Two or more separate stretches fit. Often the curve rises and then falls, so the same response happens twice. It can also happen without a second crossing, when another part of the curve comes close enough to the response to be confused with it. | Bring in other information, such as which side of the peak you are on. |
+| `imprecise` | One stretch fits, but it is wider than `MaxWidth`, the limit you chose. Typical near a peak or on a flat part, where many doses give almost the same response. The interval is still reported. | Measure the curve better, or choose a wider limit before you look. |
+| `outside` | The curve never reaches that response. | Check the units and the range of doses you tested. |
+| `missing` | You asked about a missing value (`NaN`). | |
+
+Other words you will meet:
+
+- **Standard error (SE):** how uncertain the curve is at each dose. The shaded band is the curve plus or minus `Z` of them.
+- **`Z`:** how wide the band is. The default is 2.77; 1.96 is the usual 95% choice for one point.
+- **Interval (`lo` to `hi`):** the stretch of doses that fit. It is not a guarantee: see Limitations.
+- **`MaxWidth`:** the widest interval you are willing to call an answer. The default is no limit, so `imprecise` appears only
+  once you set it.
+- **`nCrossings`:** how many times the curve itself meets the response.
+- **`touchesEdge`:** the interval reaches the first or last dose you tested, so it may be cut short there.
 
 Is your response a single new measurement? Then add its own spread, with `SE=hypot(se, sigma)`, or the interval will
 be too narrow.
