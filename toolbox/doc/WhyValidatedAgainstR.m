@@ -47,7 +47,7 @@ end
 %[text] - Ezekiel M (1930). Methods of Correlation Analysis. New York: Wiley. (The `cars` data.)
 %[text] - Greenwell BM, Schubert Kabban CM (2014). investr: An R package for inverse estimation. The R Journal 6(1):90-100. doi:10.32614/RJ-2014-009
 %[text] - Osborne C (1991). Statistical calibration: a review. International Statistical Review 59(3):309-336. doi:10.2307/1403690
-%[text] - R Core Team (2026). R: A Language and Environment for Statistical Computing. Vienna: R Foundation for Statistical Computing. https://www.R-project.org
+%[text] - R Core Team (2026). R: A Language and Environment for Statistical Computing. Vienna, Austria: R Foundation for Statistical Computing. doi:10.32614/R.manuals
 
 %[appendix]{"version":"1.0"}
 %---

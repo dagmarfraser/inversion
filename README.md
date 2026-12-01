@@ -53,7 +53,8 @@ in `validation/data`; it can be reused but not regenerated, because the simulato
   (`validation/mutationCheckR_v001.m`).
 - Not tested: correlated errors between points, few draws.
 
-Base MATLAB only; `CompareR` also needs R. Minimum release R2021a (not run on releases other than R2026a). `CompareR`
+Base MATLAB only; `CompareR` also needs R. The functions should run from R2022a (`writelines`, for `CompareR`; the rest
+from R2021a) and the doc page needs R2025a, the packaged minimum. Only R2026a has been run. `CompareR`
 has not been run on Windows. MIT licence.
 
 ## References
@@ -67,17 +68,15 @@ has not been run on Windows. MIT licence.
   doi:10.32614/RJ-2014-009
 - Osborne C (1991). Statistical calibration: a review. International Statistical Review 59(3):309-336.
   doi:10.2307/1403690
-- Stuart A, Ord JK (1994). Kendall's Advanced Theory of Statistics, Vol. 1: Distribution Theory, 6th ed. London:
-  Arnold. (Standard error of the median, used by `curveFromReplicates`.)
-- R Core Team (2026). R: A Language and Environment for Statistical Computing. Vienna: R Foundation for Statistical
-  Computing. https://www.R-project.org
+- R Core Team (2026). R: A Language and Environment for Statistical Computing. Vienna, Austria: R Foundation for
+  Statistical Computing. doi:10.32614/R.manuals
 
 Data used in the tests and examples:
 
 - Ezekiel M (1930). Methods of Correlation Analysis. New York: Wiley. (R's `cars` data.)
 - Treloar MA (1974). Effects of Puromycin on Galactosyltransferase in Golgi Membranes. MSc thesis, University of
-  Toronto; via Bates DM, Watts DG (1988). Nonlinear Regression Analysis and Its Applications. New York: Wiley. (R's
-  `Puromycin` data.)
+  Toronto; via Bates DM, Watts DG (1988). Nonlinear Regression Analysis and Its Applications, Appendix A1.3. New
+  York: Wiley. (R's `Puromycin` data.)
 - Cook JL, Fraser DS, Hickman LJ, Brewer R, Huh D (2026). The relationship between speed and curvature differs in
   autistic and non-autistic tracing movements. Scientific Reports 16:9175. doi:10.1038/s41598-026-37067-z
 - Hickman LJ, Sowden-Carvalho SL, Fraser DS, Schuster BA, Rybicki AJ, Galea JM, Cook JL (2024). Dopaminergic

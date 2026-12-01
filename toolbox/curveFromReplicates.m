@@ -6,11 +6,6 @@ function [y, se] = curveFromReplicates(reps)
 %   distributed draws; for other distributions, or few draws, supply your own SE.
 %   A column with fewer than two draws gives NaN.
 %
-%   Reference
-%     The asymptotic variance of the sample median, pi*sigma^2/(2n) for
-%     normal data: Stuart A, Ord JK (1994). Kendall's Advanced Theory of
-%     Statistics, Vol. 1: Distribution Theory, 6th ed. London: Arnold.
-%
 %   See also invertCurve.
 %   Dagmar Scott Fraser, University of Birmingham (2026)
 arguments
