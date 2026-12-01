@@ -1,6 +1,58 @@
 # inversion
 
-Given a curve known with error, and an observed value, which x could have produced it?
+**You have a curve. You have a result. Which input could have produced it?**
+
+Suppose you tested a medicine at many doses and drew the curve of dose against response. Now someone shows you a
+response. What dose were they on? Reading the curve backwards sounds easy, until the curve is noisy, or bends, or the
+response falls where the curve never goes.
+
+`inversion` reads the curve backwards for you in MATLAB. It gives the answer with an interval, and when the data
+cannot give one answer, it says so instead of guessing.
+
+![A noisy dose and response curve. Response 2 has one dose, response 3 has two, and response 6 is never reached.](images/readmeExample.png)
+
+It is not only for medicines. The same question turns up whenever you calibrate an instrument, read a temperature from
+a sensor, or ask which setting of a simulation matches what you measured.
+
+## Install
+
+Download `Inversion Toolbox.mltbx` from the [Releases page](https://github.com/dagmarfraser/inversion/releases) and
+double-click it. Or clone this repository and run `addpath('toolbox')`. You need no other toolboxes. The package asks
+for MATLAB R2025a or later, and has been run on R2026a only.
+
+## Try it
+
+Copy, paste, run:
+
+```matlab
+rng(1)
+dose  = linspace(0, 10, 41);
+draws = 3*dose.*exp(-dose/4) + 0.3*randn(50, 41);  % 50 noisy copies of a curve that rises, then falls
+[y, se] = curveFromReplicates(draws);              % the curve and its standard error
+r = invertCurve(dose, y, [2 3 6], SE=se);          % which dose gave a response of 2, 3 or 6?
+table([2; 3; 6], r.x(:), r.lo(:), r.hi(:), r.status(:), VariableNames=["response" "dose" "lo" "hi" "status"])
+```
+
+| response | dose | lo | hi | status |
+|---|---|---|---|---|
+| 2 | 0.80 | 0.73 | 0.88 | ok |
+| 3 | NaN | NaN | NaN | multiple |
+| 6 | NaN | NaN | NaN | outside |
+
+A response of 2 has one answer, so you get a dose and an interval. A response of 3 happens on the way up and again on
+the way down, so you get `multiple`, not a guess. The curve never reaches 6, so you get `outside`. Set `MaxWidth` and
+an answer that is too vague is reported as `imprecise`.
+
+Is your response a single new measurement? Then add its own spread, with `SE=hypot(se, sigma)`, or the interval will
+be too narrow.
+
+## Help and contributing
+
+Questions, bugs and ideas are welcome. Please [open an issue](https://github.com/dagmarfraser/inversion/issues), with
+a short example if you can. Pull requests are welcome too; please add a test. To go further, see
+`toolbox/doc/GettingStarted.m` and `toolbox/examples/WorkedExample.m`.
+
+## How it works
 
 **Status:** v0.2.0 (2026-12-01). The interface may change before 1.0.
 
@@ -11,13 +63,6 @@ answers only if the curve meets the value, the set is one interval, and the inte
 
 This is inverse estimation, or calibration (Eisenhart, 1939; Osborne, 1991; Brown, 1993), for a curve given point by
 point with its standard error rather than as a fitted model.
-
-```matlab
-addpath('toolbox')
-x = linspace(0, 1, 21);
-[y, se] = curveFromReplicates(0.5*x + 0.02*randn(200, 21));
-r = invertCurve(x, y, 0.2, SE=se, MaxWidth=0.06)
-```
 
 `CompareR=true` also runs the same inversion in R (base R only) and puts R's answer in `r.rInfo`. If R is missing or
 fails, `invertCurve` warns and sets `r.rInfo.available` to false; if R disagrees, it warns `invertCurve:RDisagrees`.
