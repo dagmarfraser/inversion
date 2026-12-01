@@ -176,12 +176,12 @@ https://github.com/dagmarfraser/inversion (see `CITATION.cff`).
 - Brown PJ (1993). Measurement, Regression, and Calibration. Oxford: Clarendon Press.
 - Eisenhart C (1939). The interpretation of certain regression methods and their use in biological and industrial
   research. Annals of Mathematical Statistics 10(2):162-186. doi:10.1214/aoms/1177732214
+- Gourieroux C, Monfort A, Renault E (1993). Indirect inference. Journal of Applied Econometrics 8(S1):S85-S118.
+  doi:10.1002/jae.3950080507
 - Greenwell BM, Schubert Kabban CM (2014). investr: An R package for inverse estimation. The R Journal 6(1):90-100.
   doi:10.32614/RJ-2014-009
 - Osborne C (1991). Statistical calibration: a review. International Statistical Review 59(3):309-336.
   doi:10.2307/1403690
-- Gourieroux C, Monfort A, Renault E (1993). Indirect inference. Journal of Applied Econometrics 8(S1):S85-S118.
-  doi:10.1002/jae.3950080507
 - R Core Team (2026). R: A Language and Environment for Statistical Computing. Vienna, Austria: R Foundation for
   Statistical Computing. doi:10.32614/R.manuals
 - Wieland FG, Hauber AL, Rosenblatt M, Tönsing C, Timmer J (2021). On structural and practical identifiability. Current Opinion
