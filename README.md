@@ -157,12 +157,19 @@ has not been run on Windows. MIT licence.
 
 ## Related work
 
-Reading a simulated or measured relation backwards has been done before, and this toolbox does not claim the idea. Witt and
-Malamud (2013, section 9) correct a measured quantity by simulating it across known true values and inverting that relation;
-they work with a smooth mean that grows with the true value, and note a case where it does not. Indirect inference
-(Gourieroux et al., 1993) fits a model by matching a simulated statistic, and needs the relation to be one to one, which a curve that
-folds breaks. Wieland et al. (2021) give the vocabulary: whether an answer is unique in principle (structural) or only once the
-data's own uncertainty is counted (practical). `multiple` and `imprecise` are our words for similar distinctions.
+The idea is not new. Reading a value backwards through a curve is calibration, or inverse estimation, and statisticians have
+studied it since at least Eisenhart (1939; reviewed by Osborne, 1991). In R, `investr` does it for fitted models (Greenwell &
+Schubert Kabban, 2014).
+
+The closest published relative we know of is Witt and Malamud (2013, section 9). They correct a measured quantity by
+simulating it across known true values and inverting that relation, with an interval. They take the mean to grow steadily
+with the true value, and note a case where it does not. Indirect inference (Gourieroux et al., 1993) also matches a simulated
+statistic to an observed one, and needs the relation to be one to one, which a curve that folds breaks. Wieland et al. (2021)
+give the vocabulary: whether an answer is unique in principle (structural), or precise enough once the data's own uncertainty
+is counted (practical).
+
+What this toolbox adds is small: a MATLAB function for a curve given point by point, which tells you when the answer is not
+unique, too vague or out of reach, instead of returning a number anyway.
 
 ## How to cite
 
