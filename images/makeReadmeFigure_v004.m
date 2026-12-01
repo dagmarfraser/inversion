@@ -23,7 +23,7 @@ for k = 1:4
         plot(ax, [a(j) b(j)], [0 0], '-', 'Color', org, 'LineWidth', 6)
     end
     plot(ax, 0, v, 'o', 'MarkerSize', 9, 'MarkerFaceColor', ink, 'MarkerEdgeColor', 'w', 'Clipping','off')
-    lx = [6.2 .2 .2 .2]; if head(k) == "ok", plot(ax, [last 8.6], [v v], ':', 'Color', mute, 'LineWidth', 1.2); end
+    lx = [6.2 2.85 .2 .2]; if head(k) == "ok", plot(ax, [last 8.6], [v v], ':', 'Color', mute, 'LineWidth', 1.2); end
     va = ["bottom" "top" "bottom" "bottom"]; dy = [.08 -.08 .08 .08]; text(ax, lx(k), v+dy(k), sprintf('response %g', v), 'Color', ink, 'FontSize', 13, 'VerticalAlignment', va(k))
     switch head(k)
         case "ok",        text(ax, b+.25, .75, sprintf('dose %.2f\n(%.2f to %.2f)', r.x(k), r.lo(k), r.hi(k)), 'Color', ink, 'FontSize', 13)
