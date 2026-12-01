@@ -55,8 +55,9 @@ function r = invertCurve(x, y, y0, options)
 %     observed y, with the interval formed by inverting a test (Eisenhart,
 %     1939; Brown, 1993; Osborne, 1991). invertCurve works on any curve given
 %     point by point with its SE, rather than on a fitted model. For fitted
-%     models, its intervals match R (lm, nls, predict) and the investr package
-%     (Greenwell & Schubert Kabban, 2014); see tests/testAgainstR.m and
+%     models, its intervals match R (lm, nls, predict); for a straight line
+%     and a Michaelis-Menten fit R's values also match the investr package
+%     (Greenwell & Schubert Kabban, 2014). See tests/testAgainstR.m and
 %     doc/WhyValidatedAgainstR.m.
 %
 %   References
