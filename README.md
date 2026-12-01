@@ -12,8 +12,8 @@ cannot give one answer, it says so instead of guessing.
 
 ![Four panels of the same rising and falling curve. Response 2 gives one dose (ok). Response 3 fits two separate stretches of dose (multiple). Response 4.4 fits one wide stretch around the peak (imprecise). Response 6 is never reached (outside).](images/readmeStatuses.png)
 
-*The same made-up curve, four different responses. The black bar marks every dose that fits. For the third panel, answers wider than 1 were refused
-(`MaxWidth=1`).*
+*Read each panel as a path: start at the response on the left, go across to the curve, then down to the doses that fit
+(orange). The curve is made up. In the third panel, answers wider than 1 were refused (`MaxWidth=1`).*
 
 It is not only for medicines. The same question turns up whenever you calibrate an instrument, read a temperature from
 a sensor, or ask which setting of a simulation matches what you measured.
@@ -49,8 +49,8 @@ an answer that is too vague is reported as `imprecise`, as at 4.4 in the picture
 
 ### What the words mean
 
-The toolbox always answers one question: **which doses fit this response, given how uncertain the curve is?** The black
-bars in the picture are those doses.
+The toolbox always answers one question: **which doses fit this response, given how uncertain the curve is?** The
+orange in the picture is those doses.
 
 | Status | In plain words | What you can do |
 |---|---|---|
