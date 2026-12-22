@@ -1,4 +1,4 @@
-function limitsOnToolbox(outName)
+function limitsOnToolbox(options)
 %LIMITSONTOOLBOX The frozen limits (z 2.77, width 0.06) tested with the toolbox itself.
 %   Reruns the specification's test AS WRITTEN (map error only) and as
 %   corrected (the half-width also carries the held-out value's error, as
@@ -7,19 +7,47 @@ function limitsOnToolbox(outName)
 %
 %   Needs the sweep in the separate PowerLawSimulationPreReg project and the
 %   unpublished prototype (prototype/setInversion_v001.m, not in the repository).
-%   Prints the summary and saves it in validation/outputs.
+%   Prints the summary and saves it, with a manifest, in validation/outputs.
 %
-%   Seed: rng(20261130) once, before the first condition; each condition and
-%   pipeline is split into two halves of 100 draws three times.
+%   Seeds (docs/README_SeedPractice_v001.md in the PowerLawSimulationPreReg
+%   project): each condition and pipeline is split into two halves of 100 draws
+%   three times; a cell is (condition, pipeline, split) and takes its split from
+%   its own substream of threefry4x64_20, numbered from its identity. The full
+%   summary is for the first master; the others check that the containment
+%   shares agree within 2 binomial SEs. The frozen limits are inputs here and do
+%   not change; the output cited by the frozen pre-commitment (one stream for
+%   the whole run, rng(20261130)) is at tag v0.2.1 as limitsOnToolbox_v002.txt.
+%
+%   Options: Masters (default [20261130 1729 271828]), OutName.
 arguments
-    outName (1,1) string = "limitsOnToolbox.txt"
+    options.Masters (1,:) double {mustBeInteger, mustBeNonnegative} = [20261130 1729 271828]
+    options.OutName (1,1) string = "limitsOnToolbox"
 end
 here = fileparts(mfilename("fullpath"));
 root = fileparts(here);
 addpath(fullfile(root, "toolbox"), fullfile(root, "prototype"));
 [sweep, keys] = loadSweep(root);
 
-rng(20261130);
+lines = strings(0, 1);
+manifests = cell(1, numel(options.Masters));
+shares = cell(1, numel(options.Masters));
+for iMaster = 1:numel(options.Masters)
+    [counts, widths, byCell, manifests{iMaster}] = runOneMaster(sweep, keys, options.Masters(iMaster));
+    shares{iMaster} = mainShares(counts);
+    if iMaster == 1
+        lines = [lines; sprintf("master %d", options.Masters(1)); summaryLines(counts, widths, byCell)]; %#ok<AGROW>
+    end
+end
+lines = [lines; agreementAcrossMasters(options.Masters, shares)];
+fprintf("%s\n", lines);
+writelines(lines, fullfile(here, "outputs", options.OutName + ".txt"));
+writetable(vertcat(manifests{:}), fullfile(here, "outputs", options.OutName + "Manifest.csv"));
+end
+
+function [counts, widths, byCell, manifest] = runOneMaster(sweep, keys, master)
+% Every split of every condition and pipeline, inverted by the toolbox and by the prototype.
+manifest = zeros(numel(keys)*6*3, 5);
+iCell = 0;
 % counts(nodeSet, test, method, [answered contains bigError], block)
 counts = zeros(2, 2, 2, 3, 2);
 widths = [];
@@ -32,7 +60,11 @@ for k = 1:numel(keys)
     for p = 1:6
         A = cell2mat(cellfun(@(q) q(:, p), c.betaRec', 'UniformOutput', false));
         for split = 1:3
-            r = randperm(200);
+            stream = RandStream("threefry4x64_20", "Seed", master);
+            stream.Substream = (k*10 + p)*10 + split;   % from the cell's identity
+            iCell = iCell + 1;
+            manifest(iCell, :) = [master k p split stream.Substream];
+            r = randperm(stream, 200);
             [y, se] = curveFromReplicates(A(r(1:100), :));
             [observed, observedSE] = curveFromReplicates(A(r(101:200), :));
             for nodeSet = 1:2
@@ -71,7 +103,11 @@ for k = 1:numel(keys)
         end
     end
 end
+manifest = array2table(manifest, 'VariableNames', ["master" "condition" "pipeline" "split" "substream"]);
+end
 
+function lines = summaryLines(counts, widths, byCell)
+% The summary printed since v0.1.1, for one master.
 testNames = ["as written" "corrected"];
 methodNames = ["toolbox" "prototype"];
 nodeCounts = [23 46];
@@ -92,8 +128,28 @@ lines(end + 1) = sprintf("interval width (as written, 23 nodes): 5%% %.4f median
 cellContainment = byCell(:, :, 2)./byCell(:, :, 1);
 lines(end + 1) = sprintf("lowest condition-pipeline containment, corrected, 23 nodes, toolbox: %.3f", ...
     min(cellContainment(byCell(:, :, 1) >= 30)));
-fprintf("%s\n", lines);
-writelines(lines, fullfile(here, "outputs", outName));
+lines = lines(:);
+end
+
+function shares = mainShares(counts)
+% Containment and large-error shares for each node set, test and method, with the counts they are taken over.
+testNames = ["as written" "corrected"];
+methodNames = ["toolbox" "prototype"];
+nodeCounts = [23 46];
+names = strings(0, 1);
+[p, n] = deal(zeros(0, 1));
+for nodeSet = 1:2
+    for test = 1:2
+        for method = 1:2
+            total = sum(squeeze(counts(nodeSet, test, method, :, :)), 2);
+            label = sprintf("%d %s %s", nodeCounts(nodeSet), testNames(test), methodNames(method));
+            names = [names; label + " contains"; label + " err>.03"]; %#ok<AGROW>
+            p = [p; total(2)/total(1); total(3)/total(1)]; %#ok<AGROW>
+            n = [n; total(1); total(1)]; %#ok<AGROW>
+        end
+    end
+end
+shares = table(names, p, n);
 end
 
 function [sweep, keys] = loadSweep(root)

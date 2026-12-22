@@ -1,12 +1,29 @@
+master 20261130
 SD of one draw: median 0.0020 (5-95% 0.0002 to 0.0295); registered criterion 0.0108
-map error only        z 1.96: single interval 0.986, multiple 0.006, outside 0.009 | contains truth 0.160 | width median 0.0009, 95% 0.0124 | width<=0.06: 0.999 of single
-map error only        z 2.77: single interval 0.986, multiple 0.006, outside 0.009 | contains truth 0.221 | width median 0.0013, 95% 0.0176 | width<=0.06: 0.998 of single
-map + one-draw error  z 1.96: single interval 0.979, multiple 0.013, outside 0.009 | contains truth 0.948 | width median 0.0100, 95% 0.1508 | width<=0.06: 0.796 of single
-map + one-draw error  z 2.77: single interval 0.973, multiple 0.018, outside 0.009 | contains truth 0.987 | width median 0.0140, 95% 0.2225 | width<=0.06: 0.772 of single
+map error only        z 1.96: single interval 0.984, multiple 0.007, outside 0.009 | contains truth 0.162 | width median 0.0009, 95% 0.0125 | width<=0.06: 0.999 of single
+map error only        z 2.77: single interval 0.984, multiple 0.007, outside 0.009 | contains truth 0.221 | width median 0.0013, 95% 0.0176 | width<=0.06: 0.996 of single
+map + one-draw error  z 1.96: single interval 0.978, multiple 0.013, outside 0.009 | contains truth 0.944 | width median 0.0101, 95% 0.1507 | width<=0.06: 0.796 of single
+map + one-draw error  z 2.77: single interval 0.972, multiple 0.019, outside 0.009 | contains truth 0.987 | width median 0.0140, 95% 0.2250 | width<=0.06: 0.774 of single
 by tempo (block C), map + one-draw error, z 1.96: share answered with width<=0.06
-  f0 0.25: 0.019 (median width 0.108)
+  f0 0.25: 0.021 (median width 0.107)
   f0 0.50: 0.654 (median width 0.038)
-  f0 1.00: 1.000 (median width 0.011)
-  f0 1.50: 0.976 (median width 0.007)
+  f0 1.00: 1.000 (median width 0.012)
+  f0 1.50: 0.979 (median width 0.007)
   f0 2.50: 1.000 (median width 0.004)
   f0 4.00: 1.000 (median width 0.006)
+shares by master
+share (n for the first master)            20261130      1729    271828
+map only z 1.96 answered (5759)             0.9837    0.9852    0.9859
+map only z 1.96 contains (5665)             0.1615    0.1521    0.1562
+map only z 1.96 width<=0.06 (5665)          0.9989    0.9981    0.9984
+map only z 2.77 answered (5759)             0.9835    0.9847    0.9854
+map only z 2.77 contains (5664)             0.2209    0.2130    0.2166
+map only z 2.77 width<=0.06 (5664)          0.9963    0.9959    0.9961
+map + draw z 1.96 answered (5759)           0.9781    0.9818    0.9793
+map + draw z 1.96 contains (5633)           0.9437    0.9429    0.9498
+map + draw z 1.96 width<=0.06 (5633)        0.7964    0.7925    0.7949
+map + draw z 2.77 answered (5759)           0.9720    0.9740    0.9750
+map + draw z 2.77 contains (5598)           0.9873    0.9857    0.9840
+map + draw z 2.77 width<=0.06 (5598)        0.7740    0.7722    0.7710
+master 1729 against 20261130: 12 of 12 shares agree within 2 SE
+master 271828 against 20261130: 12 of 12 shares agree within 2 SE

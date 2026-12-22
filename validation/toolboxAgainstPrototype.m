@@ -1,4 +1,4 @@
-function toolboxAgainstPrototype(outName)
+function toolboxAgainstPrototype(options)
 %TOOLBOXAGAINSTPROTOTYPE The frozen limits (z 2.77, width 0.06) with the toolbox, case by case against the prototype.
 %   Same data and splits rule as prototype/limitsTest_v002: the half-width also
 %   carries the held-out value's error, as hypot(se, so). 23 nodes. Reports
@@ -7,19 +7,39 @@ function toolboxAgainstPrototype(outName)
 %
 %   Needs the sweep in the separate PowerLawSimulationPreReg project and the
 %   unpublished prototype (prototype/setInversion_v001.m, not in the repository).
-%   Prints the summary and saves it in validation/outputs.
+%   Prints the summary and saves it, with a manifest, in validation/outputs.
 %
-%   Seed: rng(20261130) once, before the first condition; each condition and
-%   pipeline is split into two halves of 100 draws three times.
+%   Seeds (docs/README_SeedPractice_v001.md in the PowerLawSimulationPreReg
+%   project): each condition and pipeline is split into two halves of 100 draws
+%   three times; a cell is (condition, pipeline, split) and takes its split from
+%   its own substream of threefry4x64_20, numbered from its identity (the same
+%   substreams as limitsOnToolbox). The summary is printed for every master.
+%
+%   Options: Masters (default [20261130 1729 271828]), OutName.
 arguments
-    outName (1,1) string = "toolboxAgainstPrototype.txt"
+    options.Masters (1,:) double {mustBeInteger, mustBeNonnegative} = [20261130 1729 271828]
+    options.OutName (1,1) string = "toolboxAgainstPrototype"
 end
 here = fileparts(mfilename("fullpath"));
 root = fileparts(here);
 addpath(fullfile(root, "toolbox"), fullfile(root, "prototype"));
 [sweep, keys] = loadSweep(root);
 
-rng(20261130);
+lines = strings(0, 1);
+manifests = cell(1, numel(options.Masters));
+for iMaster = 1:numel(options.Masters)
+    [masterLines, manifests{iMaster}] = runOneMaster(sweep, keys, options.Masters(iMaster));
+    lines = [lines; sprintf("master %d", options.Masters(iMaster)); masterLines]; %#ok<AGROW>
+end
+fprintf("%s\n", lines);
+writelines(lines, fullfile(here, "outputs", options.OutName + ".txt"));
+writetable(vertcat(manifests{:}), fullfile(here, "outputs", options.OutName + "Manifest.csv"));
+end
+
+function [lines, manifest] = runOneMaster(sweep, keys, master)
+% Every split of every condition and pipeline, inverted by the toolbox and by the prototype.
+manifest = zeros(numel(keys)*6*3, 5);
+iCell = 0;
 nodes = unique([1:2:46 46]);   % 23 of the 46 generating values
 nAnswered = 0;
 nTotal = 0;
@@ -34,7 +54,11 @@ for k = 1:numel(keys)
     for p = 1:6
         A = cell2mat(cellfun(@(q) q(:, p), c.betaRec', 'UniformOutput', false));
         for split = 1:3
-            r = randperm(200);
+            stream = RandStream("threefry4x64_20", "Seed", master);
+            stream.Substream = (k*10 + p)*10 + split;   % from the cell's identity
+            iCell = iCell + 1;
+            manifest(iCell, :) = [master k p split stream.Substream];
+            r = randperm(stream, 200);
             [y, se] = curveFromReplicates(A(r(1:100), :));
             [observed, observedSE] = curveFromReplicates(A(r(101:200), :));
             for j = 1:46
@@ -63,9 +87,9 @@ lines = [
     sprintf("toolbox vs prototype: status differs %d of %d; largest difference in x among both ok %.2g (n=%d)", ...
         nStatusDiffers, nTotal, largestDifference, nBothOk)
     ];
-fprintf("%s\n", lines);
-writelines(lines, fullfile(here, "outputs", outName));
+manifest = array2table(manifest, 'VariableNames', ["master" "condition" "pipeline" "split" "substream"]);
 end
+
 
 function [sweep, keys] = loadSweep(root)
 % The simulated sweep, without zero-noise and length-excluded rows, keyed by condition.

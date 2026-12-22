@@ -10,6 +10,12 @@
   first two reproduce their `_v001` originals exactly, which are removed. `limitsOnToolbox_v001.m`, a different check,
   becomes `toolboxAgainstPrototype.m`. `outputs/suite_v020.txt` becomes `suite.txt`; `suite_v010.txt` is removed, and
   `testsBeforeCode_v001.txt` becomes `testsBeforeCode.txt`.
+- `observationError`, `ruleSingleDraw`, `limitsOnToolbox` and `toolboxAgainstPrototype` follow the seed practice: one
+  substream per cell from its identity, three master seeds (20261130, 1729, 271828), a manifest per script, and a check
+  that the masters agree within two binomial SEs (all shares agree). Their numbers move within Monte Carlo error. Under
+  limits v002 (`ruleSingleDraw`), unique values: answered 77.6% to 77.7%, containment 94.4% to 94.5% (the three masters:
+  94.5%, 94.6%, 94.5%), still short of 95%; wrong by more than 0.03: 0.25% to 0.20%. `limitsOnToolbox` (limits v001, as
+  written, 23 nodes): 96.6% to 96.7%. The functions and the frozen limits are unchanged.
 
 ## v0.2.1 -- 2026-12-01
 
