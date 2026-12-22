@@ -2,10 +2,10 @@ classdef testAgainstR < matlab.unittest.TestCase
 %TESTAGAINSTR Inverse-estimation intervals against R.
 % Inversion intervals for a straight line, a quadratic, a Michaelis-Menten fit and a fold: for the mean response
 % (SE of the fit) and for one new observation (sqrt(SE^2 + sigma^2)). The expected values come from
-% validation/rReference_v001.R: R's own fits and SEs, interval ends by uniroot on the smooth curve. They are stored
+% validation/rReference.R: R's own fits and SEs, interval ends by uniroot on the smooth curve. They are stored
 % in tests/data, so these tests need no R. The last test runs the R script live and checks that it still gives them.
     properties (Constant)
-        File = fullfile(fileparts(mfilename("fullpath")), "data", "rReference_v001.csv")
+        File = fullfile(fileparts(mfilename("fullpath")), "data", "rReference.csv")
         Speed = [4 4 7 7 8 9 10 10 10 11 11 12 12 12 12 13 13 13 13 14 14 14 14 15 15 15 16 16 17 17 17 18 18 18 18 19 19 19 20 20 20 20 20 22 23 24 24 24 24 25]
         Dist = [2 10 4 22 16 10 18 26 34 17 28 14 20 24 28 26 34 34 46 26 36 60 80 20 26 54 32 40 32 40 50 42 56 76 84 36 46 68 32 48 52 56 64 66 54 70 92 93 120 85]
         XF = [0 4 7 10 12.5 15 18 21 25 30]
@@ -43,7 +43,7 @@ classdef testAgainstR < matlab.unittest.TestCase
         function testStoredValuesStillMatchLiveR(testCase)
             [st, p] = system("which Rscript"); testCase.assumeEqual(st, 0, "Rscript not found; live check skipped.");
             d = tempname; mkdir(d); testCase.addTeardown(@() rmdir(d, "s"));
-            s = fullfile(fileparts(mfilename("fullpath")), "..", "validation", "rReference_v001.R");
+            s = fullfile(fileparts(mfilename("fullpath")), "..", "validation", "rReference.R");
             [st, out] = system(sprintf('"%s" "%s" "%s"', strtrim(p), s, d)); testCase.verifyEqual(st, 0, out);
             A = readtable(fullfile(d, "reference.csv"), TextType="string"); B = readtable(testCase.File, TextType="string");
             testCase.verifyEqual(A.name, B.name);
@@ -53,7 +53,7 @@ classdef testAgainstR < matlab.unittest.TestCase
             [st, p] = system("which Rscript"); testCase.assumeEqual(st, 0, "Rscript not found.");
             [st, ~] = system(sprintf('"%s" -e "library(investr)"', strtrim(p))); testCase.assumeEqual(st, 0, "investr not installed; skipped.");
             d = tempname; mkdir(d); testCase.addTeardown(@() rmdir(d, "s"));
-            s = fullfile(fileparts(mfilename("fullpath")), "..", "validation", "rReference_v001.R");
+            s = fullfile(fileparts(mfilename("fullpath")), "..", "validation", "rReference.R");
             [st, out] = system(sprintf('"%s" "%s" "%s"', strtrim(p), s, d)); testCase.verifyEqual(st, 0, out);
             I = readtable(fullfile(d, "investr.csv"), TextType="string"); B = readtable(testCase.File, TextType="string");
             for k = 1:height(I)

@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- Files outside `toolbox/` have plain names, edited in place; git keeps earlier versions (tag `v0.2.1` holds the old
+  ones). `images/makeReadmeFigure_v004.m`, `release/buildToolbox_v001.m`, `release/installCheck_v001.m`,
+  `tests/data/rReference_v001.csv`, `validation/rReference_v001.R`, `compareRStress_v001.m`, `mutationCheck_v001.m`,
+  `mutationCheckR_v001.m`, `data/packData_v001.m` and `data/simulatedMaps_v001.mat` lose their suffix, and so do their
+  outputs. `observationError_v002.m`, `ruleSingleDraw_v002.m` and `limitsOnToolbox_v002.m` take the plain names; the
+  first two reproduce their `_v001` originals exactly, which are removed. `limitsOnToolbox_v001.m`, a different check,
+  becomes `toolboxAgainstPrototype.m`. `outputs/suite_v020.txt` becomes `suite.txt`; `suite_v010.txt` is removed, and
+  `testsBeforeCode_v001.txt` becomes `testsBeforeCode.txt`.
+
 ## v0.2.1 -- 2026-12-01
 
 Documentation only. The doc page `WhyValidatedAgainstR.m` said all four fitted models were compared with investr; only the

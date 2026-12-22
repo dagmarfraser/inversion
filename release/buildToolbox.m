@@ -1,5 +1,5 @@
-function out = buildToolbox_v001(version)
-%BUILDTOOLBOX_V001 Package toolbox/ as release/Inversion Toolbox.mltbx (saved build script).
+function out = buildToolbox(version)
+%BUILDTOOLBOX Package toolbox/ as release/Inversion Toolbox.mltbx (saved build script).
 %   Keep this GUID for later versions. Minimum release R2025a (the doc page is plain-text Live Code).
 %   The .mltbx is ignored by git; attach it to the GitHub Release.
 arguments

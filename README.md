@@ -139,7 +139,7 @@ in `validation/data`; it can be reused but not regenerated, because the simulato
 ## What is tested
 
 - Closed forms, invariances, bad input, and an independent dense-grid reference (`tests/`).
-- Coverage on one simulated straight line; 43 deliberate code changes (`validation/mutationCheck_v001.m`).
+- Coverage on one simulated straight line; 43 deliberate code changes (`validation/mutationCheck.m`).
 - Intervals against R (`tests/testAgainstR.m`): 14 inverse-estimation cases (line, quadratic, Michaelis-Menten,
   fold), for the mean response and for one new observation. Reference values are stored, so no R is needed; a live
   run checks them when Rscript is present. Where the R package `investr` (Greenwell & Schubert Kabban, 2014) is
@@ -147,8 +147,8 @@ in `validation/data`; it can be reused but not regenerated, because the simulato
 - `CompareR` (`tests/testCompareR.m`): live agreement with R on every status, missing points, zero SE, exact zeros
   and column input, and each way R can be missing, fail or disagree. On 150 random curves and 12,750 values of y0 R
   and MATLAB gave the same status every time, with x and the interval ends equal to within 1e-15 of the range of x
-  (`validation/compareRStress_v001.m`). 10 deliberate changes to the R side are all caught
-  (`validation/mutationCheckR_v001.m`).
+  (`validation/compareRStress.m`). 10 deliberate changes to the R side are all caught
+  (`validation/mutationCheckR.m`).
 - Not tested: correlated errors between points, few draws.
 
 Base MATLAB only; `CompareR` also needs R. The functions should run from R2022a (`writelines`, for `CompareR`; the rest

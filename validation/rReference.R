@@ -1,6 +1,6 @@
 # Reference for invertCurve. Base R: each interval end is a root of the smooth fitted curve and its SE (predict),
 # found with uniroot, not on a grid. If investr is installed its own intervals are printed too.
-# Usage: Rscript rReference_v001.R <outdir>
+# Usage: Rscript rReference.R <outdir>
 out <- commandArgs(TRUE)[1]; N <- 4001
 roots <- function(f, a, b, n = 2000) { g <- seq(a, b, length.out = n); v <- sapply(g, f); i <- which(v[-1] * v[-n] < 0)
   sapply(i, function(k) uniroot(f, c(g[k], g[k + 1]), tol = 1e-12)$root) }

@@ -1,8 +1,8 @@
-% As v001, reading data/simulatedMaps_v001.mat.
+% As v001, reading data/simulatedMaps.mat.
 % What the interval covers. Simulated maps only (sweep C). Observed value = ONE held-out draw (as a real trial is),
 % map = median of the other 199. Interval from (a) the map's SE only, (b) SE and the SD of one draw together
 % (classical calibration / test inversion). z 1.96 and 2.77, 23 nodes. Containment, width, and share narrower than 0.06.
-addpath('../toolbox'); S=load('data/simulatedMaps_v001.mat'); bg=S.betaGen; nK=height(S.conditions);
+addpath('../toolbox'); S=load('data/simulatedMaps.mat'); bg=S.betaGen; nK=height(S.conditions);
 rng(1); ix=unique([1:2:46 46]); Z=[1.96 2.77]; O=struct('b',{},'f',{},'m',{},'z',{},'st',{},'in',{},'w',{},'sd',{});
 for k=1:nK, f=S.conditions.f0(k); b=S.conditions.block(k);
  for p=1:6, A=double(S.draws(:,:,p,k));

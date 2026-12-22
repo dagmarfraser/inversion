@@ -1,5 +1,5 @@
-function installCheck_v001(version)
-%INSTALLCHECK_V001 Install the built .mltbx, test the installed copy, uninstall.
+function installCheck(version)
+%INSTALLCHECK Install the built .mltbx, test the installed copy, uninstall.
 %   Refuses to run if the toolbox is already installed.
 arguments, version (1,1) string = "0.2.1", end
 root = fileparts(fileparts(mfilename('fullpath')));
@@ -17,7 +17,7 @@ r = invertCurve(0:10, 2*(0:10), 7, SE=0.1*ones(1,11), Z=2);
 assert(max(abs([r.x r.lo r.hi] - [3.5 3.4 3.6])) < 1e-12 && ~r.rInfo.available);
 w = fullfile(fileparts(which("invertCurve")), "examples", "WorkedExample.m"); evalc("run(w)");
 d = string(tempname); mkdir(fullfile(d, "tests")); copyfile(fullfile(root, "tests"), fullfile(d, "tests")); mkdir(fullfile(d, "validation"));
-copyfile(fullfile(root, "validation", "rReference_v001.R"), fullfile(d, "validation"));
+copyfile(fullfile(root, "validation", "rReference.R"), fullfile(d, "validation"));
 delete(fullfile(d, "tests", "testToolboxSelfContained.m"));   % reads toolbox/ beside the tests
 R = runtests(fullfile(d, "tests"));
 fprintf("INSTALLED TESTS pass %d fail %d incomplete %d of %d\n", sum([R.Passed]), sum([R.Failed]), sum([R.Incomplete]), numel(R));

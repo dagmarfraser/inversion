@@ -3,7 +3,7 @@
 %[text] - **Fitted models, against R (and investr for two of them).** For a straight line, a quadratic, a Michaelis-Menten fit and a fold, the curve and its SE come from R's own fits (`lm`, `nls`, `predict`). The interval ends come from `uniroot` on the smooth curve. For the straight line and the Michaelis-Menten fit only, they are also compared with the investr package (Greenwell & Schubert Kabban, 2014), which is written for this problem; the quadratic and the fold are checked against base R only. investr is compared with the same stored R values that `invertCurve` is compared with.
 %[text] - **Any curve, live, with `CompareR=true`.** investr needs a fitted model, but `invertCurve` takes any curve given point by point. So `CompareR` hands the same points to R, which applies the same rules a different way (`approxfun` and `uniroot`, Brent, 1973) and returns its own answer for every y0.
 %[text] ## 1. Fitted models: the cars data
-%[text] The `cars` data (Ezekiel, 1930), stopping distance against speed, with a straight line fitted by least squares. Which speed gives a distance of 30 or 50 ft? The R values below are from `validation/rReference_v001.R`, and they agree with investr 1.4.2 (`calibrate(..., interval = "inversion")`) to all 9 digits printed.
+%[text] The `cars` data (Ezekiel, 1930), stopping distance against speed, with a straight line fitted by least squares. Which speed gives a distance of 30 or 50 ft? The R values below are from `validation/rReference.R`, and they agree with investr 1.4.2 (`calibrate(..., interval = "inversion")`) to all 9 digits printed.
 speed = [4 4 7 7 8 9 10 10 10 11 11 12 12 12 12 13 13 13 13 14 14 14 14 15 15 15 16 16 17 17 17 18 18 18 18 19 19 19 20 20 20 20 20 22 23 24 24 24 24 25];
 dist = [2 10 4 22 16 10 18 26 34 17 28 14 20 24 28 26 34 34 46 26 36 60 80 20 26 54 32 40 32 40 50 42 56 76 84 36 46 68 32 48 52 56 64 66 54 70 92 93 120 85];
 X = speed(:).^(0:1); b = X \ dist(:); s = sqrt(sum((dist(:) - X*b).^2)/48);
@@ -33,7 +33,7 @@ else
     fprintf("R not available: %s\n", r.rInfo.message);
 end
 %[text] If R is installed, the table above was computed live, here, by `invertCurve`'s own `CompareR` option. Only base R is needed, no packages. If R is missing or the call fails, `CompareR` warns (`invertCurve:NoR`, `invertCurve:RFailed`) and says so above. If R answers differently, it warns `invertCurve:RDisagrees` and `r.rInfo.message` says which values differ. The MATLAB result is the same either way.
-%[text] `validation/compareRStress_v001.m` runs the comparison on 150 random curves and 12,750 values of y0, including points with SE = 0, missing points and y0 equal to a curve value. R and MATLAB gave the same status for every y0, and x, lo and hi agreed to within 1e-15 of the range of x.
+%[text] `validation/compareRStress.m` runs the comparison on 150 random curves and 12,750 values of y0, including points with SE = 0, missing points and y0 equal to a curve value. R and MATLAB gave the same status for every y0, and x, lo and hi agreed to within 1e-15 of the range of x.
 %%
 %[text] ## What this does and does not show
 %[text] - Agreement with R shows that the rules are implemented as stated. It does not show that the rules give intervals that cover the truth. That is checked separately, by simulation (`tests/testInvertCurve.m`, `validation/`).

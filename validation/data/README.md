@@ -1,4 +1,4 @@
-`simulatedMaps_v001.mat`: 200 simulated draws of a recovered exponent at 46 values of the generating exponent
+`simulatedMaps.mat`: 200 simulated draws of a recovered exponent at 46 values of the generating exponent
 (`betaGen`, 0 to 0.75), for 6 analysis pipelines and 24 conditions.
 `draws(draw, betaGen, pipeline, condition)` is single precision; `conditions` lists geometry, noise and tempo.
 Every value is simulated: no measurements of participants are included. The geometry, noise and sampling rate of
@@ -13,5 +13,6 @@ conditions 1 to 18 are dataset-level summaries of three drawing datasets, used h
 
 The summaries were computed for our own analyses from those datasets; they are not quoted from the articles. 271 of 1,324,800 draws are NaN (fits that did not converge).
 
-**The data can be used but not regenerated here:** the simulator is in a separate project. `packData_v001.m` records how
-the file was made. `observationError_v002.m` and `ruleSingleDraw_v002.m` reproduce the stored outputs from it.
+**The data can be used but not regenerated here:** the simulator is in a separate project. `packData.m` records how
+the file was made (as `simulatedMaps_v001.mat`). `observationError.m` and `ruleSingleDraw.m` reproduce the stored
+outputs from it.
