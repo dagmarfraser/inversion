@@ -82,77 +82,141 @@ arguments
     options.MaxWidth (1,1) double = Inf
     options.CompareR (1,1) logical = false
 end
-se = options.SE; Z = options.Z; W = options.MaxWidth;
-if isempty(se), error("invertCurve:NoSE", "SE is required: the standard error of y at each x."); end
-if numel(y) ~= numel(x) || numel(se) ~= numel(x)
-    error("invertCurve:SizeMismatch", "x, y and SE must have the same number of elements.");
-end
-if ~isreal(x) || ~all(isfinite(x)), error("invertCurve:NonFiniteX", "x must be real and finite."); end
-if any(diff(x) <= 0), error("invertCurve:XNotStrictlyIncreasing", "x must be strictly increasing."); end
-if ~isreal(y) || any(isinf(y)), error("invertCurve:InvalidY", "y must be real; NaN marks a missing value."); end
-if ~isreal(se) || any(isinf(se) | se < 0), error("invertCurve:InvalidSE", "SE must be real, finite and non-negative."); end
-if ~isreal(y0) || any(isinf(y0(:))), error("invertCurve:InvalidY0", "y0 must be real and not Inf."); end
-if ~isreal(Z) || ~isfinite(Z) || Z < 0, error("invertCurve:InvalidZ", "Z must be finite and non-negative."); end
-if ~isreal(W) || isnan(W) || W < 0, error("invertCurve:InvalidMaxWidth", "MaxWidth must be non-negative."); end
+se = options.SE;
+Z = options.Z;
+maxWidth = options.MaxWidth;
+validateInputs(x, y, se, y0, Z, maxWidth);
 raw = {x, y, se};   % for CompareR: R applies the rules to the raw input itself
-ok = ~isnan(y) & ~isnan(se); x = x(ok); y = y(ok); s = Z*se(ok);
-if numel(x) < 2, error("invertCurve:TooFewPoints", "Fewer than two usable points."); end
+ok = ~isnan(y) & ~isnan(se);
+x = x(ok);
+y = y(ok);
+halfWidth = Z*se(ok);
+if numel(x) < 2
+    error("invertCurve:TooFewPoints", "Fewer than two usable points.");
+end
 
-sz = size(y0); nanv = nan(sz);
-r = struct("x", nanv, "lo", nanv, "hi", nanv, "status", repmat("missing", sz), ...
+sz = size(y0);
+nanArray = nan(sz);
+r = struct("x", nanArray, "lo", nanArray, "hi", nanArray, "status", repmat("missing", sz), ...
     "nCrossings", zeros(sz), "touchesEdge", false(sz));
 for k = 1:numel(y0)
-    if isnan(y0(k)), continue, end
-    d = y - y0(k);
-    xc = crossings_local(x, d);
-    r.nCrossings(k) = numel(xc);
-    if isempty(xc), r.status(k) = "outside"; continue, end
-    [lo, hi] = within_local(x, d, s);
-    if numel(lo) > 1, r.status(k) = "multiple"; continue, end
-    r.lo(k) = lo; r.hi(k) = hi;
+    if isnan(y0(k))
+        continue
+    end
+    difference = y - y0(k);
+    crossings = findCrossings(x, difference);
+    r.nCrossings(k) = numel(crossings);
+    if isempty(crossings)
+        r.status(k) = "outside";
+        continue
+    end
+    [lo, hi] = intervalsWithin(x, difference, halfWidth);
+    if numel(lo) > 1
+        r.status(k) = "multiple";
+        continue
+    end
+    r.lo(k) = lo;
+    r.hi(k) = hi;
     r.touchesEdge(k) = lo <= x(1) || hi >= x(end);
-    if hi - lo > W*(1 + 1e-9), r.status(k) = "imprecise"; continue, end
-    r.status(k) = "ok"; r.x(k) = mean(xc);
+    % The relative tolerance keeps an interval exactly MaxWidth wide (up to rounding) as precise enough.
+    if hi - lo > maxWidth*(1 + 1e-9)
+        r.status(k) = "imprecise";
+        continue
+    end
+    r.status(k) = "ok";
+    r.x(k) = mean(crossings);
 end
 if options.CompareR
-    r.rInfo = inversion.internal.compareR(raw{:}, y0, Z, W, r);
+    r.rInfo = inversion.internal.compareR(raw{:}, y0, Z, maxWidth, r);
 else
     r.rInfo = inversion.internal.emptyRInfo(sz, "CompareR not requested");
 end
 end
 
-function xc = crossings_local(x, d)
+function validateInputs(x, y, se, y0, Z, maxWidth)
+% Errors, in this order, for the first input that cannot be used.
+if isempty(se)
+    error("invertCurve:NoSE", "SE is required: the standard error of y at each x.");
+end
+if numel(y) ~= numel(x) || numel(se) ~= numel(x)
+    error("invertCurve:SizeMismatch", "x, y and SE must have the same number of elements.");
+end
+if ~isreal(x) || ~all(isfinite(x))
+    error("invertCurve:NonFiniteX", "x must be real and finite.");
+end
+if any(diff(x) <= 0)
+    error("invertCurve:XNotStrictlyIncreasing", "x must be strictly increasing.");
+end
+if ~isreal(y) || any(isinf(y))
+    error("invertCurve:InvalidY", "y must be real; NaN marks a missing value.");
+end
+if ~isreal(se) || any(isinf(se) | se < 0)
+    error("invertCurve:InvalidSE", "SE must be real, finite and non-negative.");
+end
+if ~isreal(y0) || any(isinf(y0(:)))
+    error("invertCurve:InvalidY0", "y0 must be real and not Inf.");
+end
+if ~isreal(Z) || ~isfinite(Z) || Z < 0
+    error("invertCurve:InvalidZ", "Z must be finite and non-negative.");
+end
+if ~isreal(maxWidth) || isnan(maxWidth) || maxWidth < 0
+    error("invertCurve:InvalidMaxWidth", "MaxWidth must be non-negative.");
+end
+end
+
+function crossings = findCrossings(x, d)
 % Places where the line through the points meets zero: between points, and at
 % points that are exactly zero (a run of zero points counts once, at its middle).
 i = find(d(1:end-1).*d(2:end) < 0);
-xc = x(i) + (x(i+1) - x(i)).*d(i)./(d(i) - d(i+1));
-e = diff([false, d == 0, false]); a = find(e == 1); b = find(e == -1) - 1;
-xc = sort([xc, (x(a) + x(b))/2]);
+crossings = x(i) + (x(i+1) - x(i)).*d(i)./(d(i) - d(i+1));
+% Exact zeros are meant: a point lying on y0 is a crossing.
+edges = diff([false, d == 0, false]);
+runStarts = find(edges == 1);
+runEnds = find(edges == -1) - 1;
+crossings = sort([crossings, (x(runStarts) + x(runEnds))/2]);
 end
 
-function [lo, hi] = within_local(x, d, s)
-% Maximal intervals on which |d| <= s, both piecewise linear.
-lo = []; hi = [];
+function [lo, hi] = intervalsWithin(x, d, halfWidth)
+% Maximal intervals on which |d| <= halfWidth, both piecewise linear.
+lo = [];
+hi = [];
 for i = 1:numel(x)-1
-    [t1, t2] = below_local(d(i) - s(i), d(i+1) - s(i+1));
-    [u1, u2] = below_local(-d(i) - s(i), -d(i+1) - s(i+1));
-    a = max(t1, u1); b = min(t2, u2);
-    if ~(a <= b), continue, end
-    p = x(i) + a*(x(i+1) - x(i)); q = x(i) + b*(x(i+1) - x(i));
-    if b == 1, q = x(i+1); end   % exact, so that neighbouring pieces join
+    % Fractions t of the way from x(i) to x(i+1) where d - halfWidth <= 0, and where -d - halfWidth <= 0.
+    [t1, t2] = belowZero(d(i) - halfWidth(i), d(i+1) - halfWidth(i+1));
+    [u1, u2] = belowZero(-d(i) - halfWidth(i), -d(i+1) - halfWidth(i+1));
+    a = max(t1, u1);
+    b = min(t2, u2);
+    if ~(a <= b)
+        continue
+    end
+    p = x(i) + a*(x(i+1) - x(i));
+    q = x(i) + b*(x(i+1) - x(i));
+    if b == 1
+        q = x(i+1);   % exact, so that neighbouring pieces join
+    end
+    % An exact match: the piece starts where the previous one ended, so the two are one interval.
     if a == 0 && ~isempty(hi) && hi(end) == x(i)
         hi(end) = q;
     else
-        lo(end+1) = p; hi(end+1) = q; %#ok<AGROW>
+        lo(end+1) = p; %#ok<AGROW>
+        hi(end+1) = q; %#ok<AGROW>
     end
 end
 end
 
-function [t1, t2] = below_local(v0, v1)
+function [t1, t2] = belowZero(v0, v1)
 % Part of 0 <= t <= 1 where the line from v0 to v1 is <= 0 (empty: t1 > t2).
-if v0 <= 0 && v1 <= 0, t1 = 0; t2 = 1;
-elseif v0 <= 0,        t1 = 0; t2 = v0/(v0 - v1);
-elseif v1 <= 0,        t1 = v0/(v0 - v1); t2 = 1;
-else,                  t1 = 1; t2 = 0;
+if v0 <= 0 && v1 <= 0
+    t1 = 0;
+    t2 = 1;
+elseif v0 <= 0
+    t1 = 0;
+    t2 = v0/(v0 - v1);
+elseif v1 <= 0
+    t1 = v0/(v0 - v1);
+    t2 = 1;
+else
+    t1 = 1;
+    t2 = 0;
 end
 end

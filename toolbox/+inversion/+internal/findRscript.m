@@ -8,24 +8,33 @@ arguments
     isWindows (1,1) logical = ispc
     searchPath (1,1) string = getenv("PATH")
     override (1,1) string = getenv("INVERSION_RSCRIPT")
-    extraFolders (1,:) string = ["/usr/local/bin" "/opt/homebrew/bin" "/Library/Frameworks/R.framework/Resources/bin" "/usr/bin"]
+    extraFolders (1,:) string = ["/usr/local/bin" "/opt/homebrew/bin" ...
+        "/Library/Frameworks/R.framework/Resources/bin" "/usr/bin"]
 end
 exe = "";
 if override ~= ""
-    if isfile(override), exe = override; end
+    if isfile(override)
+        exe = override;
+    end
     return
 end
 if isWindows
-    separator = ";"; names = ["Rscript.exe" "Rscript.bat"]; extraFolders = strings(1, 0);
+    separator = ";";
+    names = ["Rscript.exe" "Rscript.bat"];
+    extraFolders = strings(1, 0);
 else
-    separator = ":"; names = "Rscript";
+    separator = ":";
+    names = "Rscript";
 end
 folders = split(searchPath, separator);
 folders = [strip(folders(folders ~= ""), """"); extraFolders(:)];
 for folder = folders(:)'
     for name = names
         candidate = string(fullfile(folder, name));
-        if isfile(candidate), exe = candidate; return, end
+        if isfile(candidate)
+            exe = candidate;
+            return
+        end
     end
 end
 end

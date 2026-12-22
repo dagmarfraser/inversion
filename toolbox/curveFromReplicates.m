@@ -11,7 +11,7 @@ function [y, se] = curveFromReplicates(reps)
 arguments
     reps (:,:) double
 end
-if size(reps,1) < 2
+if size(reps, 1) < 2
     error("curveFromReplicates:TooFewReplicates", "At least two rows (draws) are needed.");
 end
 if ~isreal(reps) || any(isinf(reps(:)))
@@ -20,5 +20,6 @@ end
 n = sum(~isnan(reps), 1);
 y = median(reps, 1, "omitnan");
 se = sqrt(pi/2) * std(reps, 0, 1, "omitnan") ./ sqrt(n);
-y(n < 2) = NaN; se(n < 2) = NaN;
+y(n < 2) = NaN;
+se(n < 2) = NaN;
 end

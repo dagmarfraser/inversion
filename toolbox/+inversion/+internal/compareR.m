@@ -13,7 +13,9 @@ if exe == ""
     return
 end
 if isempty(y0)
-    rInfo = inversion.internal.emptyRInfo(sz, "No y0 given; nothing to compare."); rInfo.available = true; rInfo.agree = true;
+    rInfo = inversion.internal.emptyRInfo(sz, "No y0 given; nothing to compare.");
+    rInfo.available = true;
+    rInfo.agree = true;
     return
 end
 base = string(tempname);
@@ -25,7 +27,8 @@ try
     writelines(inversion.internal.rscriptText(files(1), files(2), files(3), Z, W), files(4));
     [status, output] = system(char(inversion.internal.rscriptCommand(exe, files(4))));
     if status ~= 0
-        rInfo = unavailable(sz, "invertCurve:RFailed", "R execution failed (status " + status + "): " + strtrim(string(output)));
+        rInfo = unavailable(sz, "invertCurve:RFailed", ...
+            "R execution failed (status " + status + "): " + strtrim(string(output)));
         return
     elseif ~isfile(files(3))
         rInfo = unavailable(sz, "invertCurve:RFailed", "R ran but wrote no result file.");
@@ -37,39 +40,48 @@ catch err
     return
 end
 if height(t) ~= numel(y0)
-    rInfo = unavailable(sz, "invertCurve:RFailed", "R returned " + height(t) + " rows for " + numel(y0) + " values of y0.");
+    rInfo = unavailable(sz, "invertCurve:RFailed", ...
+        "R returned " + height(t) + " rows for " + numel(y0) + " values of y0.");
     return
 end
-v = @(c) reshape(asNumber(c), sz);
-q = struct("x", v(t.est), "lo", v(t.lo), "hi", v(t.hi), "status", reshape(string(t.status), sz), ...
-    "nCrossings", v(t.ncross), "touchesEdge", v(t.touches) == 1);
+asArray = @(column) reshape(asNumber(column), sz);
+q = struct("x", asArray(t.est), "lo", asArray(t.lo), "hi", asArray(t.hi), "status", reshape(string(t.status), sz), ...
+    "nCrossings", asArray(t.ncross), "touchesEdge", asArray(t.touches) == 1);
 [agree, maxGap, why] = inversion.internal.compareResults(r, q, 1e-9*(x(end) - x(1)));
 rInfo = struct("available", true, "x", q.x, "lo", q.lo, "hi", q.hi, "status", q.status, ...
-    "nCrossings", q.nCrossings, "touchesEdge", q.touchesEdge, "agree", agree, "maxGap", maxGap, "message", why);
+    "nCrossings", q.nCrossings, "touchesEdge", q.touchesEdge, "agree", agree, "maxGap", maxGap, ...
+    "message", why);
 if ~agree
     warning("invertCurve:RDisagrees", "%s", "CompareR: R and invertCurve disagree. " + why);
 end
 end
 
 function rInfo = unavailable(sz, id, message)
+% Warns with the given identifier and returns an empty rInfo.
 warning(id, "%s", "CompareR: " + message + " Returning rInfo.available=false.");
 rInfo = inversion.internal.emptyRInfo(sz, message);
 end
 
 function writeColumns(file, names, M)
-h = fopen(file, "w"); c = onCleanup(@() fclose(h));
+% Writes M as CSV with a header row, at full double precision.
+h = fopen(file, "w");
+closeFile = onCleanup(@() fclose(h));
 fprintf(h, "%s\n", strjoin(names, ","));
 fprintf(h, strjoin(repmat("%.17g", 1, numel(names)), ",") + "\n", M.');
 end
 
 function x = asNumber(x)
 % read.csv output may import as text when a column is all NA.
-if ~isnumeric(x), x = str2double(string(x)); end
+if ~isnumeric(x)
+    x = str2double(string(x));
+end
 x = double(x);
 end
 
 function deleteIfPresent(files)
 for f = files
-    if isfile(f), delete(f); end
+    if isfile(f)
+        delete(f);
+    end
 end
 end
