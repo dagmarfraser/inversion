@@ -78,7 +78,8 @@ Other words you will meet:
 - **`MaxWidth`:** the widest interval you are willing to call an answer. The default is no limit, so `imprecise` appears only
   once you set it.
 - **`nCrossings`:** how many times the curve itself meets the response.
-- **`touchesEdge`:** the interval reaches the first or last dose you tested, so it may be cut short there.
+- **`touchesEdge`:** the interval reaches the first or last dose you tested, so it may be cut short there. It stays
+  `false` for `multiple`, even when a stretch in `r.intervals` reaches the first or last dose.
 
 `invertCurve` warns, once per call, when an `ok` answer has more than one crossing, when an interval touches the edge, and
 when points with missing values were dropped inside the curve. The warnings do not change the answers. In a loop you can
@@ -182,8 +183,8 @@ in `validation/data`; it can be reused but not regenerated, because the simulato
 - Not tested: correlated errors between points, and few draws that are not normally distributed.
 
 Base MATLAB only; `CompareR` also needs R. The functions should run from R2022a (`writelines`, for `CompareR`; the rest
-from R2021a) and the doc page needs R2025a, the packaged minimum. Only R2026a has been run. `CompareR`
-has not been run on Windows. MIT licence.
+from R2021a) and the doc page needs R2025a, the packaged minimum. The test suite has been run on
+R2026a and R2025b, both on a Mac. `CompareR` has not been run on Windows. MIT licence.
 
 ## Related work
 

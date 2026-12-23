@@ -34,7 +34,9 @@ function r = invertCurve(x, y, y0, options)
 %                  "missing" (y0 is NaN). "outside" includes a y0 just past an end
 %                  or a peak of the curve, even within Z*SE of it
 %     nCrossings   times the curve meets y0
-%     touchesEdge  the interval reaches an end of x and may be cut short there
+%     touchesEdge  the interval reaches an end of x and may be cut short there.
+%                  Always false for "multiple", even when a stretch in intervals
+%                  reaches an end of x
 %     rInfo        scalar struct: R's answer when CompareR is true. Fields
 %                  available, x, lo, hi, intervals, status, nCrossings,
 %                  touchesEdge, agree (R and MATLAB match: same statuses, x and
@@ -204,8 +206,12 @@ if nEdge > 0
         "(see touchesEdge) and may be cut short there.");
 end
 if nDropped > 0
-    warning("invertCurve:PointsDropped", "%s", nDropped + " points with NaN in y or SE were dropped, and the " + ...
-        "curve is taken as straight across the gap.");
+    dropped = " points with NaN in y or SE were dropped";
+    if nDropped == 1
+        dropped = " point with NaN in y or SE was dropped";
+    end
+    warning("invertCurve:PointsDropped", "%s", nDropped + dropped + ...
+        ", and the curve is taken as straight across the gap.");
 end
 end
 

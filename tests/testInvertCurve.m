@@ -60,6 +60,10 @@ classdef testInvertCurve < matlab.unittest.TestCase
             y = 0:10;
             y(4) = NaN;
             testCase.verifyWarning(@() invertCurve(0:10, y, 7, "SE", se), "invertCurve:PointsDropped");
+            testCase.verifySubstring(lastwarn, "1 point with NaN in y or SE was dropped");
+            y(5) = NaN;
+            testCase.verifyWarning(@() invertCurve(0:10, y, 7, "SE", se), "invertCurve:PointsDropped");
+            testCase.verifySubstring(lastwarn, "2 points with NaN in y or SE were dropped");
             % At the ends nothing is bridged.
             y = 0:10;
             y([1 11]) = NaN;

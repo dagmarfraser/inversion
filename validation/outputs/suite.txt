@@ -1,4 +1,4 @@
-FULL SUITE (unreleased, R2026a, R and investr present): 73 passed, 0 failed, 0 incomplete of 73
+FULL SUITE (v0.3.0, R2026a, R and investr present): 73 passed, 0 failed, 0 incomplete of 73
 testAgainstR/testInterval(row=1)                                       true
 testAgainstR/testInterval(row=2)                                       true
 testAgainstR/testInterval(row=3)                                       true
