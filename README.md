@@ -22,9 +22,10 @@ a sensor, or ask which setting of a simulation matches what you measured.
 
 Download `Inversion.Toolbox.mltbx` and `installRelease.m` from the
 [Releases page](https://github.com/dagmarfraser/inversion/releases) into one folder, and run
-`installRelease("Inversion.Toolbox.mltbx")` there. It uninstalls any earlier version first. A double-click may not: MATLAB can
-then keep both and go on using the old one. Or clone this repository and run `addpath('toolbox')`. You need no other
-toolboxes. The package asks for MATLAB R2025a or later, and has been run on R2025b and R2026a.
+`installRelease("Inversion.Toolbox.mltbx")` there. It lists the earlier versions it finds and asks before it replaces them.
+After a double-click, MATLAB can keep both versions and go on using the old one.
+
+Or clone this repository and run `addpath('toolbox')`. You need no other toolboxes. The package asks for MATLAB R2025a or later, and has been run on R2025b and R2026a.
 
 ## Try it
 
