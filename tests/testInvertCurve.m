@@ -58,6 +58,15 @@ classdef testInvertCurve < matlab.unittest.TestCase
             testCase.verifyEqual(r.nCrossings, 2);
             testCase.verifyEqual([r.x r.lo r.hi], [5 4.7 5.3], "AbsTol", 1e-12);
         end
+        function testNearAnUnevenPeakTheEstimateIsTheMiddle(testCase)
+            % Rises by 1 and falls by 0.5 per unit of x. 4.9 is met at 4.9 and 5.2 (mean 5.05); the curve
+            % is within 0.2 of it from 4.7 to 5.6 (middle 5.15).
+            x = 0:10;
+            y = min(x, 7.5 - 0.5*x);
+            r = invertCurve(x, y, 4.9, "SE", 0.1*ones(1,11), "Z", 2);
+            testCase.verifyEqual(r.nCrossings, 2);
+            testCase.verifyEqual([r.x r.lo r.hi], [5.15 4.7 5.6], "AbsTol", 1e-12);
+        end
         function testOutsideAndNearMiss(testCase)
             r = invertCurve(0:10, 0:10, [11 10.05 -1], "SE", 0.1*ones(1,11), "Z", 2);
             testCase.verifyEqual(r.status, ["outside" "outside" "outside"]);
@@ -88,7 +97,7 @@ classdef testInvertCurve < matlab.unittest.TestCase
         function testDefaultsAreStated(testCase)
             a = {0:10, 0:10, 5, "SE", 0.1*ones(1,11)};
             r = invertCurve(a{:});
-            q = invertCurve(a{:}, "Z", 2.77, "MaxWidth", Inf);
+            q = invertCurve(a{:}, "Z", 1.96, "MaxWidth", Inf);
             testCase.verifyEqual(r, q);
         end
         function testIntervalSpanningManyPointsIsOneInterval(testCase)
@@ -182,7 +191,11 @@ classdef testInvertCurve < matlab.unittest.TestCase
                 if want == "ok"
                     testCase.assertEqual([r.lo r.hi], [xf(a) xf(b)], "AbsTol", 3*h);
                     i = find(d(1:end-1).*d(2:end) < 0);
-                    testCase.assertEqual(r.x, mean(xf(i) + h*d(i)./(d(i)-d(i+1))), "AbsTol", 3*h);
+                    wantX = xf(i) + h*d(i)./(d(i)-d(i+1));
+                    if numel(i) > 1
+                        wantX = (xf(a) + xf(b))/2;
+                    end
+                    testCase.assertEqual(r.x, wantX, "AbsTol", 3*h);
                     testCase.assertEqual(r.nCrossings, numel(i));
                 end
             end

@@ -63,7 +63,7 @@ for k = 1:numel(keys)
             [observed, observedSE] = curveFromReplicates(A(r(101:200), :));
             for j = 1:46
                 s = hypot(se(nodes), observedSE(j));
-                q = invertCurve(betaGen(nodes), y(nodes), observed(j), SE=s, MaxWidth=.06);
+                q = invertCurve(betaGen(nodes), y(nodes), observed(j), SE=s, Z=2.77, MaxWidth=.06);
                 [estimate, ~, ~, prototypeStatus] = setInversion_v001(betaGen(nodes), y(nodes), s, observed(j), ...
                     2.77, .06);
                 nTotal = nTotal + 1;

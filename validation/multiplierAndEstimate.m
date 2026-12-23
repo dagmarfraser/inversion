@@ -1,20 +1,20 @@
 function multiplierAndEstimate(options)
-%MULTIPLIERANDESTIMATE Which Z gives a 95% interval, and is the mean of the crossings a fair estimate?
+%MULTIPLIERANDESTIMATE Which Z gives a 95% interval, and which estimate is best near a peak?
 %   multiplierAndEstimate() prints two checks of invertCurve and saves them, with
 %   a manifest, in validation/outputs.
 %
 %   Part 1, Z. A straight line known from 100 draws per point (SD 0.03) is read
 %   backwards for three kinds of observed value: exact, as uncertain as the curve
 %   (the median of 100 other draws), and one new draw. Z is 1.96 or 2.77.
-%   Expected: 1.96 is the 95% value when SE holds all the uncertainty. 2.77 is
+%   Expected: 1.96, the default, is the 95% value when SE holds all the uncertainty. 2.77 is
 %   1.96*sqrt(2), the 95% value for the difference of two equally uncertain
 %   values (Weir, 2005, J Strength Cond Res 19(1):231-240, Eq. 13, p. 238).
 %
 %   Part 2, the estimate. Near a peak the curve can meet the value on both sides
-%   within one interval; x is then the mean of the crossings, our own convention.
+%   within one interval; x is then the middle of the interval, our own convention.
 %   A curve with one peak is inverted at values whose true x lies at set distances
-%   below the peak. The mean of the crossings is compared with the middle of the
-%   interval.
+%   below the peak. The middle of the interval is compared with the mean of the
+%   crossings, the estimate up to v0.2.1.
 %
 %   Seeds (docs/README_SeedPractice_v001.md in the PowerLawSimulationPreReg
 %   project): a cell is (part, case), with its own substream of threefry4x64_20,
@@ -132,7 +132,10 @@ for iDistance = 1:numel(distances)
         isMultiple(i) = r.status == "multiple";
         isOk(i) = r.status == "ok";
         if isOk(i)
-            meanError(i) = r.x - trueX;
+            d = y - observed;
+            before = find(d(1:end-1).*d(2:end) < 0);   % the curve meets the value after these points
+            crossings = x(before) + (x(before+1) - x(before)).*d(before)./(d(before) - d(before+1));
+            meanError(i) = mean(crossings) - trueX;
             middleError(i) = (r.lo + r.hi)/2 - trueX;
             width(i) = r.hi - r.lo;
             severalCrossings(i) = r.nCrossings > 1;

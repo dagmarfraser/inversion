@@ -31,7 +31,9 @@ for (k in seq_along(cases)) { q <- cases[[k]]; x <- seq(q$rng[1], q$rng[2], leng
   ends <- roots(g, q$rng[1], q$rng[2]); xc <- roots(h, q$rng[1], q$rng[2])
   if (g(q$rng[1]) <= 0) ends <- c(q$rng[1], ends); if (g(q$rng[2]) <= 0) ends <- c(ends, q$rng[2])
   nint <- length(ends) / 2
-  res <- rbind(res, data.frame(id=k, name=q$name, indiv=q$indiv, y0=q$y0, tc=q$tc, nint=nint, ncross=length(xc), est=mean(xc), lo=if (nint==1) ends[1] else NA, hi=if (nint==1) ends[2] else NA))
+  # invertCurve's estimate: the crossing, or the middle of the interval when it holds more than one
+  est <- if (nint == 1 && length(xc) > 1) mean(ends) else mean(xc)
+  res <- rbind(res, data.frame(id=k, name=q$name, indiv=q$indiv, y0=q$y0, tc=q$tc, nint=nint, ncross=length(xc), est=est, lo=if (nint==1) ends[1] else NA, hi=if (nint==1) ends[2] else NA))
   s <- q$se(x); if (q$indiv) s <- sqrt(s^2 + q$sigma^2)
   write.table(format(data.frame(x=x, y=q$fit(x), s=s), digits=17), file.path(out, sprintf("curve_%02d.csv", k)), sep=",", row.names=FALSE, quote=FALSE)
 }

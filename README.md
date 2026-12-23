@@ -39,7 +39,7 @@ table([2; 3.5; 6], r.x(:), r.lo(:), r.hi(:), r.status(:), VariableNames=["respon
 
 | response | dose | lo | hi | status |
 |---|---|---|---|---|
-| 2 | 1.21 | 1.07 | 1.32 | ok |
+| 2 | 1.21 | 1.11 | 1.28 | ok |
 | 3.5 | NaN | NaN | NaN | multiple |
 | 6 | NaN | NaN | NaN | outside |
 
@@ -66,17 +66,15 @@ Other words you will meet:
   work it might be a voltage, a score or a brightness. Called `y` along the curve.
 - **Dose (`x`):** the thing you set or want to find. In your work it might be a temperature, a concentration or a setting.
 - **Standard error (SE):** how uncertain the curve is at each dose. The shaded band is the curve plus or minus `Z` of them.
-- **`Z`:** how wide the band is. The default, 2.77 (1.96 × √2; Weir, 2005, Eq. 13), gives a 95% interval when your response is
-  as uncertain as the curve. Use 1.96 when `SE` already holds all the uncertainty.
+- **`Z`:** how wide the band is. The default, 1.96, gives a 95% interval when `SE` holds all the uncertainty.
 - **Interval (`lo` to `hi`):** the stretch of doses that fit. It is not a guarantee: see Limitations.
 - **`MaxWidth`:** the widest interval you are willing to call an answer. The default is no limit, so `imprecise` appears only
   once you set it.
 - **`nCrossings`:** how many times the curve itself meets the response.
 - **`touchesEdge`:** the interval reaches the first or last dose you tested, so it may be cut short there.
 
-Is your response a single new measurement? Then add its own spread and use the usual 95% multiplier, with
-`SE=hypot(se, sigma), Z=1.96`. With the curve's `se` alone the interval is far too narrow: in our simulation it held the
-true dose 28% of the time.
+Is your response a single new measurement? Then add its own spread, with `SE=hypot(se, sigma)`. With the curve's `se`
+alone the interval is far too narrow: in our simulation it held the true dose 20% of the time.
 
 ## Pairs well with monotonicity
 
@@ -131,28 +129,28 @@ in `validation/data`; it can be reused but not regenerated, because the simulato
   it, the answer might not be unique, and the toolbox cannot know.
 - A fold narrower than the spacing of x cannot be seen.
 - With `SE` the standard error of the curve, the interval covers error in the curve only. For one new
-  observation with SD `sigma`, pass `SE=hypot(se, sigma), Z=1.96`: the classical 95% inverse-estimation interval.
+  observation with SD `sigma`, pass `SE=hypot(se, sigma)`: the classical 95% inverse-estimation interval.
 - `Z` is applied point by point, not as a simultaneous band.
 - `curveFromReplicates` uses the large-sample standard error of a median for normal draws (Huber, 1981). For other draws it
   can be wrong: too large for skewed or heavy-tailed draws (up to 1.7 times), too small for flat ones (0.7) and for draws with
   two peaks (0.4). See `validation/medianStandardError.m`.
 - `MaxWidth` defaults to no limit. What counts as precise enough is yours to decide, before looking at results.
 - Points with NaN are dropped and the gap is bridged by a straight line.
-- Two solutions either side of a smooth peak can share one interval; x is then their mean and `nCrossings` is 2. Taking the
-  mean is our own convention. In a test near one peak the middle of the interval was a little closer to the truth
-  (`validation/multiplierAndEstimate.m`), so near a peak rely on `lo` and `hi`.
+- Two solutions either side of a smooth peak can share one interval; x is then the middle of the interval and `nCrossings`
+  is 2. This is our own convention: in a test near one peak the middle was a little closer to the truth than the mean of
+  the two solutions (`validation/multiplierAndEstimate.m`). Near a peak, rely on `lo` and `hi`.
 
 ## What is tested
 
 - Closed forms, invariances, bad input, and an independent dense-grid reference (`tests/`).
 - The choice of `Z`, on a simulated straight line with 100 draws per point (`validation/multiplierAndEstimate.m`). The interval
   held the true x in 95.0% of answers for an exact response with `Z=1.96`, 95.3% for a response as uncertain as the curve with
-  `Z=2.77`, and 95.1% for one new draw with `SE=hypot(se, sigma), Z=1.96`.
+  `Z=2.77` (1.96 × √2; Weir, 2005, Eq. 13), and 95.1% for one new draw with `SE=hypot(se, sigma), Z=1.96`.
 - The standard error of the median, on six known distributions and on the simulated maps
   (`validation/medianStandardError.m`). For normal draws ±1.96 SE held the median in 94.7 to 95.4% of cases from 20 draws up,
   and 90.3% with 5. On the maps it was within 20% of a bootstrap standard error at 61% of 6,624 curve points, more than 20% too
   large at 34% and more than 20% too small at 5%.
-- Coverage on one simulated straight line; 43 deliberate code changes (`validation/mutationCheck.m`).
+- Coverage on one simulated straight line; 44 deliberate code changes, all caught (`validation/mutationCheck.m`).
 - Intervals against R (`tests/testAgainstR.m`): 14 inverse-estimation cases (line, quadratic, Michaelis-Menten,
   fold), for the mean response and for one new observation. Reference values are stored, so no R is needed; a live
   run checks them when Rscript is present. Where the R package `investr` (Greenwell & Schubert Kabban, 2014) is

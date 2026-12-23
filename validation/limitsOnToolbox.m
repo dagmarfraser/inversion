@@ -79,7 +79,7 @@ for k = 1:numel(keys)
                         if test == 2
                             s = hypot(s, observedSE(j));
                         end
-                        q = invertCurve(betaGen(nodes), y(nodes), observed(j), SE=s, MaxWidth=.06);
+                        q = invertCurve(betaGen(nodes), y(nodes), observed(j), SE=s, Z=2.77, MaxWidth=.06);
                         [estimate, lo, hi] = setInversion_v001(betaGen(nodes), y(nodes), s, observed(j), 2.77, .06);
                         if q.status == "ok"
                             inside = betaGen(j) >= q.lo - 1e-9 && betaGen(j) <= q.hi + 1e-9;

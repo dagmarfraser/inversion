@@ -49,7 +49,7 @@ lines = [
     "      iv <- intervals(y0, xc)"
     "      if (length(iv$lo) > 1) st <- ""multiple"" else {"
     "        lo <- iv$lo; hi <- iv$hi; touch <- as.integer(lo <= x[1] || hi >= x[n])"
-    "        if (hi - lo > W * (1 + 1e-9)) st <- ""imprecise"" else { st <- ""ok""; est <- mean(xc) }"
+    "        if (hi - lo > W * (1 + 1e-9)) st <- ""imprecise"" else { st <- ""ok""; est <- if (nc == 1) xc else (lo + hi) / 2 }"
     "      }"
     "    }"
     "  }"

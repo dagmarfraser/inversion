@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- **Changed default:** `Z` is 1.96 (was 2.77). With an `SE` that holds all the uncertainty this gives a 95% interval, as in
+  other inverse-estimation tools; 2.77 (1.96 × √2; Weir, 2005, Eq. 13) is right only when y0 is as uncertain as the curve
+  and only the curve's `SE` is given. Intervals from the default are narrower, so some answers change status. Pass `Z=2.77`
+  for the old behaviour.
+- **Changed estimate near a peak or dip:** when the curve meets y0 more than once inside the interval, `x` is the middle of
+  the interval (was the mean of the crossings). In `validation/multiplierAndEstimate.m` the middle was closer to the truth at
+  every distance from the peak (RMS error 0.009 against 0.021 at the peak itself). With one crossing `x` is unchanged.
+  `CompareR` follows the same rule in R. `lo`, `hi` and `status` do not depend on this choice. In `limitsOnToolbox` errors above 0.03 become slightly rarer
+  (0.032% to 0.026% of answers, frozen limits v001, first seed), and in `toolboxAgainstPrototype` x now differs from the
+  prototype by up to 0.013 near a peak, because the prototype keeps the mean.
 - Files outside `toolbox/` have plain names, edited in place; git keeps earlier versions (tag `v0.2.1` holds the old
   ones). `images/makeReadmeFigure_v004.m`, `release/buildToolbox_v001.m`, `release/installCheck_v001.m`,
   `tests/data/rReference_v001.csv`, `validation/rReference_v001.R`, `compareRStress_v001.m`, `mutationCheck_v001.m`,
@@ -15,12 +25,12 @@
   that the masters agree within two binomial SEs (all shares agree). Their numbers move within Monte Carlo error. Under
   limits v002 (`ruleSingleDraw`), unique values: answered 77.6% to 77.7%, containment 94.4% to 94.5% (the three masters:
   94.5%, 94.6%, 94.5%), still short of 95%; wrong by more than 0.03: 0.25% to 0.20%. `limitsOnToolbox` (limits v001, as
-  written, 23 nodes): 96.6% to 96.7%. The functions and the frozen limits are unchanged.
-- Sources for the numbers in the code, no change to any computed value. The default `Z` of 2.77 is Weir's (2005) 1.96 × √2; the
-  standard error of a median is from Huber (1981); the mean of the crossings is labelled as our own convention. New scripts
-  `validation/multiplierAndEstimate.m` and `validation/medianStandardError.m` test all three.
+  written, 23 nodes): 96.6% to 96.7%. Neither the frozen limits nor these four scripts depend on the new defaults: they pass `Z` themselves.
+- Sources for the numbers in the code: the standard error of a median is from Huber (1981). New scripts
+  `validation/multiplierAndEstimate.m` and `validation/medianStandardError.m` test it, the choice of `Z` and the estimate near
+  a peak.
 - **Corrected advice:** for one new observation the help and README said `SE=hypot(se, sigma)` and left `Z` at 2.77, which gives
-  an interval of about 99.4%. They now say `Z=1.96`, which gives 95%.
+  an interval of about 99.4%. With the new default, `SE=hypot(se, sigma)` gives 95%.
 
 ## v0.2.1 -- 2026-12-01
 

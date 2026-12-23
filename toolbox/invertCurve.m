@@ -11,10 +11,10 @@ function r = invertCurve(x, y, y0, options)
 %   Name-value arguments
 %     SE        standard error of y, one per point (required). See
 %               curveFromReplicates.
-%     Z         multiplier, default 2.77 (1.96*sqrt(2), rounded): a 95% interval
-%               when y0 is as uncertain as the curve (Weir, 2005, Eq. 13). Use
-%               1.96 when SE already holds all the uncertainty: y0 exact, or
-%               SE=hypot(se, sigma) as under Limitations.
+%     Z         multiplier, default 1.96: a 95% interval when SE holds all the
+%               uncertainty, that is, when y0 is exact or its own error is
+%               included, SE=hypot(se, sigma), as under Limitations. (Up to
+%               v0.2.1 the default was 2.77.)
 %     MaxWidth  largest total interval width, in units of x. Default Inf: no
 %               limit. Choose it for your problem; it decides what "precise
 %               enough" means.
@@ -23,7 +23,7 @@ function r = invertCurve(x, y, y0, options)
 %
 %   Output: struct r, fields the size of y0
 %     x            estimate, or NaN: where the curve meets y0. If it does so more
-%                  than once inside the interval, the mean of those places (our
+%                  than once inside the interval, the middle of the interval (our
 %                  own convention; tested in validation/multiplierAndEstimate.m)
 %     lo, hi       ends of the interval (also given when "imprecise")
 %     status       "ok", "outside" (the curve never meets y0), "multiple" (more
@@ -44,11 +44,11 @@ function r = invertCurve(x, y, y0, options)
 %     - A fold or dip narrower than the spacing of x cannot be seen.
 %     - With SE the standard error of the curve, the interval covers error in
 %       the curve only. For one new observation y0 with SD sigma, pass
-%       SE=hypot(se, sigma) and Z=1.96.
+%       SE=hypot(se, sigma).
 %     - Z is applied point by point; the interval is not a simultaneous band.
 %     - Points with NaN in y or SE are dropped and the gap is bridged by a line.
 %     - Two solutions either side of a smooth peak can share one interval; then
-%       x is their mean and nCrossings is 2.
+%       x is the middle of the interval and nCrossings is 2.
 %
 %   Example
 %     x = linspace(0, 1, 21);
@@ -75,9 +75,6 @@ function r = invertCurve(x, y, y0, options)
 %       inverse estimation. R Journal 6(1):90-100. doi:10.32614/RJ-2014-009
 %     Osborne C (1991). Statistical calibration: a review. Int Stat Rev
 %       59(3):309-336. doi:10.2307/1403690
-%     Weir JP (2005). Quantifying test-retest reliability using the intraclass
-%       correlation coefficient and the SEM. J Strength Cond Res
-%       19(1):231-240. doi:10.1519/15184.1
 %
 %   See also curveFromReplicates.
 %   Dagmar Scott Fraser, University of Birmingham (2026)
@@ -86,7 +83,7 @@ arguments
     y (1,:) double
     y0 double
     options.SE (1,:) double = []
-    options.Z (1,1) double = 2.77
+    options.Z (1,1) double = 1.96
     options.MaxWidth (1,1) double = Inf
     options.CompareR (1,1) logical = false
 end
@@ -132,7 +129,11 @@ for k = 1:numel(y0)
         continue
     end
     r.status(k) = "ok";
-    r.x(k) = mean(crossings);
+    if isscalar(crossings)
+        r.x(k) = crossings;
+    else
+        r.x(k) = (lo + hi)/2;   % both sides of a peak or dip fit, so take the middle
+    end
 end
 if options.CompareR
     r.rInfo = inversion.internal.compareR(raw{:}, y0, Z, maxWidth, r);

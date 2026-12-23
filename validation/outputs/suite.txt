@@ -1,4 +1,4 @@
-FULL SUITE (v0.2.0, R2026a, R 4.6.0, investr 1.4.2): 68 passed, 0 failed, 0 incomplete of 68
+FULL SUITE (after v0.2.1, R2026a, R and investr present): 69 passed, 0 failed, 0 incomplete of 69
 testAgainstR/testInterval(row=1)                                       true
 testAgainstR/testInterval(row=2)                                       true
 testAgainstR/testInterval(row=3)                                       true
@@ -52,6 +52,7 @@ testInvertCurve/testClosedFormVaryingSE                                true
 testInvertCurve/testDescending                                         true
 testInvertCurve/testFoldIsMultiple                                     true
 testInvertCurve/testNearPeakTwinsShareOneInterval                      true
+testInvertCurve/testNearAnUnevenPeakTheEstimateIsTheMiddle             true
 testInvertCurve/testOutsideAndNearMiss                                 true
 testInvertCurve/testNearMissElsewhereMakesMultiple                     true
 testInvertCurve/testWidthLimitIsInclusiveAndUsesTotalWidth             true

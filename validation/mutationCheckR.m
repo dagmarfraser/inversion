@@ -11,7 +11,8 @@ root = fileparts(here);
 
 % Each row: mutant name, the exact text replaced in the R script, the replacement.
 mutants = {
-    'estimate first crossing', 'est <- mean(xc)', 'est <- xc[1]'
+    'estimate first crossing', 'if (nc == 1) xc else (lo + hi) / 2', 'xc[1]'
+    'estimate mean of crossings', 'if (nc == 1) xc else (lo + hi) / 2', 'mean(xc)'
     'zero runs ignored', 'for (k in which(z$values))', 'for (k in integer(0))'
     'SE unscaled', 's <- Z * d$se[ok]', 's <- d$se[ok]'
     'NaN y kept', 'ok <- !is.na(d$y) & !is.na(d$se)', 'ok <- !is.na(d$se)'

@@ -14,8 +14,8 @@ root = fileparts(here);
 % occurrence is replaced. Multi-line patterns are joined with newline.
 nl = newline;
 mutants = {
-    'Z ignored', 'halfWidth = Z*se(ok)', 'halfWidth = 2.77*se(ok)'
-    'Z default', 'options.Z (1,1) double = 2.77', 'options.Z (1,1) double = 1.96'
+    'Z ignored', 'halfWidth = Z*se(ok)', 'halfWidth = 1.96*se(ok)'
+    'Z default', 'options.Z (1,1) double = 1.96', 'options.Z (1,1) double = 2.77'
     'MaxWidth default', 'options.MaxWidth (1,1) double = Inf', 'options.MaxWidth (1,1) double = 0.1'
     'SE unscaled', 'halfWidth = Z*se(ok)', 'halfWidth = se(ok)'
     'NaN y kept', 'ok = ~isnan(y) & ~isnan(se);', 'ok = ~isnan(se);'
@@ -26,8 +26,9 @@ mutants = {
     'half width', 'if hi - lo > maxWidth*(1 + 1e-9)', 'if (hi - lo)/2 > maxWidth'
     'width strict', 'hi - lo > maxWidth*(1 + 1e-9)', 'hi - lo >= maxWidth'
     'outside check off', ['if isempty(crossings)' nl '        r.status(k) = "outside";' nl '        continue' nl '    end'], ''
-    'estimate = interval middle', 'r.x(k) = mean(crossings)', 'r.x(k) = (lo + hi)/2'
-    'first crossing only', 'r.x(k) = mean(crossings)', 'r.x(k) = crossings(1)'
+    'estimate always the middle', 'if isscalar(crossings)', 'if false'
+    'estimate = mean of crossings', 'r.x(k) = (lo + hi)/2;', 'r.x(k) = mean(crossings);'
+    'first crossing only', 'r.x(k) = (lo + hi)/2;', 'r.x(k) = crossings(1);'
     'edge low off', 'lo <= x(1) || hi >= x(end)', 'hi >= x(end)'
     'edge high off', 'lo <= x(1) || hi >= x(end)', 'lo <= x(1)'
     'crossing sign', 'x(i) + (x(i+1) - x(i)).*d(i)./(d(i) - d(i+1))', 'x(i) + (x(i+1) - x(i)).*d(i)./(d(i) + d(i+1))'

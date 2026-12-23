@@ -17,13 +17,14 @@ dose = linspace(0, 10, 41);
 draws = 2.6*(1-exp(-dose)) + 2*exp(-(dose-4).^2/3) + 0.3*randn(50, 41);
 [y, se] = curveFromReplicates(draws);
 responses = [2 3.5 4.5 6];
-r = invertCurve(dose, y, responses, SE=se, MaxWidth=maxWidth);
+Z = 1.96;
+r = invertCurve(dose, y, responses, SE=se, Z=Z, MaxWidth=maxWidth);
 assert(isequal(r.status, ["ok" "multiple" "imprecise" "outside"]), strjoin(r.status));
 
 % The curve and its band on a fine grid, to shade the doses that fit.
 fineDose = linspace(0, 10, 10001);
 fineY = interp1(dose, y, fineDose);
-fineBand = 2.77*interp1(dose, se, fineDose);
+fineBand = Z*interp1(dose, se, fineDose);
 statuses = ["ok" "multiple" "imprecise" "outside"];
 subtitles = ["one dose, with an interval" "two separate doses fit" "one stretch, but too wide" "no dose reaches it"];
 ink = [.15 .15 .15];
@@ -52,7 +53,7 @@ for k = 1:4
         fill(ax, [starts(j) ends(j) ends(j) starts(j)], [0 0 response response], orange, 'FaceAlpha', .30, ...
             'EdgeColor', 'none');
     end
-    fill(ax, [dose fliplr(dose)], [y+2.77*se fliplr(y-2.77*se)], blue, 'FaceAlpha', .25, 'EdgeColor', 'none');
+    fill(ax, [dose fliplr(dose)], [y+Z*se fliplr(y-Z*se)], blue, 'FaceAlpha', .25, 'EdgeColor', 'none');
     plot(ax, dose, y, 'Color', blue, 'LineWidth', 2.5)
 
     % The path across from the response, ending at the last stretch (or the edge, with an arrow).

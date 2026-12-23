@@ -1,5 +1,5 @@
 master 20261130
-23 nodes as written toolbox   contain 0.9666 (C 0.9700 D 0.9565) err>.03 0.00032 n=18969
+23 nodes as written toolbox   contain 0.9666 (C 0.9700 D 0.9565) err>.03 0.00026 n=18969
 23 nodes as written prototype contain 0.9270 (C 0.9198 D 0.9482) err>.03 0.00032 n=18972
 23 nodes corrected  toolbox   contain 0.9955 (C 0.9963 D 0.9933) err>.03 0.00000 n=18743
 23 nodes corrected  prototype contain 0.9748 (C 0.9740 D 0.9771) err>.03 0.00000 n=18753
@@ -12,19 +12,19 @@ lowest condition-pipeline containment, corrected, 23 nodes, toolbox: 0.912
 shares by master
 share (n for the first master)            20261130      1729    271828
 23 as written toolbox contains (18969)      0.9666    0.9639    0.9633
-23 as written toolbox err>.03 (18969)       0.0003    0.0004    0.0002
+23 as written toolbox err>.03 (18969)       0.0003    0.0003    0.0002
 23 as written prototype contains (18972)    0.9270    0.9242    0.9266
 23 as written prototype err>.03 (18972)     0.0003    0.0004    0.0002
 23 corrected toolbox contains (18743)       0.9955    0.9950    0.9950
-23 corrected toolbox err>.03 (18743)        0.0000    0.0001    0.0001
+23 corrected toolbox err>.03 (18743)        0.0000    0.0000    0.0001
 23 corrected prototype contains (18753)     0.9748    0.9742    0.9767
 23 corrected prototype err>.03 (18753)      0.0000    0.0001    0.0001
 46 as written toolbox contains (18930)      0.9667    0.9659    0.9669
-46 as written toolbox err>.03 (18930)       0.0002    0.0003    0.0001
+46 as written toolbox err>.03 (18930)       0.0002    0.0002    0.0001
 46 as written prototype contains (18935)    0.9249    0.9222    0.9242
 46 as written prototype err>.03 (18935)     0.0002    0.0003    0.0001
 46 corrected toolbox contains (18738)       0.9971    0.9971    0.9974
-46 corrected toolbox err>.03 (18738)        0.0000    0.0001    0.0000
+46 corrected toolbox err>.03 (18738)        0.0000    0.0000    0.0000
 46 corrected prototype contains (18751)     0.9766    0.9746    0.9796
 46 corrected prototype err>.03 (18751)      0.0000    0.0001    0.0000
 master 1729 against 20261130: 16 of 16 shares agree within 2 SE
