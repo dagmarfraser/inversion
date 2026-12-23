@@ -33,7 +33,7 @@ else
     fprintf("R not available: %s\n", r.rInfo.message);
 end
 %[text] If R is installed, the table above was computed live, here, by `invertCurve`'s own `CompareR` option. Only base R is needed, no packages. If R is missing or the call fails, `CompareR` warns (`invertCurve:NoR`, `invertCurve:RFailed`) and says so above. If R answers differently, it warns `invertCurve:RDisagrees` and `r.rInfo.message` says which values differ. The MATLAB result is the same either way.
-%[text] `validation/compareRStress.m` runs the comparison on 150 random curves and 12,750 values of y0, including points with SE = 0, missing points and y0 equal to a curve value. R and MATLAB gave the same status for every y0, and x, lo and hi agreed to within 1e-15 of the range of x.
+%[text] `validation/compareRStress.m` runs the comparison on 150 random curves and 12,750 values of y0, including points with SE = 0, missing points and y0 equal to a curve value. R and MATLAB gave the same status for every y0, and x, lo and hi agreed to within 4e-15 of the range of x.
 %%
 %[text] ## What this does and does not show
 %[text] - Agreement with R shows that the rules are implemented as stated. It does not show that the rules give intervals that cover the truth. That is checked separately, by simulation (`tests/testInvertCurve.m`, `validation/`).

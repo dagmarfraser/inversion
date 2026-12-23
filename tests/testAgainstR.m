@@ -58,7 +58,7 @@ classdef testAgainstR < matlab.unittest.TestCase
             end
         end
         function testStoredValuesStillMatchLiveR(testCase)
-            [~, outFolder] = testAgainstR.runReferenceScript(testCase);
+            outFolder = testAgainstR.runReferenceScript(testCase);
             A = readtable(fullfile(outFolder, "reference.csv"), TextType="string");
             B = readtable(testCase.File, TextType="string");
             testCase.verifyEqual(A.name, B.name);
@@ -67,11 +67,8 @@ classdef testAgainstR < matlab.unittest.TestCase
             end
         end
         function testAgainstInvestrIfInstalled(testCase)
-            [status, rscript] = system("which Rscript");
-            testCase.assumeEqual(status, 0, "Rscript not found.");
-            [status, ~] = system(sprintf('"%s" -e "library(investr)"', strtrim(rscript)));
-            testCase.assumeEqual(status, 0, "investr not installed; skipped.");
-            [~, outFolder] = testAgainstR.runReferenceScript(testCase);
+            outFolder = testAgainstR.runReferenceScript(testCase);
+            testCase.assumeTrue(isfile(fullfile(outFolder, "investr.csv")), "investr not installed; skipped.");
             I = readtable(fullfile(outFolder, "investr.csv"), TextType="string");
             B = readtable(testCase.File, TextType="string");
             for k = 1:height(I)
@@ -81,15 +78,15 @@ classdef testAgainstR < matlab.unittest.TestCase
         end
     end
     methods (Static)
-        function [rscript, outFolder] = runReferenceScript(testCase)
+        function outFolder = runReferenceScript(testCase)
             % Runs validation/rReference.R into a temporary folder; skips the test if R is missing.
-            [status, rscript] = system("which Rscript");
-            testCase.assumeEqual(status, 0, "Rscript not found; live check skipped.");
+            rscript = inversion.internal.findRscript();
+            testCase.assumeNotEqual(rscript, "", "Rscript not found; live check skipped.");
             outFolder = tempname;
             mkdir(outFolder);
             testCase.addTeardown(@() rmdir(outFolder, "s"));
             script = fullfile(fileparts(mfilename("fullpath")), "..", "validation", "rReference.R");
-            [status, out] = system(sprintf('"%s" "%s" "%s"', strtrim(rscript), script, outFolder));
+            [status, out] = system(sprintf('"%s" "%s" "%s"', rscript, script, outFolder));
             testCase.verifyEqual(status, 0, out);
         end
         function [y, se, s] = lm(xd, yd, deg, x)

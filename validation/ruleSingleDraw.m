@@ -23,6 +23,7 @@ arguments
     options.OutName (1,1) string = "ruleSingleDraw"
 end
 here = fileparts(mfilename("fullpath"));
+restoreWarnings = quietInvertCurve();
 addpath(fullfile(here, "..", "toolbox"));
 S = load(fullfile(here, "data", "simulatedMaps.mat"));
 

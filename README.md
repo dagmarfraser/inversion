@@ -47,6 +47,13 @@ A response of 2 has one answer, so you get a dose and an interval. A response of
 the way down, so you get `multiple`, not a guess. The curve never reaches 6, so you get `outside`. Set `MaxWidth` and
 an answer that is too vague is reported as `imprecise`, as at 4.5 in the picture.
 
+To see all the doses that fit a response of 3.5, ask for `r.intervals{2}`:
+
+| lo | hi |
+|---|---|
+| 2.55 | 2.70 |
+| 5.43 | 5.72 |
+
 ### What the words mean
 
 The toolbox always answers one question: **which doses fit this response, given how uncertain the curve is?** The
@@ -55,9 +62,9 @@ orange in the picture is those doses.
 | Status | In plain words | What you can do |
 |---|---|---|
 | `ok` | Among the doses you tested, those that fit form one stretch, and it is narrow enough. You get an answer and its interval. | Use it, if you know the curve does not come back to this response beyond the doses you tested. |
-| `multiple` | Two or more separate stretches fit. Often the curve rises and then falls, so the same response happens twice. It can also happen without a second crossing, when another part of the curve comes close enough to the response to be confused with it. | Bring in other information, such as which side of the peak you are on. |
+| `multiple` | Two or more separate stretches fit. Often the curve rises and then falls, so the same response happens twice. It can also happen without a second crossing, when another part of the curve comes close enough to the response to be confused with it. | Look at every stretch in `r.intervals`, and bring in other information, such as which side of the peak you are on. |
 | `imprecise` | One stretch fits, but it is wider than `MaxWidth`, the limit you chose. Typical near a peak or on a flat part, where many doses give almost the same response. The interval is still reported. | Measure the curve better, or choose a wider limit before you look. |
-| `outside` | The curve never reaches that response. | Check the units and the range of doses you tested. |
+| `outside` | The curve never reaches that response. This includes a response just past the end or the peak of the curve, even one within the curve's uncertainty: the toolbox does not guess beyond the curve. | Check the units and the range of doses you tested. |
 | `missing` | You asked about a missing value (`NaN`). | |
 
 Other words you will meet:
@@ -73,6 +80,10 @@ Other words you will meet:
 - **`nCrossings`:** how many times the curve itself meets the response.
 - **`touchesEdge`:** the interval reaches the first or last dose you tested, so it may be cut short there.
 
+`invertCurve` warns, once per call, when an `ok` answer has more than one crossing, when an interval touches the edge, and
+when points with missing values were dropped inside the curve. The warnings do not change the answers. In a loop you can
+switch one off by its name, for example `warning("off", "invertCurve:TouchesEdge")`.
+
 Is your response a single new measurement? Then add its own spread, with `SE=hypot(se, sigma)`. With the curve's `se`
 alone the interval is far too narrow: in our simulation it held the true dose 20% of the time.
 
@@ -83,9 +94,9 @@ does it fall? `inversion` then reads it backwards. Use the first to see why an a
 second to get the answer. On the example above, with both toolboxes installed:
 
 ```matlab
-s = findMonotonicSegments(dose, y, YReplicates=draws);
+s = findMonotonicSegments(dose, mean(draws, 1), YReplicates=draws);
 fprintf('rises from dose %.2f to %.2f\n', s.rise.x(1), s.rise.x(end));
-fprintf('falls from dose %.2f to %.2f\n', s.desc.x(end), s.desc.x(1));
+fprintf('falls from dose %.2f to %.2f\n', s.fall.x(end), s.fall.x(1));
 ```
 
 ```
@@ -94,8 +105,8 @@ falls from dose 4.00 to 7.25
 ```
 
 That is why a response of 3.5 has two answers. `monotonicity` describes the curve; it does not protect you from an answer that
-is too vague, or from a second region that comes close. `inversion` checks for those itself. Neither toolbox needs the other. A segment is a trend and can contain small
-reversals, so use `invertCurve`, not the segments, to read a value backwards.
+is too vague, or from a second region that comes close. `inversion` checks for those itself. Neither toolbox needs the other.
+A segment is a trend and can contain small reversals, so use `invertCurve`, not the segments, to read a value backwards.
 
 ## Help and contributing
 
@@ -130,6 +141,10 @@ in `validation/data`; it can be reused but not regenerated, because the simulato
 - A fold narrower than the spacing of x cannot be seen.
 - With `SE` the standard error of the curve, the interval covers error in the curve only. For one new
   observation with SD `sigma`, pass `SE=hypot(se, sigma)`: the classical 95% inverse-estimation interval.
+- With few draws the interval is too short: with the SE from `curveFromReplicates` it held the true x in about 85% of cases
+  with 3 draws per point, 91% with 5 and 94% with 10 (`validation/coverage.m`, a steep line, true x at a tested point).
+- Between tested points the interval is a little too wide, because the SE is read off as a straight line there: with many
+  draws it held the true x in 99.4% of cases halfway between two points.
 - `Z` is applied point by point, not as a simultaneous band.
 - `curveFromReplicates` uses the large-sample standard error of a median for normal draws (Huber, 1981). For other draws it
   can be wrong: too large for skewed or heavy-tailed draws (up to 1.7 times), too small for flat ones (0.7) and for draws with
@@ -150,17 +165,21 @@ in `validation/data`; it can be reused but not regenerated, because the simulato
   (`validation/medianStandardError.m`). For normal draws ±1.96 SE held the median in 94.7 to 95.4% of cases from 20 draws up,
   and 90.3% with 5. On the maps it was within 20% of a bootstrap standard error at 61% of 6,624 curve points, more than 20% too
   large at 34% and more than 20% too small at 5%.
-- Coverage on one simulated straight line; 44 deliberate code changes, all caught (`validation/mutationCheck.m`).
+- How often the 95% interval holds the true x, for 3 to 200 draws per point and three places of the true x, on two
+  straight lines (`validation/coverage.m`). On a steep line, at a tested point, it reaches 95% from about 20 draws. On a shallow
+  line with few draws most curves give `multiple` instead of an answer (87% with 3 draws, 34% with 10); the answers that are
+  given hold the true x in 98 to 99% of cases with up to 20 draws and in about 95% with 100 or more.
+- 51 deliberate code changes, all caught (`validation/mutationCheck.m`).
 - Intervals against R (`tests/testAgainstR.m`): 14 inverse-estimation cases (line, quadratic, Michaelis-Menten,
   fold), for the mean response and for one new observation. Reference values are stored, so no R is needed; a live
   run checks them when Rscript is present. Where the R package `investr` (Greenwell & Schubert Kabban, 2014) is
   installed (1.4.2 here) its 8 intervals, for the line and the Michaelis-Menten fit only, are compared with the reference too.
 - `CompareR` (`tests/testCompareR.m`): live agreement with R on every status, missing points, zero SE, exact zeros
   and column input, and each way R can be missing, fail or disagree. On 150 random curves and 12,750 values of y0 R
-  and MATLAB gave the same status every time, with x and the interval ends equal to within 1e-15 of the range of x
-  (`validation/compareRStress.m`). 10 deliberate changes to the R side are all caught
+  and MATLAB gave the same status and the same number of intervals every time, with x and all interval ends equal to within
+  4e-15 of the range of x (`validation/compareRStress.m`). 12 deliberate changes to the R side are all caught
   (`validation/mutationCheckR.m`).
-- Not tested: correlated errors between points, few draws.
+- Not tested: correlated errors between points, and few draws that are not normally distributed.
 
 Base MATLAB only; `CompareR` also needs R. The functions should run from R2022a (`writelines`, for `CompareR`; the rest
 from R2021a) and the doc page needs R2025a, the packaged minimum. Only R2026a has been run. `CompareR`

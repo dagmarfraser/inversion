@@ -28,7 +28,55 @@ classdef testInvertCurve < matlab.unittest.TestCase
             "negWidth",   {{1:3, 1:3, 2, {"SE", ones(1,3), "MaxWidth", -1}, "InvalidMaxWidth"}}, ...
             "nanWidth",   {{1:3, 1:3, 2, {"SE", ones(1,3), "MaxWidth", NaN}, "InvalidMaxWidth"}})
     end
+    methods
+        function silence(testCase, names)
+            testCase.applyFixture(matlab.unittest.fixtures.SuppressedWarningsFixture("invertCurve:" + names));
+        end
+    end
     methods (Test)
+        function testWarnsOnceAboutSeveralCrossings(testCase)
+            % The curve dips between x = 1 and 2, by less than its error, so there is one interval.
+            a = {0:4, [0 1 0.9 2 3], [0.95 0.95 2.5], "SE", 0.2*ones(1, 5)};
+            r = testCase.verifyWarning(@() invertCurve(a{:}), "invertCurve:SeveralCrossings");
+            testCase.verifyEqual(r.status, ["ok" "ok" "ok"]);
+            testCase.verifyEqual(r.nCrossings, [3 3 1]);
+            % Z*SE = 0.392: from y = 0.558 on the first piece to y = 1.342 on the third, which starts at (2, 0.9).
+            hi = 2 + 0.442/1.1;
+            testCase.verifyEqual([r.x(1) r.lo(1) r.hi(1)], [(0.558 + hi)/2, 0.558, hi], "AbsTol", 1e-12);
+            [~, id] = lastwarn;
+            testCase.verifyEqual(id, 'invertCurve:SeveralCrossings');
+            testCase.verifyWarningFree(@() invertCurve(a{1:2}, 2.5, a{4:5}));
+            % A second crossing in an answer that is refused needs no warning.
+            testCase.verifyWarningFree(@() invertCurve(a{1:2}, 0.95, a{4:5}, "MaxWidth", 0.1));
+        end
+        function testWarnsAboutTheEdge(testCase)
+            a = {0:10, 0:10, [0.05 5], "SE", 0.1*ones(1, 11)};
+            r = testCase.verifyWarning(@() invertCurve(a{:}), "invertCurve:TouchesEdge");
+            testCase.verifyEqual(r.touchesEdge, [true false]);
+            testCase.verifyWarningFree(@() invertCurve(a{1:2}, 5, a{4:5}));
+        end
+        function testWarnsAboutPointsDroppedInside(testCase)
+            se = 0.1*ones(1, 11);
+            y = 0:10;
+            y(4) = NaN;
+            testCase.verifyWarning(@() invertCurve(0:10, y, 7, "SE", se), "invertCurve:PointsDropped");
+            % At the ends nothing is bridged.
+            y = 0:10;
+            y([1 11]) = NaN;
+            testCase.verifyWarningFree(@() invertCurve(0:10, y, 7, "SE", se));
+        end
+        function testIntervalsListsEveryStretch(testCase)
+            % A tent with its peak at x = 5, and |y - 2| <= 0.2 on either side of it.
+            r = invertCurve(0:10, 5 - abs((0:10) - 5), [2 7 NaN], "SE", 0.1*ones(1, 11), "Z", 2);
+            testCase.verifyEqual(r.status, ["multiple" "outside" "missing"]);
+            testCase.verifyEqual(r.intervals{1}, [1.8 2.2; 7.8 8.2], "AbsTol", 1e-12);
+            testCase.verifyTrue(isnan(r.lo(1)) && isnan(r.hi(1)));
+            testCase.verifySize(r.intervals{2}, [0 2]);
+            testCase.verifySize(r.intervals{3}, [0 2]);
+            q = invertCurve(0:10, 0:10, [3; 6], "SE", 0.1*ones(1, 11), "MaxWidth", 0.1);
+            testCase.verifyEqual(q.status, ["imprecise"; "imprecise"]);
+            testCase.verifyEqual(q.intervals, {[q.lo(1) q.hi(1)]; [q.lo(2) q.hi(2)]});
+        end
         function testBadInput(testCase, bad)
             testCase.verifyError(@() invertCurve(bad{1}, bad{2}, bad{3}, bad{4}{:}), "invertCurve:" + bad{5});
         end
@@ -53,6 +101,7 @@ classdef testInvertCurve < matlab.unittest.TestCase
             testCase.verifyTrue(isnan(r.x));
         end
         function testNearPeakTwinsShareOneInterval(testCase)
+            testCase.silence("SeveralCrossings");
             r = invertCurve(0:10, 5 - abs((0:10) - 5), 4.9, "SE", 0.1*ones(1,11), "Z", 2);
             testCase.verifyEqual(r.status, "ok");
             testCase.verifyEqual(r.nCrossings, 2);
@@ -61,6 +110,7 @@ classdef testInvertCurve < matlab.unittest.TestCase
         function testNearAnUnevenPeakTheEstimateIsTheMiddle(testCase)
             % Rises by 1 and falls by 0.5 per unit of x. 4.9 is met at 4.9 and 5.2 (mean 5.05); the curve
             % is within 0.2 of it from 4.7 to 5.6 (middle 5.15).
+            testCase.silence("SeveralCrossings");
             x = 0:10;
             y = min(x, 7.5 - 0.5*x);
             r = invertCurve(x, y, 4.9, "SE", 0.1*ones(1,11), "Z", 2);
@@ -86,10 +136,12 @@ classdef testInvertCurve < matlab.unittest.TestCase
             testCase.verifyEqual([q.lo q.hi], [3.375 3.625], "AbsTol", 1e-12);
         end
         function testFlatCurveIsNotPrecise(testCase)
+            testCase.silence("TouchesEdge");
             r = invertCurve(0:10, 1 + 1e-3*(0:10), 1.005, "SE", 0.1*ones(1,11), "MaxWidth", 1);
             testCase.verifyEqual(r.status, "imprecise");
         end
         function testEdgeFlag(testCase)
+            testCase.silence("TouchesEdge");
             r = invertCurve(0:10, 0:10, [0.05 5 9.95], "SE", 0.1*ones(1,11), "Z", 2);
             testCase.verifyEqual(r.touchesEdge, [true false true]);
             testCase.verifyEqual([r.lo(1) r.hi(3)], [0 10]);
@@ -101,6 +153,7 @@ classdef testInvertCurve < matlab.unittest.TestCase
             testCase.verifyEqual(r, q);
         end
         function testIntervalSpanningManyPointsIsOneInterval(testCase)
+            testCase.silence("TouchesEdge");
             % x(i) + (x(i+1) - x(i)) need not equal x(i+1) in floating point
             rng(5);
             for k = 1:200
@@ -117,6 +170,7 @@ classdef testInvertCurve < matlab.unittest.TestCase
             testCase.verifyEqual(r.nCrossings, [1 1]);
         end
         function testNaNHandling(testCase)
+            testCase.silence("PointsDropped");
             y = 2*(0:10);
             y(3) = NaN;
             r = invertCurve(0:10, y, [7 NaN], "SE", 0.1*ones(1,11), "Z", 2);
@@ -133,6 +187,7 @@ classdef testInvertCurve < matlab.unittest.TestCase
             testCase.verifySize(r.status, [2 1]);
         end
         function testInvariances(testCase)
+            testCase.silence(["SeveralCrossings" "TouchesEdge"]);
             rng(3);
             x = linspace(0,1,20);
             y = cumsum(randn(1,20));
@@ -148,6 +203,7 @@ classdef testInvertCurve < matlab.unittest.TestCase
             testCase.verifyEqual(q.lo, -r.hi, "AbsTol", 1e-9);
         end
         function testMatchesDenseGridReference(testCase)
+            testCase.silence(["SeveralCrossings" "TouchesEdge"]);
             rng(20261130);
             seen = strings(0);
             for k = 1:400
@@ -187,6 +243,9 @@ classdef testInvertCurve < matlab.unittest.TestCase
                     continue   % too close to the width limit for the grid to decide
                 end
                 testCase.assertEqual(r.status, want, "case " + k);
+                if want ~= "outside"
+                    testCase.assertEqual(r.intervals{1}, [xf(a).' xf(b).'], "AbsTol", 3*h);
+                end
                 seen(end+1) = want; %#ok<AGROW>
                 if want == "ok"
                     testCase.assertEqual([r.lo r.hi], [xf(a) xf(b)], "AbsTol", 3*h);

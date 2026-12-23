@@ -1,4 +1,4 @@
-disagreements: 0 of 150 curves (12750 values of y0); largest gap / range of x: 7.8e-16
+disagreements: 0 of 150 curves (12750 values of y0); largest gap / range of x: 3.4e-15
   imprecise   232
   missing       7
   multiple   6978

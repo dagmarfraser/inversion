@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- **New output `intervals`:** a cell array with every interval that fits each y0. Until now `multiple` said that there was
+  more than one, but not where. `lo` and `hi` are still NaN for `multiple`. `CompareR` checks these intervals too.
+- **New warnings,** each at most once per call: `invertCurve:SeveralCrossings` for an `ok` answer where the curve meets y0
+  more than once, `invertCurve:TouchesEdge` for an interval that reaches an end of x, and `invertCurve:PointsDropped` for
+  points with NaN between usable ones. `x`, `lo`, `hi` and `status` do not change. In a loop, switch them off by name.
+- Help and README say that `outside` includes a y0 just past an end or a peak of the curve, even within `Z*SE` of it. This
+  is how it always worked.
+- New script `validation/coverage.m`: how often the interval holds the true x, by number of draws and by where the true x
+  lies. The README said that few draws were not tested.
+- `validation/compareRStress.m` rerun: its output was older than the rule for the estimate near a peak. Still no
+  disagreements. The README said 10 deliberate changes to the R side; there were 11, and are now 12.
+- The README's example with `monotonicity` uses its new field name `fall`, and gives it the mean curve, which it requires.
+- `tests/testAgainstR.m` finds R in the same way as `CompareR`, also when MATLAB was opened from the macOS Dock.
 - **Changed default:** `Z` is 1.96 (was 2.77). With an `SE` that holds all the uncertainty this gives a 95% interval, as in
   other inverse-estimation tools; 2.77 (1.96 × √2; Weir, 2005, Eq. 13) is right only when y0 is as uncertain as the curve
   and only the curve's `SE` is given. Intervals from the default are narrower, so some answers change status. Pass `Z=2.77`

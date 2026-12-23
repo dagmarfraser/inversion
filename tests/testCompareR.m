@@ -7,6 +7,11 @@ classdef testCompareR < matlab.unittest.TestCase
             addpath(d);
             testCase.addTeardown(@() rmpath(d));
         end
+        function silenceAnswerWarnings(testCase)
+            % Tested in testInvertCurve; here only the warnings about R matter.
+            testCase.applyFixture(matlab.unittest.fixtures.SuppressedWarningsFixture( ...
+                "invertCurve:" + ["SeveralCrossings" "TouchesEdge" "PointsDropped"]));
+        end
     end
     methods
         function needR(testCase)
@@ -38,6 +43,9 @@ classdef testCompareR < matlab.unittest.TestCase
             [y, se] = curveFromReplicates(0.25 - (x - 0.5).^2 + 0.01*randn(200, 25));
             r = testCase.liveCompare(x, y, [0.10 0.22 0.30 NaN], SE=se, MaxWidth=0.06);
             testCase.verifyEqual(r.status, ["ok" "multiple" "outside" "missing"]);
+            testCase.verifySize(r.rInfo.intervals{2}, [2 2]);
+            testCase.verifyEqual(r.rInfo.intervals{2}, r.intervals{2}, "AbsTol", 1e-9);
+            testCase.verifySize(r.rInfo.intervals{3}, [0 2]);
             q = testCase.liveCompare(x, y, 0.10, SE=se, MaxWidth=0.0005);
             testCase.verifyEqual(q.status, "imprecise");
         end
@@ -98,7 +106,8 @@ classdef testCompareR < matlab.unittest.TestCase
             testCase.verifySubstring(r.rInfo.message, "broken");
         end
         function testCompareResultsCatchesEachDifference(testCase)
-            r = struct("x", [1 NaN], "lo", [0.5 NaN], "hi", [1.5 NaN], "status", ["ok" "outside"], ...
+            r = struct("x", [1 NaN], "lo", [0.5 NaN], "hi", [1.5 NaN], ...
+                "intervals", {{[0.5 1.5], zeros(0, 2)}}, "status", ["ok" "outside"], ...
                 "nCrossings", [1 0], "touchesEdge", [false false]);
             [a, g] = inversion.internal.compareResults(r, r, 1e-9);
             testCase.verifyTrue(a);
@@ -109,6 +118,8 @@ classdef testCompareR < matlab.unittest.TestCase
                 "touchesEdge", [true false]
                 "x", [1 0]
                 "hi", [1.6 NaN]
+                "intervals", {[0.5 1.5], [2 3]}
+                "intervals", {[0.5 1.6], zeros(0, 2)}
                 };
             for k = 1:height(bad)
                 q = r;
@@ -123,7 +134,7 @@ classdef testCompareR < matlab.unittest.TestCase
             testCase.assumeFalse(ispc, "Uses a POSIX shell script as a stand-in for Rscript.");
             f = string(tempname) + "_fakeRscript";
             writelines(["#!/bin/sh" "out=$(sed -n 's/^write.csv(out, ""\(.*\)"", row.names.*/\1/p' ""$1"")" ...
-                "printf 'est,lo,hi,status,ncross,touches\nNA,NA,NA,outside,0,0\n' > ""$out"""], f);
+                "printf 'est,lo,hi,intervals,status,ncross,touches\nNA,NA,NA,none,outside,0,0\n' > ""$out"""], f);
             system("chmod +x '" + f + "'");
             testCase.addTeardown(@() delete(f));
             testCase.withOverride(f);

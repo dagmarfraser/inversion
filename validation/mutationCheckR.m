@@ -21,6 +21,7 @@ mutants = {
     'edge flag off', 'lo <= x[1] || hi >= x[n]', 'hi >= x[n]'
     'crossing points not members', 'inPt <- q %in% c(r, xc) | g(q) <= 0', 'inPt <- q %in% r | g(q) < 0'
     'gap test strict', 'g((q[-1] + q[-m]) / 2) <= 0', 'g((q[-1] + q[-m]) / 2) < -1e-3'
+    'last interval only', 'rbind(f(iv$lo), f(iv$hi))', 'c(f(tail(iv$lo, 1)), f(tail(iv$hi, 1)))'
     'loose root', 'tol <- 1e-13 * max(1, x[n] - x[1])', 'tol <- 1e-3 * max(1, x[n] - x[1])'
     };
 

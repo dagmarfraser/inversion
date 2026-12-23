@@ -29,6 +29,7 @@ arguments
     options.OutName (1,1) string = "multiplierAndEstimate"
 end
 here = fileparts(mfilename("fullpath"));
+restoreWarnings = quietInvertCurve();
 addpath(fullfile(here, "..", "toolbox"));
 
 lines = strings(0, 1);

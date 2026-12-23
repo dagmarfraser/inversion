@@ -1,4 +1,4 @@
-FULL SUITE (after v0.2.1, R2026a, R and investr present): 69 passed, 0 failed, 0 incomplete of 69
+FULL SUITE (unreleased, R2026a, R and investr present): 73 passed, 0 failed, 0 incomplete of 73
 testAgainstR/testInterval(row=1)                                       true
 testAgainstR/testInterval(row=2)                                       true
 testAgainstR/testInterval(row=3)                                       true
@@ -29,6 +29,10 @@ testCompareR/testDisagreementWarns                                     true
 testCompareR/testFindRscript                                           true
 testCompareR/testRscriptCommandQuoting                                 true
 testCompareR/testWindowsWarning                                        true
+testInvertCurve/testWarnsOnceAboutSeveralCrossings                     true
+testInvertCurve/testWarnsAboutTheEdge                                  true
+testInvertCurve/testWarnsAboutPointsDroppedInside                      true
+testInvertCurve/testIntervalsListsEveryStretch                         true
 testInvertCurve/testBadInput(bad=unsortedX)                            true
 testInvertCurve/testBadInput(bad=repeatedX)                            true
 testInvertCurve/testBadInput(bad=nanX)                                 true

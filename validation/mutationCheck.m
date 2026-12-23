@@ -15,6 +15,13 @@ root = fileparts(here);
 nl = newline;
 mutants = {
     'Z ignored', 'halfWidth = Z*se(ok)', 'halfWidth = 1.96*se(ok)'
+    'several crossings not warned', 'if nSeveral > 0', 'if false'
+    'several crossings: any status', 'nnz(r.status == "ok" & r.nCrossings > 1)', 'nnz(r.nCrossings > 1)'
+    'edge not warned', 'if nEdge > 0', 'if false'
+    'dropped points not warned', 'if nDropped > 0', 'if false'
+    'dropped points: ends too', 'nnz(~ok(find(ok, 1):find(ok, 1, "last")))', 'nnz(~ok)'
+    'intervals empty', 'r.intervals{k} = [lo(:) hi(:)];', ''
+    'intervals: first only', 'r.intervals{k} = [lo(:) hi(:)];', 'r.intervals{k} = [lo(1) hi(1)];'
     'Z default', 'options.Z (1,1) double = 1.96', 'options.Z (1,1) double = 2.77'
     'MaxWidth default', 'options.MaxWidth (1,1) double = Inf', 'options.MaxWidth (1,1) double = 0.1'
     'SE unscaled', 'halfWidth = Z*se(ok)', 'halfWidth = se(ok)'

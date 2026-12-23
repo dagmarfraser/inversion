@@ -45,10 +45,12 @@ if height(t) ~= numel(y0)
     return
 end
 asArray = @(column) reshape(asNumber(column), sz);
-q = struct("x", asArray(t.est), "lo", asArray(t.lo), "hi", asArray(t.hi), "status", reshape(string(t.status), sz), ...
-    "nCrossings", asArray(t.ncross), "touchesEdge", asArray(t.touches) == 1);
+q = struct("x", asArray(t.est), "lo", asArray(t.lo), "hi", asArray(t.hi), ...
+    "intervals", {reshape(arrayfun(@asIntervals, string(t.intervals), UniformOutput=false), sz)}, ...
+    "status", reshape(string(t.status), sz), "nCrossings", asArray(t.ncross), "touchesEdge", asArray(t.touches) == 1);
 [agree, maxGap, why] = inversion.internal.compareResults(r, q, 1e-9*(x(end) - x(1)));
-rInfo = struct("available", true, "x", q.x, "lo", q.lo, "hi", q.hi, "status", q.status, ...
+rInfo = struct("available", true, "x", q.x, "lo", q.lo, "hi", q.hi, ...
+    "intervals", {q.intervals}, "status", q.status, ...
     "nCrossings", q.nCrossings, "touchesEdge", q.touchesEdge, "agree", agree, "maxGap", maxGap, ...
     "message", why);
 if ~agree
@@ -76,6 +78,15 @@ if ~isnumeric(x)
     x = str2double(string(x));
 end
 x = double(x);
+end
+
+function ends = asIntervals(text)
+% "lo;hi;lo;hi" as a two-column matrix, and "none" as 0-by-2.
+if text == "none"
+    ends = zeros(0, 2);
+else
+    ends = reshape(str2double(split(text, ";")), 2, []).';
+end
 end
 
 function deleteIfPresent(files)

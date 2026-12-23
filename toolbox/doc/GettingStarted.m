@@ -10,6 +10,9 @@ r = invertCurve(x, y, [0.10 0.22 0.30], SE=se, MaxWidth=0.06);
 disp(table([0.10; 0.22; 0.30], r.x(:), r.lo(:), r.hi(:), r.status(:), ...
     'VariableNames', ["y0" "x" "lo" "hi" "status"]))
 
+%% Several answers: every stretch of x that fits
+disp(r.intervals{2})
+
 %% Precision is your decision
 % The same value, with a limit on the interval width the answer cannot meet.
 q = invertCurve(x, y, 0.10, SE=se, MaxWidth=0.0005);

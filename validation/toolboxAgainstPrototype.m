@@ -21,6 +21,7 @@ arguments
     options.OutName (1,1) string = "toolboxAgainstPrototype"
 end
 here = fileparts(mfilename("fullpath"));
+restoreWarnings = quietInvertCurve();
 root = fileparts(here);
 addpath(fullfile(root, "toolbox"), fullfile(root, "prototype"));
 [sweep, keys] = loadSweep(root);

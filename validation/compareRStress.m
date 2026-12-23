@@ -10,14 +10,14 @@ arguments
     outName (1,1) string = "compareRStress.txt"
 end
 here = fileparts(mfilename("fullpath"));
+restoreWarnings = quietInvertCurve();
 addpath(fullfile(here, "..", "toolbox"));
 rng(11);
 nCurves = 150;
 nDisagree = 0;
 relativeGap = zeros(1, nCurves);
 statuses = strings(0);
-warningState = warning('off', 'invertCurve:RDisagrees');
-restoreWarning = onCleanup(@() warning(warningState));
+warning("off", "invertCurve:RDisagrees")   % counted instead
 lines = strings(0, 1);
 for k = 1:nCurves
     n = randi([3 60]);

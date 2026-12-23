@@ -13,8 +13,7 @@ function r = invertCurve(x, y, y0, options)
 %               curveFromReplicates.
 %     Z         multiplier, default 1.96: a 95% interval when SE holds all the
 %               uncertainty, that is, when y0 is exact or its own error is
-%               included, SE=hypot(se, sigma), as under Limitations. (Up to
-%               v0.2.1 the default was 2.77.)
+%               included, SE=hypot(se, sigma), as under Limitations.
 %     MaxWidth  largest total interval width, in units of x. Default Inf: no
 %               limit. Choose it for your problem; it decides what "precise
 %               enough" means.
@@ -26,25 +25,41 @@ function r = invertCurve(x, y, y0, options)
 %                  than once inside the interval, the middle of the interval (our
 %                  own convention; tested in validation/multiplierAndEstimate.m)
 %     lo, hi       ends of the interval (also given when "imprecise")
+%     intervals    cell array: every interval that fits y0, one per row, lo and hi
+%                  in its two columns. This is where to look when the status is
+%                  "multiple", for which lo and hi are NaN. 0-by-2 for "outside"
+%                  and "missing"
 %     status       "ok", "outside" (the curve never meets y0), "multiple" (more
 %                  than one interval), "imprecise" (wider than MaxWidth), or
-%                  "missing" (y0 is NaN)
+%                  "missing" (y0 is NaN). "outside" includes a y0 just past an end
+%                  or a peak of the curve, even within Z*SE of it
 %     nCrossings   times the curve meets y0
 %     touchesEdge  the interval reaches an end of x and may be cut short there
 %     rInfo        scalar struct: R's answer when CompareR is true. Fields
-%                  available, x, lo, hi, status, nCrossings, touchesEdge,
-%                  agree (R and MATLAB match: same statuses, x, lo and hi
-%                  within 1e-9 of the range of x), maxGap and message.
+%                  available, x, lo, hi, intervals, status, nCrossings,
+%                  touchesEdge, agree (R and MATLAB match: same statuses, x and
+%                  all interval ends within 1e-9 of the range of x), maxGap and
+%                  message.
 %                  If R is missing or fails, invertCurve warns
 %                  (invertCurve:NoR, invertCurve:RFailed) and returns
 %                  available=false; if R disagrees it warns
 %                  invertCurve:RDisagrees. The MATLAB result is unaffected.
+%
+%   Warnings, each at most once per call. The answers are the same with or
+%   without them; in a loop, switch one off with warning("off", identifier).
+%     invertCurve:SeveralCrossings  an "ok" answer where the curve meets y0 more
+%                  than once: near a peak, or where the curve wobbles
+%     invertCurve:TouchesEdge       an interval that reaches an end of x
+%     invertCurve:PointsDropped     points with NaN between usable ones
 %
 %   Limitations
 %     - A fold or dip narrower than the spacing of x cannot be seen.
 %     - With SE the standard error of the curve, the interval covers error in
 %       the curve only. For one new observation y0 with SD sigma, pass
 %       SE=hypot(se, sigma).
+%     - With few draws per point the SE is itself uncertain and the interval too
+%       short; between points it is a little too wide. validation/coverage.m
+%       shows how much.
 %     - Z is applied point by point; the interval is not a simultaneous band.
 %     - Points with NaN in y or SE are dropped and the gap is bridged by a line.
 %     - Two solutions either side of a smooth peak can share one interval; then
@@ -93,6 +108,7 @@ maxWidth = options.MaxWidth;
 validateInputs(x, y, se, y0, Z, maxWidth);
 raw = {x, y, se};   % for CompareR: R applies the rules to the raw input itself
 ok = ~isnan(y) & ~isnan(se);
+nDropped = nnz(~ok(find(ok, 1):find(ok, 1, "last")));   % only those between usable points
 x = x(ok);
 y = y(ok);
 halfWidth = Z*se(ok);
@@ -102,8 +118,8 @@ end
 
 sz = size(y0);
 nanArray = nan(sz);
-r = struct("x", nanArray, "lo", nanArray, "hi", nanArray, "status", repmat("missing", sz), ...
-    "nCrossings", zeros(sz), "touchesEdge", false(sz));
+r = struct("x", nanArray, "lo", nanArray, "hi", nanArray, "intervals", {repmat({zeros(0, 2)}, sz)}, ...
+    "status", repmat("missing", sz), "nCrossings", zeros(sz), "touchesEdge", false(sz));
 for k = 1:numel(y0)
     if isnan(y0(k))
         continue
@@ -116,6 +132,7 @@ for k = 1:numel(y0)
         continue
     end
     [lo, hi] = intervalsWithin(x, difference, halfWidth);
+    r.intervals{k} = [lo(:) hi(:)];
     if numel(lo) > 1
         r.status(k) = "multiple";
         continue
@@ -135,6 +152,7 @@ for k = 1:numel(y0)
         r.x(k) = (lo + hi)/2;   % both sides of a peak or dip fit, so take the middle
     end
 end
+warnAboutAnswers(r, nDropped);
 if options.CompareR
     r.rInfo = inversion.internal.compareR(raw{:}, y0, Z, maxWidth, r);
 else
@@ -170,6 +188,24 @@ if ~isreal(Z) || ~isfinite(Z) || Z < 0
 end
 if ~isreal(maxWidth) || isnan(maxWidth) || maxWidth < 0
     error("invertCurve:InvalidMaxWidth", "MaxWidth must be non-negative.");
+end
+end
+
+function warnAboutAnswers(r, nDropped)
+% What a user could miss in the answers. Each has its own identifier, so that it can be switched off.
+nSeveral = nnz(r.status == "ok" & r.nCrossings > 1);
+if nSeveral > 0
+    warning("invertCurve:SeveralCrossings", "%s", nSeveral + " of " + numel(r.x) + " answers are ""ok"" but the " + ...
+        "curve meets y0 more than once inside the interval (see nCrossings). x is the middle; rely on lo and hi.");
+end
+nEdge = nnz(r.touchesEdge);
+if nEdge > 0
+    warning("invertCurve:TouchesEdge", "%s", nEdge + " of " + numel(r.x) + " intervals reach the first or last x " + ...
+        "(see touchesEdge) and may be cut short there.");
+end
+if nDropped > 0
+    warning("invertCurve:PointsDropped", "%s", nDropped + " points with NaN in y or SE were dropped, and the " + ...
+        "curve is taken as straight across the gap.");
 end
 end
 

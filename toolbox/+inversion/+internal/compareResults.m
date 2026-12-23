@@ -1,7 +1,8 @@
 function [agree, maxGap, why] = compareResults(r, q, tol)
 %COMPARERESULTS Do two invertCurve-shaped results agree?
 %   Status, crossing count, edge flag and the pattern of NaN must match
-%   exactly; x, lo and hi must match within tol. why lists every difference.
+%   exactly, and so must the number of intervals; x, lo, hi and the ends of all
+%   intervals must match within tol. why lists every difference.
 why = strings(1, 0);
 for f = ["status" "nCrossings" "touchesEdge"]
     k = find(r.(f) ~= q.(f));
@@ -19,8 +20,15 @@ for f = ["x" "lo" "hi"]
     gap = abs(a(:) - b(:));
     maxGap = max([maxGap; gap(~isnan(gap))]);
 end
+sameCount = cellfun(@height, r.intervals) == cellfun(@height, q.intervals);
+if ~all(sameCount, "all")
+    why(end+1) = "number of intervals differs at y0 index " + strjoin(string(find(~sameCount(:)).'), ",");
+end
+for k = find(sameCount(:)).'
+    maxGap = max([maxGap; abs(r.intervals{k}(:) - q.intervals{k}(:))]);
+end
 if maxGap > tol
-    why(end+1) = sprintf("largest gap in x, lo or hi is %.3g, above %.3g", maxGap, tol);
+    why(end+1) = sprintf("largest gap in x or an interval end is %.3g, above %.3g", maxGap, tol);
 end
 agree = isempty(why);
 why = strjoin(why, "; ");
