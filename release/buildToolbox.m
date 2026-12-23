@@ -1,13 +1,14 @@
 function out = buildToolbox(version)
 %BUILDTOOLBOX Package toolbox/ as release/Inversion Toolbox.mltbx (saved build script).
-%   Keep this GUID for later versions. Minimum release R2025a (the doc page is plain-text Live Code).
+%   The ID is the one File Exchange holds for this toolbox; it refuses any other.
+%   Minimum release R2025a (the doc page is plain-text Live Code).
 %   The .mltbx is ignored by git; attach it to the GitHub Release.
 arguments
-    version (1,1) string = "0.3.0"
+    version (1,1) string = "0.3.1"
 end
 root = fileparts(fileparts(mfilename("fullpath")));
 toolboxFolder = fullfile(root, "toolbox");
-options = matlab.addons.toolbox.ToolboxOptions(toolboxFolder, "1bdab62a-3d5a-4798-9fc4-c1b688c05492");
+options = matlab.addons.toolbox.ToolboxOptions(toolboxFolder, "e73d9157-9b2c-46e9-a90f-767008190bf5");
 options.ToolboxName    = "Inversion Toolbox";
 options.ToolboxVersion = version;
 options.Summary        = "Which x could have produced this value? Inverse estimation on a curve known with error.";

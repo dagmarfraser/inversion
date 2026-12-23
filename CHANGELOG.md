@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.3.1 -- 2026-12-23
+
+- The package now has the ID under which MATLAB File Exchange knows this toolbox. File Exchange refused v0.3.0 because the
+  ID was a different one. Nothing in `toolbox/` has changed.
+- **If you installed an earlier version from GitHub, uninstall it first** (Add-On Manager). MATLAB sees the new ID as
+  another toolbox: it would install both and go on using the old one.
+
 ## v0.3.0 -- 2026-12-23
 
 - **New output `intervals`:** a cell array with every interval that fits each y0. Until now `multiple` said that there was

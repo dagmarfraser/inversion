@@ -2,10 +2,10 @@ function installCheck(version)
 %INSTALLCHECK Install the built .mltbx, test the installed copy, uninstall.
 %   Refuses to run if the toolbox is already installed.
 arguments
-    version (1,1) string = "0.3.0"
+    version (1,1) string = "0.3.1"
 end
 root = fileparts(fileparts(mfilename("fullpath")));
-guid = "1bdab62a-3d5a-4798-9fc4-c1b688c05492";
+guid = "e73d9157-9b2c-46e9-a90f-767008190bf5";
 installed = matlab.addons.toolbox.installedToolboxes;
 assert(isempty(installed) || ~any(string({installed.Guid}) == guid), "Already installed: not touching it.");
 
