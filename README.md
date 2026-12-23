@@ -66,15 +66,17 @@ Other words you will meet:
   work it might be a voltage, a score or a brightness. Called `y` along the curve.
 - **Dose (`x`):** the thing you set or want to find. In your work it might be a temperature, a concentration or a setting.
 - **Standard error (SE):** how uncertain the curve is at each dose. The shaded band is the curve plus or minus `Z` of them.
-- **`Z`:** how wide the band is. The default is 2.77; 1.96 is the usual 95% choice for one point.
+- **`Z`:** how wide the band is. The default, 2.77 (1.96 × √2; Weir, 2005, Eq. 13), gives a 95% interval when your response is
+  as uncertain as the curve. Use 1.96 when `SE` already holds all the uncertainty.
 - **Interval (`lo` to `hi`):** the stretch of doses that fit. It is not a guarantee: see Limitations.
 - **`MaxWidth`:** the widest interval you are willing to call an answer. The default is no limit, so `imprecise` appears only
   once you set it.
 - **`nCrossings`:** how many times the curve itself meets the response.
 - **`touchesEdge`:** the interval reaches the first or last dose you tested, so it may be cut short there.
 
-Is your response a single new measurement? Then add its own spread, with `SE=hypot(se, sigma)`, or the interval will
-be too narrow.
+Is your response a single new measurement? Then add its own spread and use the usual 95% multiplier, with
+`SE=hypot(se, sigma), Z=1.96`. With the curve's `se` alone the interval is far too narrow: in our simulation it held the
+true dose 28% of the time.
 
 ## Pairs well with monotonicity
 
@@ -129,16 +131,27 @@ in `validation/data`; it can be reused but not regenerated, because the simulato
   it, the answer might not be unique, and the toolbox cannot know.
 - A fold narrower than the spacing of x cannot be seen.
 - With `SE` the standard error of the curve, the interval covers error in the curve only. For one new
-  observation with SD `sigma`, pass `SE=hypot(se, sigma)`: the classical inverse-estimation interval.
+  observation with SD `sigma`, pass `SE=hypot(se, sigma), Z=1.96`: the classical 95% inverse-estimation interval.
 - `Z` is applied point by point, not as a simultaneous band.
-- `curveFromReplicates` uses the large-sample, normal-draws standard error of a median.
+- `curveFromReplicates` uses the large-sample standard error of a median for normal draws (Huber, 1981). For other draws it
+  can be wrong: too large for skewed or heavy-tailed draws (up to 1.7 times), too small for flat ones (0.7) and for draws with
+  two peaks (0.4). See `validation/medianStandardError.m`.
 - `MaxWidth` defaults to no limit. What counts as precise enough is yours to decide, before looking at results.
 - Points with NaN are dropped and the gap is bridged by a straight line.
-- Two solutions either side of a smooth peak can share one interval; x is then their mean and `nCrossings` is 2.
+- Two solutions either side of a smooth peak can share one interval; x is then their mean and `nCrossings` is 2. Taking the
+  mean is our own convention. In a test near one peak the middle of the interval was a little closer to the truth
+  (`validation/multiplierAndEstimate.m`), so near a peak rely on `lo` and `hi`.
 
 ## What is tested
 
 - Closed forms, invariances, bad input, and an independent dense-grid reference (`tests/`).
+- The choice of `Z`, on a simulated straight line with 100 draws per point (`validation/multiplierAndEstimate.m`). The interval
+  held the true x in 95.0% of answers for an exact response with `Z=1.96`, 95.3% for a response as uncertain as the curve with
+  `Z=2.77`, and 95.1% for one new draw with `SE=hypot(se, sigma), Z=1.96`.
+- The standard error of the median, on six known distributions and on the simulated maps
+  (`validation/medianStandardError.m`). For normal draws ±1.96 SE held the median in 94.7 to 95.4% of cases from 20 draws up,
+  and 90.3% with 5. On the maps it was within 20% of a bootstrap standard error at 61% of 6,624 curve points, more than 20% too
+  large at 34% and more than 20% too small at 5%.
 - Coverage on one simulated straight line; 43 deliberate code changes (`validation/mutationCheck.m`).
 - Intervals against R (`tests/testAgainstR.m`): 14 inverse-estimation cases (line, quadratic, Michaelis-Menten,
   fold), for the mean response and for one new observation. Reference values are stored, so no R is needed; a live
@@ -187,10 +200,13 @@ https://github.com/dagmarfraser/inversion (see `CITATION.cff`).
   doi:10.1002/jae.3950080507
 - Greenwell BM, Schubert Kabban CM (2014). investr: An R package for inverse estimation. The R Journal 6(1):90-100.
   doi:10.32614/RJ-2014-009
+- Huber PJ (1981). Robust Statistics. New York: Wiley. (Variance of a median: Eq. 3.15, p. 57, with Eq. 5.5, p. 14.)
 - Osborne C (1991). Statistical calibration: a review. International Statistical Review 59(3):309-336.
   doi:10.2307/1403690
 - R Core Team (2026). R: A Language and Environment for Statistical Computing. Vienna, Austria: R Foundation for
   Statistical Computing. doi:10.32614/R.manuals
+- Weir JP (2005). Quantifying test-retest reliability using the intraclass correlation coefficient and the SEM. Journal of
+  Strength and Conditioning Research 19(1):231-240. doi:10.1519/15184.1
 - Wieland FG, Hauber AL, Rosenblatt M, Tönsing C, Timmer J (2021). On structural and practical identifiability. Current Opinion
   in Systems Biology 25:60-69. doi:10.1016/j.coisb.2021.03.005
 - Witt A, Malamud BD (2013). Quantification of long-range persistence in geophysical time series: conventional and

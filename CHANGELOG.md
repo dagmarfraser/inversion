@@ -16,6 +16,11 @@
   limits v002 (`ruleSingleDraw`), unique values: answered 77.6% to 77.7%, containment 94.4% to 94.5% (the three masters:
   94.5%, 94.6%, 94.5%), still short of 95%; wrong by more than 0.03: 0.25% to 0.20%. `limitsOnToolbox` (limits v001, as
   written, 23 nodes): 96.6% to 96.7%. The functions and the frozen limits are unchanged.
+- Sources for the numbers in the code, no change to any computed value. The default `Z` of 2.77 is Weir's (2005) 1.96 × √2; the
+  standard error of a median is from Huber (1981); the mean of the crossings is labelled as our own convention. New scripts
+  `validation/multiplierAndEstimate.m` and `validation/medianStandardError.m` test all three.
+- **Corrected advice:** for one new observation the help and README said `SE=hypot(se, sigma)` and left `Z` at 2.77, which gives
+  an interval of about 99.4%. They now say `Z=1.96`, which gives 95%.
 
 ## v0.2.1 -- 2026-12-01
 

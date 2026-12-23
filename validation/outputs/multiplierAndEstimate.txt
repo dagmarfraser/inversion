@@ -1,0 +1,46 @@
+master 20261130
+Part 1. Straight line, 100 draws per point: how often the interval holds the true x
+observed value; SE given; Z                                   holds x  answered
+exact; SE curve only; Z 1.96                                   0.9503      3981
+exact; SE curve only; Z 2.77                                   0.9950      3994
+as uncertain as the curve; SE curve only; Z 1.96               0.8489      3985
+as uncertain as the curve; SE curve only; Z 2.77               0.9526      3991
+as uncertain as the curve; SE curve and value; Z 1.96          0.9526      3991
+as uncertain as the curve; SE curve and value; Z 2.77          0.9957      3992
+one new draw; SE curve only; Z 1.96                            0.1992      3985
+one new draw; SE curve only; Z 2.77                            0.2777      3987
+one new draw; SE curve and value; Z 1.96                       0.9511      3888
+one new draw; SE curve and value; Z 2.77                       0.9943      3671
+Part 2. One peak, Z 1.96, exact observed value: error of x by the true x's distance from the peak
+several: share of answers with more than one crossing. RMS errors and width are for the answers.
+distance  answered  multiple  several  holds x   RMS mean   RMS middle   width
+    0.00     0.332     0.646    1.000    1.000     0.0212       0.0094   0.169
+    0.02     0.336     0.652    1.000    1.000     0.0285       0.0226   0.173
+    0.04     0.355     0.644    1.000    1.000     0.0436       0.0408   0.187
+    0.06     0.237     0.763    1.000    1.000     0.0630       0.0609   0.209
+    0.08     0.039     0.961    1.000    1.000     0.0811       0.0798   0.233
+    0.10     0.000     1.000    1.000    1.000     0.1179       0.1094   0.275
+    0.15     0.000     1.000      NaN      NaN        NaN          NaN     NaN
+    0.20     0.000     1.000      NaN      NaN        NaN          NaN     NaN
+shares by master
+share (n for the first master)            20261130      1729    271828
+exact; SE curve only; Z 1.96 (3981)         0.9503    0.9528    0.9535
+exact; SE curve only; Z 2.77 (3994)         0.9950    0.9952    0.9957
+as uncertain as the curve; SE curve only; Z 1.96 (3985)    0.8489    0.8347    0.8315
+as uncertain as the curve; SE curve only; Z 2.77 (3991)    0.9526    0.9469    0.9481
+as uncertain as the curve; SE curve and value; Z 1.96 (3991)    0.9526    0.9469    0.9481
+as uncertain as the curve; SE curve and value; Z 2.77 (3992)    0.9957    0.9940    0.9950
+one new draw; SE curve only; Z 1.96 (3985)    0.1992    0.1950    0.1991
+one new draw; SE curve only; Z 2.77 (3987)    0.2777    0.2766    0.2687
+one new draw; SE curve and value; Z 1.96 (3888)    0.9511    0.9426    0.9492
+one new draw; SE curve and value; Z 2.77 (3671)    0.9943    0.9927    0.9935
+peak, distance 0 (1327)                     1.0000    1.0000    1.0000
+peak, distance 0.02 (1345)                  1.0000    1.0000    1.0000
+peak, distance 0.04 (1419)                  1.0000    1.0000    1.0000
+peak, distance 0.06 (947)                   1.0000    1.0000    1.0000
+peak, distance 0.08 (156)                   1.0000    1.0000    1.0000
+peak, distance 0.1 (1)                      1.0000    1.0000       NaN
+peak, distance 0.15 (0)                        NaN       NaN       NaN
+peak, distance 0.2 (0)                         NaN       NaN       NaN
+master 1729 against 20261130: 15 of 15 shares agree within 2 SE
+master 271828 against 20261130: 14 of 15 shares agree within 2 SE

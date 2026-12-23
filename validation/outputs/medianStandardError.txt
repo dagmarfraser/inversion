@@ -1,0 +1,72 @@
+master 20261130
+Part 1. Known distributions
+exact factor: what should stand in place of 1.2533 for many draws. SE ratio: mean reported SE / actual SD of the median.
+distribution               n  exact factor  SE ratio holds the median
+normal                     5         1.253     0.983           0.9028
+normal                    20         1.253     1.012           0.9472
+normal                    50         1.253     1.005           0.9482
+normal                   100         1.253     1.014           0.9539
+normal                   200         1.253     1.002           0.9524
+uniform                    5         1.732     0.820           0.8611
+uniform                   20         1.732     0.771           0.8610
+uniform                   50         1.732     0.748           0.8561
+uniform                  100         1.732     0.733           0.8452
+uniform                  200         1.732     0.717           0.8391
+exponential (skewed)       5         1.000     1.045           0.8897
+exponential (skewed)      20         1.000     1.219           0.9654
+exponential (skewed)      50         1.000     1.228           0.9748
+exponential (skewed)     100         1.000     1.231           0.9792
+exponential (skewed)     200         1.000     1.246           0.9850
+lognormal (skewed)         5         1.038     1.071           0.9079
+lognormal (skewed)        20         1.038     1.188           0.9634
+lognormal (skewed)        50         1.038     1.192           0.9739
+lognormal (skewed)       100         1.038     1.212           0.9775
+lognormal (skewed)       200         1.038     1.190           0.9785
+Laplace (heavy tail)       5         0.707     1.210           0.9355
+Laplace (heavy tail)      20         0.707     1.491           0.9848
+Laplace (heavy tail)      50         0.707     1.607           0.9943
+Laplace (heavy tail)     100         0.707     1.646           0.9961
+Laplace (heavy tail)     200         0.707     1.666           0.9977
+two peaks                  5         4.142     0.773           0.8571
+two peaks                 20         4.142     0.597           0.7039
+two peaks                 50         4.142     0.490           0.5663
+two peaks                100         4.142     0.430           0.5061
+two peaks                200         4.142     0.389           0.4781
+Part 2. Simulated maps: reported SE / bootstrap SE of the same median
+6624 curve points: 5% 0.801, 25% 0.962, median 1.105, 75% 1.274, 95% 1.588
+within 20% of the bootstrap: 0.607; more than 20% too small: 0.050; more than 20% too large: 0.343
+shares by master
+share (n for the first master)            20261130      1729    271828
+normal, n=5 (10000)                         0.9028    0.9049    0.9073
+normal, n=20 (10000)                        0.9472    0.9505    0.9506
+normal, n=50 (10000)                        0.9482    0.9487    0.9490
+normal, n=100 (10000)                       0.9539    0.9486    0.9500
+normal, n=200 (10000)                       0.9524    0.9510    0.9548
+uniform, n=5 (10000)                        0.8611    0.8682    0.8653
+uniform, n=20 (10000)                       0.8610    0.8657    0.8666
+uniform, n=50 (10000)                       0.8561    0.8484    0.8575
+uniform, n=100 (10000)                      0.8452    0.8476    0.8514
+uniform, n=200 (10000)                      0.8391    0.8484    0.8420
+exponential (skewed), n=5 (10000)           0.8897    0.8900    0.8936
+exponential (skewed), n=20 (10000)          0.9654    0.9655    0.9629
+exponential (skewed), n=50 (10000)          0.9748    0.9758    0.9771
+exponential (skewed), n=100 (10000)         0.9792    0.9800    0.9816
+exponential (skewed), n=200 (10000)         0.9850    0.9817    0.9845
+lognormal (skewed), n=5 (10000)             0.9079    0.9094    0.9052
+lognormal (skewed), n=20 (10000)            0.9634    0.9630    0.9645
+lognormal (skewed), n=50 (10000)            0.9739    0.9740    0.9738
+lognormal (skewed), n=100 (10000)           0.9775    0.9788    0.9778
+lognormal (skewed), n=200 (10000)           0.9785    0.9812    0.9800
+Laplace (heavy tail), n=5 (10000)           0.9355    0.9385    0.9387
+Laplace (heavy tail), n=20 (10000)          0.9848    0.9867    0.9847
+Laplace (heavy tail), n=50 (10000)          0.9943    0.9949    0.9936
+Laplace (heavy tail), n=100 (10000)         0.9961    0.9979    0.9968
+Laplace (heavy tail), n=200 (10000)         0.9977    0.9980    0.9973
+two peaks, n=5 (10000)                      0.8571    0.8572    0.8500
+two peaks, n=20 (10000)                     0.7039    0.6966    0.6981
+two peaks, n=50 (10000)                     0.5663    0.5703    0.5676
+two peaks, n=100 (10000)                    0.5061    0.5107    0.5171
+two peaks, n=200 (10000)                    0.4781    0.4704    0.4795
+maps: within 20% of the bootstrap (6624)    0.6072    0.6079    0.6052
+master 1729 against 20261130: 30 of 31 shares agree within 2 SE
+master 271828 against 20261130: 31 of 31 shares agree within 2 SE

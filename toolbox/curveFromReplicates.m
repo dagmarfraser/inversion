@@ -3,8 +3,14 @@ function [y, se] = curveFromReplicates(reps)
 %   [y, se] = curveFromReplicates(reps) takes an R-by-N matrix (R draws at N
 %   points) and returns the column medians and SE = sqrt(pi/2)*SD/sqrt(n), n the
 %   number of non-missing draws. This is the large-sample value for normally
-%   distributed draws; for other distributions, or few draws, supply your own SE.
+%   distributed draws: the variance of a median tends to 1/(4*n*f^2), f being the
+%   density at the median (Huber, 1981, Eq. 3.15 with Eq. 5.5). For other
+%   distributions, or few draws, supply your own SE;
+%   validation/medianStandardError.m shows how far off this one can be.
 %   A column with fewer than two draws gives NaN.
+%
+%   Reference
+%     Huber PJ (1981). Robust Statistics. New York: Wiley. pp. 14 and 57.
 %
 %   See also invertCurve.
 %   Dagmar Scott Fraser, University of Birmingham (2026)
