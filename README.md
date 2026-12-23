@@ -20,10 +20,11 @@ a sensor, or ask which setting of a simulation matches what you measured.
 
 ## Install
 
-Download `Inversion Toolbox.mltbx` from the [Releases page](https://github.com/dagmarfraser/inversion/releases) and
-double-click it. Or clone this repository and run `addpath('toolbox')`. You need no other toolboxes. The package asks
-for MATLAB R2025a or later, and has been run on R2025b and R2026a. If you installed an earlier version from GitHub, uninstall
-it first in the Add-On Manager.
+Download `Inversion.Toolbox.mltbx` and `installRelease.m` from the
+[Releases page](https://github.com/dagmarfraser/inversion/releases) into one folder, and run
+`installRelease("Inversion.Toolbox.mltbx")` there. It uninstalls any earlier version first. A double-click may not: MATLAB can
+then keep both and go on using the old one. Or clone this repository and run `addpath('toolbox')`. You need no other
+toolboxes. The package asks for MATLAB R2025a or later, and has been run on R2025b and R2026a.
 
 ## Try it
 
@@ -118,7 +119,7 @@ a short example if you can. Pull requests are welcome too; please add a test. To
 
 ## How it works
 
-**Status:** v0.3.1 (2026-12-23). The interface may change before 1.0.
+**Status:** v0.3.2 (2026-12-23). The interface may change before 1.0.
 
 `invertCurve` finds every x whose curve value is within `Z` standard errors of the observed value. It
 answers only if the curve meets the value, the set is one interval, and the interval is no wider than
@@ -205,7 +206,7 @@ unique, too vague or out of reach, instead of returning a number anyway.
 
 ## How to cite
 
-Fraser DS (2026). inversion: a MATLAB toolbox for inverse estimation on a curve known with error (v0.3.1).
+Fraser DS (2026). inversion: a MATLAB toolbox for inverse estimation on a curve known with error (v0.3.2).
 https://github.com/dagmarfraser/inversion (see `CITATION.cff`).
 
 ## References

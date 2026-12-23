@@ -4,7 +4,7 @@ function out = buildToolbox(version)
 %   Minimum release R2025a (the doc page is plain-text Live Code).
 %   The .mltbx is ignored by git; attach it to the GitHub Release.
 arguments
-    version (1,1) string = "0.3.1"
+    version (1,1) string = "0.3.2"
 end
 root = fileparts(fileparts(mfilename("fullpath")));
 toolboxFolder = fullfile(root, "toolbox");

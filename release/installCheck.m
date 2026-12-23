@@ -2,7 +2,7 @@ function installCheck(version)
 %INSTALLCHECK Install the built .mltbx, test the installed copy, uninstall.
 %   Refuses to run if the toolbox is already installed.
 arguments
-    version (1,1) string = "0.3.1"
+    version (1,1) string = "0.3.2"
 end
 root = fileparts(fileparts(mfilename("fullpath")));
 guid = "e73d9157-9b2c-46e9-a90f-767008190bf5";
