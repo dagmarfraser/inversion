@@ -116,7 +116,7 @@ a short example if you can. Pull requests are welcome too; please add a test. To
 
 ## How it works
 
-**Status:** v0.2.1 (2026-12-01). The interface may change before 1.0.
+**Status:** v0.3.0 (2026-12-23). The interface may change before 1.0.
 
 `invertCurve` finds every x whose curve value is within `Z` standard errors of the observed value. It
 answers only if the curve meets the value, the set is one interval, and the interval is no wider than
@@ -203,7 +203,7 @@ unique, too vague or out of reach, instead of returning a number anyway.
 
 ## How to cite
 
-Fraser DS (2026). inversion: a MATLAB toolbox for inverse estimation on a curve known with error (v0.2.1).
+Fraser DS (2026). inversion: a MATLAB toolbox for inverse estimation on a curve known with error (v0.3.0).
 https://github.com/dagmarfraser/inversion (see `CITATION.cff`).
 
 ## References

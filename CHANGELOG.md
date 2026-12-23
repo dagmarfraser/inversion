@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.3.0 -- 2026-12-23
 
 - **New output `intervals`:** a cell array with every interval that fits each y0. Until now `multiple` said that there was
   more than one, but not where. `lo` and `hi` are still NaN for `multiple`. `CompareR` checks these intervals too.
