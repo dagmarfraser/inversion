@@ -22,7 +22,7 @@ a sensor, or ask which setting of a simulation matches what you measured.
 
 Download `Inversion Toolbox.mltbx` from the [Releases page](https://github.com/dagmarfraser/inversion/releases) and
 double-click it. Or clone this repository and run `addpath('toolbox')`. You need no other toolboxes. The package asks
-for MATLAB R2025a or later, and has been run on R2026a only.
+for MATLAB R2025a or later, and has been run on R2025b and R2026a.
 
 ## Try it
 
