@@ -3,7 +3,8 @@
 ## v0.3.0 -- 2026-12-23
 
 - **New output `intervals`:** a cell array with every interval that fits each y0. Until now `multiple` said that there was
-  more than one, but not where. `lo` and `hi` are still NaN for `multiple`. `CompareR` checks these intervals too.
+  more than one, but not where. `lo` and `hi` are still NaN for `multiple`. `CompareR` checks these intervals too,
+  and a missing end on one side only counts as a disagreement.
 - **New warnings,** each at most once per call: `invertCurve:SeveralCrossings` for an `ok` answer where the curve meets y0
   more than once, `invertCurve:TouchesEdge` for an interval that reaches an end of x, and `invertCurve:PointsDropped` for
   points with NaN between usable ones. `x`, `lo`, `hi` and `status` do not change. In a loop, switch them off by name.

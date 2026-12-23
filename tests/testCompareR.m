@@ -120,6 +120,7 @@ classdef testCompareR < matlab.unittest.TestCase
                 "hi", [1.6 NaN]
                 "intervals", {[0.5 1.5], [2 3]}
                 "intervals", {[0.5 1.6], zeros(0, 2)}
+                "intervals", {[NaN 1.5], zeros(0, 2)}
                 };
             for k = 1:height(bad)
                 q = r;

@@ -2,7 +2,7 @@ function mutationCheck(outName)
 %MUTATIONCHECK Break invertCurve and curveFromReplicates on purpose and check that the tests notice.
 %   Each mutant is one text replacement in a temporary copy of the toolbox; the
 %   repository is not modified. Mutants named "R:..." change curveFromReplicates,
-%   the rest change invertCurve. Prints one line per mutant and saves them in
+%   "C:..." the comparison with R, and the rest invertCurve. Prints one line per mutant and saves them in
 %   validation/outputs.
 arguments
     outName (1,1) string = "mutationCheck.txt"
@@ -66,6 +66,7 @@ mutants = {
     'R:one-draw column kept', ['y(n < 2) = NaN;' nl 'se(n < 2) = NaN;'], ''
     'R:rows check', 'if size(reps, 1) < 2', 'if false'
     'R:inf check', 'if ~isreal(reps) || any(isinf(reps(:)))', 'if false'
+    'C:NaN end skipped', 'if ~isequal(isnan(a), isnan(b))   % max', 'if false   % max'
     };
 
 copyFolder = tempname();
@@ -73,12 +74,17 @@ mkdir(copyFolder);
 copyfile(fullfile(root, "toolbox"), fullfile(copyFolder, "toolbox"));
 mkdir(fullfile(copyFolder, "tests"));
 copyfile(fullfile(root, "tests", "testInvertCurve.m"), fullfile(copyFolder, "tests"));
+copyfile(fullfile(root, "tests", "testCompareR.m"), fullfile(copyFolder, "tests"));
 lines = strings(0, 1);
 nSurvived = 0;
 for k = 1:size(mutants, 1)
     [name, original, replacement] = mutants{k, :};
+    testFile = "testInvertCurve.m";
     if startsWith(name, "R:")
         file = "curveFromReplicates.m";
+    elseif startsWith(name, "C:")
+        file = fullfile("+inversion", "+internal", "compareResults.m");
+        testFile = "testCompareR.m";
     else
         file = "invertCurve.m";
     end
@@ -89,9 +95,9 @@ for k = 1:size(mutants, 1)
     fwrite(fileId, strrep(src, original, replacement));
     fclose(fileId);
     % Clear the cached functions so the tests load the mutant.
-    clear invertCurve curveFromReplicates
+    clear functions %#ok<CLFUNC>
     rehash
-    evalc("results = runtests(fullfile(copyFolder, ""tests""));");
+    evalc("results = runtests(fullfile(copyFolder, ""tests"", testFile));");
     nFailed = sum([results.Failed]);
     nSurvived = nSurvived + (nFailed == 0);
     survivedLabel = string(repmat('SURVIVED', 1, nFailed == 0));

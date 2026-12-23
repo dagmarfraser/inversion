@@ -170,7 +170,7 @@ in `validation/data`; it can be reused but not regenerated, because the simulato
   straight lines (`validation/coverage.m`). On a steep line, at a tested point, it reaches 95% from about 20 draws. On a shallow
   line with few draws most curves give `multiple` instead of an answer (87% with 3 draws, 34% with 10); the answers that are
   given hold the true x in 98 to 99% of cases with up to 20 draws and in about 95% with 100 or more.
-- 51 deliberate code changes, all caught (`validation/mutationCheck.m`).
+- 52 deliberate code changes, all caught (`validation/mutationCheck.m`).
 - Intervals against R (`tests/testAgainstR.m`): 14 inverse-estimation cases (line, quadratic, Michaelis-Menten,
   fold), for the mean response and for one new observation. Reference values are stored, so no R is needed; a live
   run checks them when Rscript is present. Where the R package `investr` (Greenwell & Schubert Kabban, 2014) is

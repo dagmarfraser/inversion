@@ -49,4 +49,5 @@ R:n counts NaN             failed=1
 R:one-draw column kept     failed=1 
 R:rows check               failed=1 
 R:inf check                failed=1 
-0 of 51 mutants survive
+C:NaN end skipped          failed=1 
+0 of 52 mutants survive

@@ -25,7 +25,12 @@ if ~all(sameCount, "all")
     why(end+1) = "number of intervals differs at y0 index " + strjoin(string(find(~sameCount(:)).'), ",");
 end
 for k = find(sameCount(:)).'
-    maxGap = max([maxGap; abs(r.intervals{k}(:) - q.intervals{k}(:))]);
+    a = r.intervals{k}(:);
+    b = q.intervals{k}(:);
+    if ~isequal(isnan(a), isnan(b))   % max would skip the NaN
+        why(end+1) = "NaN in the intervals of one side only at y0 index " + k; %#ok<AGROW>
+    end
+    maxGap = max([maxGap; abs(a - b)]);
 end
 if maxGap > tol
     why(end+1) = sprintf("largest gap in x or an interval end is %.3g, above %.3g", maxGap, tol);
